@@ -231,6 +231,129 @@ a.hall-back{position:fixed;z-index:40;top:0;right:0;font-family:var(--kai);font-
   .scene{transition:none!important}
   #ov>.ovbye{transition:none!important}
 }
+
+/* ===== 趣味演出＋音效（只動 transform／opacity／scale／translate／rotate；內容不變） ===== */
+.upper{transform-box:fill-box;transform-origin:50% 100%}
+.eye{transform-box:fill-box;transform-origin:50% 50%;animation:blinkS 4.8s ease-in-out var(--bdl,0s) infinite}
+/* 說話時輕輕點頭、擠壓 */
+@keyframes talkK{from{scale:1 1;rotate:-.6deg}to{scale:1.025 .975;rotate:.8deg}}
+.talk .bd{animation:talkK .3s ease-in-out infinite alternate}
+@keyframes tiltK{to{rotate:-9deg;scale:1.02 .98}}
+.tilt .bd{animation:tiltK .5s ease-out forwards}
+/* 開心蹦跳（有擠壓與拉伸，每個角色節奏錯開） */
+@keyframes hopK{0%{translate:0 0;scale:1.06 .92}30%{translate:0 -16px;scale:.97 1.05}55%{translate:0 0;scale:1.08 .9}75%{translate:0 0;scale:1 1}100%{translate:0 0;scale:1.06 .92}}
+.hop .bd{animation:hopK .62s ease-in-out var(--bdl,0s) infinite}
+@keyframes cheerK{0%{translate:0 0;scale:1 1}12%{translate:0 0;scale:1.1 .88}34%{translate:0 -34px;scale:.94 1.1}56%{translate:0 0;scale:1.1 .88}72%{translate:0 -16px;scale:.97 1.04}88%{translate:0 0;scale:1.05 .95}100%{translate:0 0;scale:1 1}}
+.cheer .bd{animation:cheerK .9s ease-in-out}
+/* 老虎重重的腳步：每一步落地都會下壓、彈起 */
+@keyframes gaitBd{0%{translate:0 0;scale:1.05 .95;rotate:0deg}28%{translate:0 -18px;scale:.97 1.05;rotate:-2deg}50%{translate:0 0;scale:1.09 .9;rotate:0deg}72%{translate:0 0;scale:1 1}100%{translate:0 0;scale:1.05 .95;rotate:0deg}}
+.run .bd{animation:gaitBd .38s ease-in-out infinite}
+/* 跳：預備下蹲→拉長起跳→落地下壓→回彈 */
+@keyframes jumpK{0%{translate:0 0;scale:1 1}14%{translate:0 0;scale:1.13 .84}38%{translate:0 -90px;scale:.9 1.14}62%{translate:0 -60px;scale:.95 1.07}82%{translate:0 0;scale:1.15 .83}92%{translate:0 0;scale:.97 1.04}100%{translate:0 0;scale:1 1}}
+.jump .bd{animation:jumpK .78s cubic-bezier(.33,.6,.45,1)}
+@keyframes shkK{25%{translate:-6px 0;rotate:-1.5deg}75%{translate:6px 0;rotate:1.5deg}}
+.shake .bd{animation:shkK .16s ease-in-out 6}
+/* 被打到：下壓、後仰、搖晃回正 */
+@keyframes hitK{0%{scale:1 1;rotate:0deg;translate:0 0}10%{scale:1.1 .8;rotate:3deg;translate:6px 8px}28%{scale:.94 1.08;rotate:-5deg;translate:-8px -4px}45%{rotate:3deg;scale:1.02 .98;translate:0 0}62%{rotate:-2deg}80%{rotate:1deg}100%{rotate:0deg;scale:1 1}}
+.flinch .bd{animation:hitK .9s ease-out}
+@keyframes splatK{0%{scale:1 1;rotate:0deg;translate:0 0}8%{scale:1.06 .92;rotate:9deg;translate:18px 0}22%{rotate:-7deg;translate:-16px 0;scale:.98 1.04}38%{rotate:6deg;translate:12px 0}54%{rotate:-5deg;translate:-10px 0}70%{rotate:3deg;translate:5px 0}86%{rotate:-1.5deg;translate:-2px 0}100%{rotate:0deg;translate:0 0;scale:1 1}}
+.hit2.flinch .bd{animation:splatK 1.4s ease-out}
+@keyframes hotK{0%{translate:0 0;rotate:0deg}25%{translate:-6px -22px;rotate:-6deg}50%{translate:0 0;rotate:0deg}75%{translate:6px -22px;rotate:6deg}100%{translate:0 0;rotate:0deg}}
+.hot.flinch .bd{animation:hotK .4s ease-in-out 4}
+@keyframes ouchK{0%{scale:1 1;translate:0 0}10%{scale:.86 1.24;translate:0 -22px;rotate:-4deg}25%{scale:1.1 .88;translate:0 0;rotate:0deg}45%{translate:3px 0}55%{translate:-3px 0}65%{translate:3px 0}75%{translate:-3px 0}85%{translate:2px 0}100%{scale:1 1;translate:0 0}}
+.ouch .bd{animation:ouchK 1.1s ease-out}
+@keyframes wriggleK{from{rotate:-6deg;scale:1.02 .98}to{rotate:6deg;scale:.98 1.03}}
+.rolled .bd{animation:wriggleK .22s ease-in-out infinite alternate}
+@keyframes fumeK{from{translate:-2px 0;scale:1.02 1}to{translate:2px 0;scale:1 1.02}}
+.fume .bd{animation:fumeK .1s linear infinite alternate}
+@keyframes gaspK{0%{scale:1 1;translate:0 0}14%{scale:.9 1.2;translate:14px -10px}40%{scale:1.06 .94;translate:6px 0}55%{translate:8px 0}70%{translate:5px 0}85%{translate:7px 0}100%{scale:1 1;translate:0 0}}
+.gasp .bd{animation:gaspK .9s ease-out}
+@keyframes nodK{0%,100%{rotate:0deg}50%{rotate:-6deg;scale:1.02 .98}}
+.nod .bd{animation:nodK .45s ease-in-out 3}
+@keyframes gulpK{0%,100%{scale:1 1}40%{scale:1.05 .95}70%{scale:.98 1.03}}
+.gulp .bd{animation:gulpK .5s ease-in-out}
+@keyframes landK{0%{scale:1.18 .8}35%{scale:.94 1.1}65%{scale:1.04 .97}100%{scale:1 1}}
+.land .bd{animation:landK .55s ease-out}
+@keyframes windK{0%{scale:1 1}60%{scale:1.1 .88;translate:2px 0}80%{translate:-2px 0}100%{scale:1.12 .86}}
+.wind .bd{animation:windK .38s ease-in forwards}
+@keyframes spinK{to{rotate:360deg}}
+.spin .bd{animation:spinK .22s linear infinite;transform-origin:50% 50%}
+@keyframes popInK{0%{scale:.2 .2}60%{scale:1.2 .85}100%{scale:1 1}}
+.popin .bd{animation:popInK .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes reliefK{0%{scale:1 1}35%{scale:.97 1.08;translate:0 -4px}70%{scale:1.03 .97}100%{scale:1 1}}
+.relief .bd{animation:reliefK .9s ease-in-out}
+/* 婆婆的情緒：啜泣 → 哀求磕頭 → 抹淚 → 鬆一口氣 */
+@keyframes sobK{0%,48%,100%{translate:0 0;scale:1 1}12%{translate:0 3px;scale:1.02 .975}24%{translate:0 -1px;scale:1 1}36%{translate:0 3px;scale:1.02 .975}}
+.cry .bd{animation:sobK 1.15s ease-in-out infinite}
+@keyframes sobU{0%,48%,100%{rotate:0deg}12%,36%{rotate:2.5deg}24%{rotate:-1deg}}
+.cry .upper{animation:sobU 1.15s ease-in-out infinite}
+@keyframes stirK{from{rotate:-3deg}to{rotate:4deg}}
+.stir .upper{animation:stirK .7s ease-in-out infinite alternate}
+@keyframes begK{0%,100%{rotate:0deg}30%{rotate:-12deg}60%{rotate:10deg}}
+.beg .upper{animation:begK .75s ease-in-out 3}
+@keyframes wipeK{0%{rotate:0deg}30%{rotate:-10deg}55%{rotate:5deg}75%{rotate:-6deg}100%{rotate:0deg}}
+.wipe .upper{animation:wipeK .9s ease-in-out}
+@keyframes braceK{from{rotate:-2deg}to{rotate:2.5deg}}
+.storm #gm2 .upper{animation:braceK .22s ease-in-out infinite alternate}
+@keyframes beanSway{from{rotate:-2.5deg}to{rotate:3deg}}
+.storm #beans2{transform-box:fill-box;transform-origin:50% 100%;animation:beanSway .3s ease-in-out infinite alternate}
+/* 景物 */
+#tiger2W{transition:opacity .3s ease}
+@keyframes arriveK{from{translate:520px 0}to{translate:0 0}}
+#S2.arrive #tiger2W .mv{animation:arriveK 1.8s cubic-bezier(.2,.7,.3,1) both}
+#S2.arrive #tiger2W .bd{animation:gaitBd .44s ease-in-out 4}
+@keyframes roarK{0%{scale:1 1;rotate:0deg;translate:0 0}16%{scale:1.07 .9;rotate:-2deg}34%{scale:.95 1.13;rotate:7deg}40%{translate:-2px 0}46%{translate:2px 0}52%{translate:-2px 0}58%{translate:2px 0}64%{translate:-2px 0}70%{translate:2px 0}78%{scale:.96 1.1;rotate:6deg;translate:0 0}100%{scale:1 1;rotate:0deg;translate:0 0}}
+.roar .bd{animation:roarK 1.1s cubic-bezier(.3,.7,.4,1)}
+.tmo{opacity:0;transition:opacity .08s}
+.roar .tmo{opacity:1}
+.drool{opacity:0;transform-box:fill-box;transform-origin:50% 0}
+@keyframes droolK{0%{translate:0 0;scale:.6 .6;opacity:0}20%{opacity:1;scale:1 1}100%{translate:0 20px;scale:1 1.3;opacity:0}}
+#S2.think .drool{animation:droolK 1.3s ease-in infinite}
+#cal3,#think3{transform-box:fill-box}
+#cal3{transform-origin:50% 50%;scale:.6;transition:opacity .6s ease,scale .6s cubic-bezier(.3,1.6,.5,1)}
+.cal #cal3{scale:1 1}
+#think3{transform-origin:0% 100%;scale:.5;transition:opacity .6s ease,scale .7s cubic-bezier(.3,1.6,.5,1)}
+.think #think3{scale:1 1}
+#mapCard{translate:-60px 0;transition:opacity .6s ease,translate .6s cubic-bezier(.3,1.4,.5,1)}
+.mapon #mapCard{translate:0 0}
+.matflat{transition:opacity .4s ease,scale .45s ease}
+#matFlat{transform-box:fill-box;transform-origin:50% 100%}
+#matFlat.matgone{opacity:0;scale:.35 .7;transition:opacity .35s ease,scale .45s cubic-bezier(.5,0,.8,.4)}
+@keyframes madK{from{rotate:-1.2deg;scale:1.01 .96}to{rotate:1.2deg;scale:1 1}}
+#matFlat.mad{animation:madK .24s ease-in-out infinite alternate}
+@keyframes matSqK{0%{scale:1 1}40%{scale:1.03 .86}100%{scale:1 1}}
+#matFlat.matsq{animation:matSqK .4s ease-out}
+.trolled,.tseal,.tsplat,.tcrab{transform-box:fill-box;transform-origin:50% 50%}
+.trolled{scale:1.5 .25;transition:opacity .25s ease,scale .5s cubic-bezier(.3,1.6,.5,1)}
+.rolled .trolled{scale:1 1}
+.tseal,.tsplat,.tcrab{scale:.3;transition:opacity .2s ease,scale .35s cubic-bezier(.3,1.7,.5,1)}
+.seal .tseal,.splat .tsplat,.pinch .tcrab{scale:1 1}
+.ktail{transform-box:fill-box;transform-origin:0% 100%;scale:.2;transition:opacity .2s ease,scale .45s cubic-bezier(.3,1.7,.5,1)}
+@keyframes tailWagK{from{rotate:-10deg}to{rotate:12deg}}
+.tailshow .ktail{scale:1 1;animation:tailWagK .26s ease-in-out .5s infinite alternate}
+@keyframes glowK{from{scale:.92}to{scale:1.18}}
+.glow .tglow{transform-box:fill-box;transform-origin:50% 50%;animation:glowK 1.1s ease-in-out infinite alternate}
+#endTiger .bd{animation:shkK .14s ease-in-out infinite alternate}
+@keyframes signK{from{scale:.4;opacity:0}to{scale:1;opacity:1}}
+.signpop{transform-box:fill-box;transform-origin:50% 50%;animation:signK .65s cubic-bezier(.3,1.7,.5,1) both}
+/* 特效層（塵土、水花、蛋黃、星星、彩帶） */
+.fxl .dp,.fxl .bp,.fxl .cf,.fxl .orb{transform-box:fill-box;transform-origin:50% 50%}
+.fxl .dp{animation:dustK .75s ease-out forwards}
+@keyframes dustK{0%{translate:0 0;scale:.35;opacity:0}15%{opacity:.85}100%{translate:var(--dx,0px) var(--dy,-20px);scale:1.7;opacity:0}}
+.fxl .bp{animation:burstK .75s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes burstK{0%{translate:0 0;scale:.7;opacity:1}70%{opacity:1}100%{translate:var(--dx,0px) var(--dy,0px);scale:1;opacity:0}}
+.fxl .cf{animation:cfK var(--d,2s) cubic-bezier(.2,.6,.5,1) forwards}
+@keyframes cfK{0%{translate:0 0;rotate:0deg;opacity:1}80%{opacity:1}100%{translate:var(--dx,0px) var(--dy,300px);rotate:var(--r,360deg);opacity:0}}
+.fxl .orb{animation:orbK 1.3s linear forwards}
+@keyframes orbK{0%{rotate:0deg;opacity:1}75%{opacity:1}100%{rotate:720deg;opacity:0}}
+svg.quake{animation:quakeK .08s linear infinite alternate}
+@keyframes quakeK{from{translate:-3px 1px}to{translate:3px -2px}}
+/* 音效開關 */
+#sfxBtn{font:inherit;font-size:2.2vh;border-radius:999px;border:3px solid var(--gold);background:var(--panel);color:var(--ink);padding:.6vh 1vw;cursor:pointer;margin-left:auto}
+#sfxBtn[aria-pressed="false"]{border-color:#9AA6B5;color:var(--soft);text-decoration:line-through}
+@media (prefers-reduced-motion: reduce){
+  svg.quake,#S2.arrive #tiger2W .mv,#S2.arrive #tiger2W .bd,.signpop{animation:none!important}
+}
 </style>
 <script src="../../js/zh-tw-voice.js"></script>
 </head>
@@ -355,7 +478,7 @@ function replay(node,c,ms){node.classList.remove(c);void node.getBoundingClientR
 
 /* ---------- builders ---------- */
 function charG(parent,id,x,y,s=1){const g=el('g',{id,transform:`translate(${x},${y}) scale(${s})`},parent);const mv=el('g',{class:'mv'},g);const bd=el('g',{class:'bd'},mv);return {g,mv,bd};}
-function face(x,y,col='#3A2A1A',r=3.2){return `<circle cx="${x-9}" cy="${y}" r="${r}" fill="${col}"/><circle cx="${x+9}" cy="${y}" r="${r}" fill="${col}"/><path class="mS" d="M${x-6},${y+9} q6,5 12,0" stroke="${col}" stroke-width="2.5" fill="none"/><path class="mH" d="M${x-8},${y+7} q8,10 16,0Z" fill="${col}"/><path class="brow" d="M${x-15},${y-9} l10,4 M${x+15},${y-9} l-10,4" stroke="${col}" stroke-width="3"/>`;}
+function face(x,y,col='#3A2A1A',r=3.2){return `<circle class="eye" cx="${x-9}" cy="${y}" r="${r}" fill="${col}"/><circle class="eye" cx="${x+9}" cy="${y}" r="${r}" fill="${col}"/><path class="mS" d="M${x-6},${y+9} q6,5 12,0" stroke="${col}" stroke-width="2.5" fill="none"/><path class="mH" d="M${x-8},${y+7} q8,10 16,0Z" fill="${col}"/><path class="brow" d="M${x-15},${y-9} l10,4 M${x+15},${y-9} l-10,4" stroke="${col}" stroke-width="3"/>`;}
 function grandma(parent,id,x,y,s=1){const c=charG(parent,id,x,y,s);c.bd.innerHTML=`
   <path d="M-42,0 L-30,-80 L30,-80 L42,0Z" fill="#24365E"/>
   <g class="upper">
@@ -617,6 +740,221 @@ go(0);
 function fadeEl(n){if(!n||!n.classList||n.classList.contains('ovbye'))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){n.remove();return}n.classList.add('ovbye');setTimeout(()=>n.remove(),420)}
 function fadeOv(){const o=document.getElementById('ov');if(!o)return;[...o.children].forEach(fadeEl)}
 document.querySelectorAll('.bd').forEach(b=>b.style.setProperty('--bdl',(-Math.random()*3.8).toFixed(2)+'s'));
+
+/* ===== 趣味演出＋音效（Web Audio 合成，不需外部檔案，離線可用） ===== */
+const SFX=(()=>{
+  const KEY='teaching-tools-g4-11-sfx';
+  let ctx=null,master=null,on=true,duckUntil=0;
+  try{on=localStorage.getItem(KEY)!=='0'}catch(e){}
+  const log=[],live=new Set();
+  const NB=c=>{if(c._nb)return c._nb;const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return c._nb=b};
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function env(c,o,t,{a=.005,d=.2,g=.5,hold=0}){const n=c.createGain();n.gain.setValueAtTime(.0001,t);n.gain.exponentialRampToValueAtTime(Math.max(.0002,g),t+a);if(hold)n.gain.setValueAtTime(Math.max(.0002,g),t+a+hold);n.gain.exponentialRampToValueAtTime(.0001,t+a+hold+d);n.connect(o);return n}
+  function tone(c,o,t,{f=440,f2,type='sine',a=.005,d=.2,g=.4,hold=0,vib=0,vd=0}){
+    const os=c.createOscillator();os.type=type;os.frequency.setValueAtTime(f,t);if(f2)os.frequency.exponentialRampToValueAtTime(f2,t+a+hold+d);
+    if(vib){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=vib;lg.gain.value=vd||f*.03;l.connect(lg);lg.connect(os.frequency);l.start(t);l.stop(t+a+hold+d+.05)}
+    os.connect(env(c,o,t,{a,d,g,hold}));os.start(t);os.stop(t+a+hold+d+.05)}
+  function noise(c,o,t,{type='bandpass',f=1000,f2,q=1,a=.01,d=.2,g=.3,hold=0}){
+    const s=c.createBufferSource();s.buffer=NB(c);s.loop=true;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+a+hold+d);fl.Q.value=q;
+    s.connect(fl);fl.connect(env(c,o,t,{a,d,g,hold}));s.start(t);s.stop(t+a+hold+d+.05)}
+  /* 低沉的吼聲／尖叫：鋸齒波＋低通＋快速顫動 */
+  function growlV(c,o,t,{dur=1,f0=130,f1=62,g=.4,lfo=26,cut=1400}){
+    [1,1.51].forEach((m,i)=>{const os=c.createOscillator();os.type='sawtooth';os.frequency.setValueAtTime(f0*m,t);os.frequency.linearRampToValueAtTime(f0*.73*m,t+dur*.3);os.frequency.linearRampToValueAtTime(f1*m,t+dur);
+      const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(cut,t+dur*.25);lp.frequency.linearRampToValueAtTime(380,t+dur);lp.Q.value=2;
+      const am=c.createGain();am.gain.value=.5;const l=c.createOscillator(),lg=c.createGain();l.frequency.value=lfo;lg.gain.value=.5;l.connect(lg);lg.connect(am.gain);l.start(t);l.stop(t+dur+.2);
+      os.connect(lp);lp.connect(am);am.connect(env(c,o,t,{a:.06,hold:dur*.5,d:dur*.4,g:i?g*.5:g}));os.start(t);os.stop(t+dur+.2)})}
+  const D={
+   pop:(c,o,t,p)=>tone(c,o,t,{f:420*(p.k||1),f2:900*(p.k||1),d:.1,g:.5}),
+   boing:(c,o,t,p)=>{const k=p.k||1;tone(c,o,t,{f:200*k,f2:520*k,d:.16,g:.45});tone(c,o,t+.16,{f:520*k,f2:220*k,d:.3,g:.4,vib:18,vd:25*k})},
+   whoosh:(c,o,t)=>noise(c,o,t,{f:350,f2:2600,q:1,a:.12,d:.3,g:.9}),
+   swish:(c,o,t)=>noise(c,o,t,{f:2200,f2:800,q:1,a:.02,d:.15,g:.7}),
+   page:(c,o,t)=>noise(c,o,t,{f:500,f2:1600,q:.8,a:.06,d:.22,g:.3}),
+   stomp:(c,o,t)=>{tone(c,o,t,{f:120,f2:38,d:.24,g:.9});noise(c,o,t,{type:'lowpass',f:500,f2:90,q:.7,d:.2,g:.45})},
+   thud:(c,o,t)=>{tone(c,o,t,{f:150,f2:55,d:.2,g:.7});noise(c,o,t,{type:'lowpass',f:300,f2:80,d:.12,g:.25})},
+   roar:(c,o,t,p)=>{growlV(c,o,t,{dur:1.05,f0:130*(p.k||1),f1:62*(p.k||1),g:.4});noise(c,o,t,{f:700,f2:300,q:.7,a:.08,hold:.5,d:.4,g:.22})},
+   growl:(c,o,t,p)=>growlV(c,o,t,{dur:.55,f0:150*(p.k||1),f1:90*(p.k||1),g:.3,lfo:30,cut:900}),
+   scream:(c,o,t)=>growlV(c,o,t,{dur:1.0,f0:420,f1:240,g:.22,lfo:9,cut:2400}),
+   hum:(c,o,t)=>tone(c,o,t,{f:180,f2:150,type:'triangle',d:.4,g:.3,vib:6,vd:6}),
+   hmph:(c,o,t)=>{noise(c,o,t,{type:'lowpass',f:700,f2:300,d:.18,g:.25});tone(c,o,t,{f:150,f2:110,type:'triangle',d:.22,g:.25})},
+   bonk:(c,o,t)=>{tone(c,o,t,{f:280,f2:85,d:.17,g:.85});noise(c,o,t,{type:'highpass',f:2000,d:.03,g:.25})},
+   splat:(c,o,t,p)=>{const k=p.k||1;noise(c,o,t,{f:1100*k,f2:280,q:.8,d:.22,g:.6});tone(c,o,t,{f:650*k,f2:140,d:.14,g:.5});noise(c,o,t+.07,{f:700,d:.1,g:.3})},
+   hiss:(c,o,t)=>{noise(c,o,t,{type:'highpass',f:3500,a:.05,hold:.5,d:.3,g:.13});for(let i=0;i<7;i++)noise(c,o,t+rnd(.05,.8),{f:4000,q:2,d:.012,g:.2})},
+   mmph:(c,o,t)=>{[0,.3,.6].forEach(x=>{tone(c,o,t+x,{f:160,f2:110,type:'triangle',d:.18,g:.3});noise(c,o,t+x,{type:'lowpass',f:500,d:.15,g:.12})})},
+   splash:(c,o,t)=>{noise(c,o,t,{f:2200,f2:500,q:.7,a:.01,d:.45,g:.5});for(let i=0;i<4;i++)tone(c,o,t+.05+i*.07,{f:rnd(500,900),f2:rnd(900,1500),d:.07,g:.15})},
+   glug:(c,o,t)=>{for(let i=0;i<4;i++)tone(c,o,t+i*.12,{f:230+i*70,f2:350+i*70,d:.09,g:.35})},
+   snap:(c,o,t)=>{[0,.13].forEach(x=>{tone(c,o,t+x,{f:2000,f2:700,type:'square',d:.035,g:.3});noise(c,o,t+x,{type:'highpass',f:4000,d:.02,g:.25})})},
+   yelp:(c,o,t)=>{tone(c,o,t,{f:520,f2:980,type:'triangle',d:.1,g:.3});tone(c,o,t+.1,{f:980,f2:640,type:'triangle',d:.14,g:.3,vib:30,vd:40})},
+   sob:(c,o,t)=>{tone(c,o,t,{f:440,f2:340,type:'triangle',d:.38,g:.3,vib:6,vd:12});tone(c,o,t+.45,{f:400,f2:300,type:'triangle',d:.38,g:.25,vib:6,vd:12})},
+   sniff:(c,o,t)=>{[0,.18].forEach(x=>noise(c,o,t+x,{f:3000,q:1.2,d:.1,g:.4}))},
+   sad:(c,o,t)=>{tone(c,o,t,{f:330,type:'triangle',d:.5,g:.3,vib:5,vd:5});tone(c,o,t+.5,{f:262,type:'triangle',d:.8,g:.3,vib:5,vd:5})},
+   hope:(c,o,t)=>{tone(c,o,t,{f:523,d:.25,g:.3});tone(c,o,t+.2,{f:659,d:.45,g:.3,vib:5,vd:4})},
+   relief:(c,o,t)=>{noise(c,o,t,{type:'lowpass',f:1200,f2:300,a:.1,d:.6,g:.2});tone(c,o,t,{f:440,f2:300,d:.6,g:.22,vib:5,vd:5})},
+   gasp:(c,o,t)=>{noise(c,o,t,{f:1500,f2:3500,q:1,a:.01,d:.14,g:.3});tone(c,o,t,{f:400,f2:800,d:.12,g:.15})},
+   shiver:(c,o,t)=>tone(c,o,t,{f:1800,d:.5,g:.1,vib:40,vd:80}),
+   gulp:(c,o,t)=>{tone(c,o,t,{f:240,f2:90,d:.13,g:.5});noise(c,o,t,{type:'lowpass',f:400,d:.08,g:.15})},
+   yum:(c,o,t)=>{tone(c,o,t,{f:523,d:.12,g:.3});tone(c,o,t+.1,{f:784,d:.2,g:.3,vib:7,vd:8})},
+   sparkle:(c,o,t)=>[1319,1760,2349,3136].forEach((f,i)=>tone(c,o,t+i*.07,{f,d:.25,g:.2})),
+   jingle:(c,o,t)=>{[523,659,784,1047,1319].forEach((f,i)=>tone(c,o,t+i*.1,{f,type:'triangle',d:.35,g:.3}));D.sparkle(c,o,t+.45,{})},
+   fanfare:(c,o,t)=>{[[392,0,.14],[392,.14,.14],[392,.28,.14],[523,.42,.4]].forEach(([f,x,d])=>{tone(c,o,t+x,{f,type:'square',d,g:.12});tone(c,o,t+x,{f,type:'triangle',d,g:.25})});[523,659,784,1047].forEach(f=>tone(c,o,t+.9,{f,type:'triangle',d:.9,g:.22}))},
+   cheer:(c,o,t)=>{[0,.12,.26].forEach(x=>noise(c,o,t+x,{f:1800,q:.5,d:.2,g:.12}));[0,.1,.18,.3].forEach((x,i)=>tone(c,o,t+x,{f:600+i*140,f2:1200+i*160,d:.1,g:.3}))},
+   roll:(c,o,t,p)=>{const dur=p.dur||2;noise(c,o,t,{type:'lowpass',f:220,q:.7,a:.1,hold:Math.max(0,dur-.3),d:.2,g:.5});for(let x=0;x<dur;x+=.31)tone(c,o,t+x,{f:70,f2:50,d:.08,g:.3})},
+   wind:(c,o,t,p)=>{const dur=p.dur||3;noise(c,o,t,{f:300,f2:1100,q:.8,a:.5,hold:Math.max(0,dur-1),d:.5,g:.4});noise(c,o,t+.2,{f:700,f2:400,q:.8,a:.5,hold:Math.max(0,dur-1.4),d:.5,g:.2})},
+   doppler:(c,o,t,p)=>{const dur=p.dur||2.8;const os=c.createOscillator();os.type='sawtooth';os.frequency.setValueAtTime(360,t);os.frequency.exponentialRampToValueAtTime(100,t+dur);
+     const l=c.createOscillator(),lg=c.createGain();l.frequency.value=8;lg.gain.value=18;l.connect(lg);lg.connect(os.frequency);l.start(t);l.stop(t+dur+.1);
+     const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(1400,t);lp.frequency.exponentialRampToValueAtTime(500,t+dur);
+     os.connect(lp);lp.connect(env(c,o,t,{a:.05,hold:dur-1,d:.9,g:.2}));os.start(t);os.stop(t+dur+.1)},
+   clank:(c,o,t,p)=>{const b=260*(p.k||1);[1,2.76,5.4,8.9].forEach((m,i)=>tone(c,o,t,{f:b*m,d:.5/(i+1),g:.3/(i+1)}))},
+   fall:(c,o,t)=>tone(c,o,t,{f:1100,f2:180,d:.55,g:.22,vib:14,vd:30}),
+   slip:(c,o,t)=>tone(c,o,t,{f:900,f2:250,d:.35,g:.25,vib:10,vd:20}),
+   scuttle:(c,o,t)=>{for(let i=0;i<8;i++)noise(c,o,t+i*.06+rnd(0,.02),{type:'highpass',f:3000,d:.015,g:.18})},
+   tick:(c,o,t)=>noise(c,o,t,{type:'highpass',f:5000,d:.012,g:.18}),
+   tiptoe:(c,o,t)=>[0,.12,.24,.36].forEach(x=>noise(c,o,t+x,{type:'highpass',f:4000,d:.012,g:.3})),
+   ding:(c,o,t,p)=>{const k=p.k||1;tone(c,o,t,{f:1568*k,d:.7,g:.3});tone(c,o,t,{f:3136*k,d:.4,g:.12})},
+   slurp:(c,o,t)=>{noise(c,o,t,{f:900,f2:2400,q:1,a:.02,d:.35,g:.5});tone(c,o,t,{f:300,f2:700,d:.3,g:.12,vib:25,vd:20})},
+   simmer:(c,o,t)=>{for(let i=0;i<6;i++){const f=rnd(300,600);tone(c,o,t+i*.35+rnd(0,.1),{f,f2:f*1.6,d:.07,g:.15})}},
+   chat:(c,o,t,p)=>tone(c,o,t,{f:380*(p.k||1),f2:520*(p.k||1),type:'triangle',d:.09,g:.3}),
+   slide:(c,o,t)=>noise(c,o,t,{f:600,f2:300,q:1,a:.05,hold:.5,d:.2,g:.6}),
+   clack:(c,o,t)=>{tone(c,o,t,{f:700,f2:300,type:'square',d:.05,g:.25});noise(c,o,t,{type:'highpass',f:2500,d:.03,g:.25})},
+   wrap:(c,o,t)=>{tone(c,o,t,{f:500,f2:1100,d:.1,g:.3});tone(c,o,t+.1,{f:1100,f2:400,d:.15,g:.3})},
+   squish:(c,o,t)=>{tone(c,o,t,{f:260,f2:130,d:.09,g:.3});noise(c,o,t,{type:'lowpass',f:800,d:.06,g:.15})},
+   hush:(c,o,t)=>noise(c,o,t,{f:3500,q:.6,a:.1,hold:.35,d:.3,g:.3}),
+   bloop:(c,o,t)=>tone(c,o,t,{f:500,f2:180,d:.2,g:.4})
+  };
+  function mk(){
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+    ctx=new AC();const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=6;
+    master=ctx.createGain();master.gain.value=.55;master.connect(comp);comp.connect(ctx.destination);
+    /* 旁邊有人說話（TTS）時，把音效壓低，不要蓋過念課文的聲音 */
+    setInterval(()=>{const sp=(window.speechSynthesis&&speechSynthesis.speaking)||performance.now()<duckUntil;master.gain.setTargetAtTime(sp?.14:.55,ctx.currentTime,.06)},100);
+    return ctx}
+  function unlock(){try{if(!ctx)mk();if(ctx&&ctx.state==='suspended')ctx.resume()}catch(e){}}
+  ['pointerdown','keydown','touchend'].forEach(e=>addEventListener(e,unlock,{capture:true,passive:true}));
+  function play(n,p){p=p||{};const rec={n,t:Math.round(performance.now()),played:false};log.push(rec);if(log.length>500)log.shift();
+    if(!on||!ctx||ctx.state==='closed'||!D[n])return;
+    if(ctx.state==='suspended')ctx.resume();
+    const vg=ctx.createGain();vg.gain.value=p.v==null?1:p.v;vg.connect(master);
+    try{D[n](ctx,vg,ctx.currentTime+.01,p);rec.played=true}catch(e){console.error(e)}
+    live.add(vg);setTimeout(()=>{live.delete(vg);try{vg.disconnect()}catch(e){}},((p.dur||1.5)+1.5)*1000)}
+  function stopAll(){if(!ctx)return;const now=ctx.currentTime;live.forEach(v=>{try{v.gain.cancelScheduledValues(now);v.gain.setTargetAtTime(0,now,.03)}catch(e){}});}
+  return {play,stopAll,defs:D,log,
+    duck(ms){duckUntil=performance.now()+ms;if(master&&ctx)master.gain.setTargetAtTime(.14,ctx.currentTime,.03)},
+    get on(){return on},
+    set(v){on=!!v;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}if(!on)stopAll();const b=document.getElementById('sfxBtn');if(b){b.setAttribute('aria-pressed',on);b.textContent=on?'🔊 音效 開':'🔇 音效 關'}},
+    get state(){return ctx?ctx.state:'none'}};
+})();
+
+/* ---------- 視覺特效：塵土、水花、蛋黃、星星、彩帶、地震 ---------- */
+const FX=(()=>{
+  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const layer=svg=>{let g=svg.querySelector(':scope > .fxl');if(!g){g=el('g',{class:'fxl','pointer-events':'none'});svg.appendChild(g)}return g};
+  const toSvg=(svg,cx,cy)=>{const p=svg.createSVGPoint();p.x=cx;p.y=cy;return p.matrixTransform(svg.getScreenCTM().inverse())};
+  /* 取角色身上某個點（用角色自己的座標），換算成整張 SVG 的座標 */
+  function lpt(sel,x,y){const n=document.querySelector(sel);if(!n)return null;const svg=n.ownerSVGElement,m=n.getScreenCTM();const p=svg.createSVGPoint();p.x=x;p.y=y;const s=p.matrixTransform(m);const q=toSvg(svg,s.x,s.y);return {svg,x:q.x,y:q.y}}
+  function anchor(sel,fx=.5,fy=1){const n=document.querySelector(sel);if(!n)return null;const r=n.getBoundingClientRect(),svg=n.ownerSVGElement;const q=toSvg(svg,r.left+r.width*fx,r.top+r.height*fy);return {svg,x:q.x,y:q.y}}
+  function rm(n,ms){setTimeout(()=>n.remove(),ms)}
+  function dust(a,n=5,col='#EADFC2'){if(!a||reduced())return;const L=layer(a.svg);for(let i=0;i<n;i++){const c=el('circle',{class:'dp',cx:a.x+rnd(-34,34),cy:a.y-rnd(0,6),r:rnd(7,14),fill:col,style:`--dx:${rnd(-55,55).toFixed(0)}px;--dy:${(-rnd(10,34)).toFixed(0)}px`},L);rm(c,850)}}
+  function burst(a,cols,n=10,dist=80,grav=40){if(!a||reduced())return;const L=layer(a.svg);for(let i=0;i<n;i++){const ang=Math.random()*Math.PI*2,d=dist*(.4+Math.random()*.6);const c=el('circle',{class:'bp',cx:a.x,cy:a.y,r:rnd(3.5,7),fill:cols[i%cols.length],style:`--dx:${(Math.cos(ang)*d).toFixed(0)}px;--dy:${(Math.sin(ang)*d+grav).toFixed(0)}px`},L);rm(c,850)}}
+  function stars(a){if(!a||reduced())return;const L=layer(a.svg),g=el('g',{class:'orb'},L);for(let i=0;i<5;i++){const t=i/5*Math.PI*2,x=a.x+Math.cos(t)*38,y=a.y+Math.sin(t)*14;el('polygon',{points:`${x},${y-9} ${x+3},${y-3} ${x+9},${y-2} ${x+4},${y+3} ${x+6},${y+9} ${x},${y+5} ${x-6},${y+9} ${x-4},${y+3} ${x-9},${y-2} ${x-3},${y-3}`,fill:'#FFD43B',stroke:'#E8A33A','stroke-width':1.5},g)}rm(g,1400)}
+  function puff(a){if(!a||reduced())return;const L=layer(a.svg);const c=el('circle',{class:'dp',cx:a.x+rnd(-12,12),cy:a.y,r:rnd(8,13),fill:'#fff',style:`--dx:${rnd(-14,14).toFixed(0)}px;--dy:-60px`},L);rm(c,850)}
+  function confetti(svg,n=40){if(reduced())return;const L=layer(svg),cols=['#E9862A','#A3263A','#E8A33A','#2E8B57','#2E6FB3','#8E5AD6','#F4C7D3'];for(let i=0;i<n;i++){const w=rnd(8,14);const r=el('rect',{class:'cf',x:rnd(40,960),y:rnd(-30,60),width:w,height:w*.6,fill:cols[i%cols.length],style:`--dx:${rnd(-120,120).toFixed(0)}px;--dy:${rnd(330,520).toFixed(0)}px;--r:${rnd(-540,540).toFixed(0)}deg;--d:${rnd(1.6,2.6).toFixed(2)}s`},L);rm(r,2800)}}
+  function quake(svg,ms=300){if(!svg||reduced())return;svg.classList.add('quake');clearTimeout(svg._qt);svg._qt=setTimeout(()=>svg.classList.remove('quake'),ms)}
+  /* 把 SVG 座標換成舞臺上的像素位置，給 emoji 氣泡用 */
+  function stagePos(a){const s=document.getElementById('stage').getBoundingClientRect();const m=a.svg.getScreenCTM();const p=a.svg.createSVGPoint();p.x=a.x;p.y=a.y;const q=p.matrixTransform(m);return {left:(q.x-s.left-20)+'px',top:(q.y-s.top-30)+'px'}}
+  function emo(a,txt,ms=1300){if(!a||reduced())return;temp(txt,stagePos(a),'bub',ms)}
+  return {dust,burst,stars,puff,confetti,quake,emo,lpt,anchor,reduced,clear(){$$('.fxl').forEach(g=>g.replaceChildren());$$('svg.quake').forEach(s=>s.classList.remove('quake'))}};
+})();
+
+/* ---------- 把音效與演出接到每一個動作上 ---------- */
+(function(){
+  const P=(n,p)=>SFX.play(n,p),T=(f,ms)=>later(f,ms);
+  const $id=id=>document.getElementById(id);
+  const safe=f=>{try{f&&f()}catch(e){console.error(e)}};
+  /* hook(動作清單, 第幾個, 之後要做的事, 延遲原動作幾毫秒, 之前要做的事) */
+  function hook(list,i,post,delay,pre){const o=list[i][1];list[i][1]=function(){safe(pre);
+    if(delay>0)T(()=>{o();safe(post)},delay);else{o();safe(post)}}}
+  const steps=(sel,n,{first=190,gap=380,ramp=false,dustOn=true}={})=>{for(let i=0;i<n;i++)T(()=>{P('stomp',{v:ramp?.45+.55*i/Math.max(1,n-1):1});const a=FX.anchor(sel,.5,1);if(a){dustOn&&FX.dust(a,4);FX.quake(a.svg,260)}},first+i*gap)};
+  const huge=t=>temp(t,{},'huge',1500);
+  const cls=(id,c,ms)=>{const n=$id(id);if(n)replay(n,c,ms)};
+  const add=(n,c,ms)=>{n.classList.add(c);if(ms)T(()=>n.classList.remove(c),ms)};
+  const HOUSE=['h-egg','h-chest','h-cake','h-jige','h-kim','h-gm'];
+
+  /* 老虎嘴巴張大（吼叫時才會出現）、口水 */
+  $$('#h-tiger .bd, #tiger2W .bd, #endTiger .bd').forEach(bd=>bd.insertAdjacentHTML('beforeend','<g class="tmo"><path d="M-110,-84 Q-80,-34 -50,-84Z" fill="#6B0F1F" stroke="#1A1A1A" stroke-width="3"/><ellipse cx="-80" cy="-58" rx="15" ry="9" fill="#E8697D"/><path d="M-104,-84 l5,13 l5,-12 M-68,-83 l5,12 l5,-13" fill="#fff" stroke="#fff"/></g>'));
+  $('#tiger2W .bd').insertAdjacentHTML('beforeend','<path class="drool" d="M-62,-74 q6,12 0,20 q-6,-8 0,-20Z" fill="#A5E3FF" stroke="#6BB8E0" stroke-width="1.5"/>');
+
+  /* ===== 第1段 ===== */
+  hook(S[0].acts,0,()=>{const m=$('#mapCard').style.opacity==='1';$('#S1').classList.toggle('mapon',m);P(m?'whoosh':'swish');if(m)T(()=>P('pop'),380)});
+  hook(S[0].acts,1,()=>{const g=$('#gm1 > g');add(g,'stir',3000);P('simmer');T(()=>P('simmer'),1700)});
+  hook(S[0].acts,2,()=>{[$('#gm1 > g'),...$$('#vill1 > g')].forEach((g,i)=>T(()=>replay(g,'cheer',1000),i*140));P('yum');T(()=>P('sparkle'),500);[0,280,560].forEach((d,i)=>T(()=>P('pop',{k:1+i*.25,v:.6}),d))});
+  /* ===== 第2段 遇見老虎 ===== */
+  hook(S[1].acts,0,()=>P('wind',{dur:3.2}));
+  hook(S[1].acts,1,()=>{replay($('#S2'),'arrive',2100);steps('#tiger2W .bd',4,{first:230,gap:440,ramp:true});
+    T(()=>{replay($('#tiger2W > g'),'roar',1200);P('roar');huge('吼——');replay($('#gm2 > g'),'gasp',900);P('gasp',{v:.8})},1850)});
+  hook(S[1].acts,2,()=>{P('gasp');T(()=>P('shiver'),500)});
+  /* ===== 第3段 苦苦哀求 ===== */
+  hook(S[2].acts,0,()=>{const g=$('#gm2 > g');replay(g,'beg',2300);[0,800,1600].forEach(d=>T(()=>P('thud',{v:.4}),d));T(()=>P('sad'),5400)});
+  hook(S[2].acts,1,()=>{P('hum');[500,1300].forEach(d=>T(()=>{replay($('#tiger2W > g'),'gulp',600);P('gulp')},d))});
+  hook(S[2].acts,2,()=>{T(()=>replay($('#tiger2W > g'),'nod',1400),300);T(()=>{const g=$('#gm2 > g');g.classList.add('happy');replay(g,'relief',1000);P('relief')},1500);T(()=>P('hope'),1700)});
+  /* ===== 第4段 婆婆哭了 ===== */
+  hook(S[3].acts,0,()=>{P('sob');T(()=>P('sob',{v:.8}),900);T(()=>P('sniff'),1800);FX.burst(FX.lpt('#h-gm .bd',0,-150),['#5BB4E8','#BFE6FA'],8,70,50)});
+  hook(S[3].acts,1,()=>{P('roll',{dur:2});[700,1300].forEach(d=>T(()=>{FX.dust(FX.anchor('#h-egg .bd'),3);FX.dust(FX.anchor('#h-chest .bd'),3)},d));
+    T(()=>{['h-egg','h-chest'].forEach(id=>cls(id,'land',700));P('pop',{k:1.2});P('boing',{k:1.5,v:.5})},1990);T(()=>['h-egg','h-chest'].forEach(id=>$id(id).classList.add('tilt')),2300)});
+  hook(S[3].acts,2,()=>T(()=>{cls('h-egg','gasp',900);cls('h-chest','gasp',900);P('gasp',{v:.7});P('sob')},4300));
+  /* ===== 第5段 大家來幫忙 ===== */
+  hook(S[4].acts,0,()=>{P('slide');P('growl',{k:1.4,v:.5});const j=$id('h-jige');add(j,'fume',1400);
+    T(()=>{FX.emo(FX.lpt('#h-jige .bd',0,-185),'💢',1500);P('boing',{k:.8});T(()=>P('thud'),430)},1400)});
+  hook(S[4].acts,1,()=>{P('roll',{dur:2});[600,1300].forEach(d=>T(()=>{FX.dust(FX.anchor('#h-kim .bd'),3);FX.dust(FX.anchor('#h-cake .bd'),3)},d));
+    T(()=>{['h-kim','h-cake'].forEach(id=>cls(id,'land',700));P('clank',{k:.7,v:.6});P('pop',{k:1.3})},1990)});
+  hook(S[4].acts,2,()=>{['h-crab1','h-crab2','h-crab3'].forEach((c,i)=>T(()=>{P('pop',{k:1+i*.22});P('splash',{v:.4,dur:.5});cls(c,'popin',600);FX.burst(FX.lpt('#h-jar .bd',0,-120),['#9ADCF8','#fff'],6,50,30)},i*300));T(()=>P('scuttle'),900);T(()=>P('scuttle'),1700)});
+  hook(S[4].acts,3,()=>{add($('#matFlat'),'mad',3200);P('hmph');[300,800,1300].forEach(d=>T(()=>P('squish'),d))});
+  /* ===== 第6段 商量辦法 ===== */
+  hook(S[5].acts,0,()=>{HOUSE.forEach((id,i)=>T(()=>{cls(id,'cheer',900);P('pop',{k:1+i*.12,v:.5})},i*180));P('slurp');cls('h-gm','wipe',1000);P('relief',{v:.6});T(()=>P('jingle',{v:.7}),900);FX.emo(FX.lpt('#h-gm .bd',0,-195),'❤️',1600)});
+  hook(S[5].acts,1,()=>{for(let i=0;i<6;i++)T(()=>P('chat',{k:.8+Math.random()*.8}),i*450)});
+  hook(S[5].acts,2,()=>{HOUSE.forEach((id,i)=>{T(()=>P('tiptoe'),i*300);T(()=>P('pop',{k:.9+i*.15,v:.5}),i*300+1500)});T(()=>{P('splash',{v:.35,dur:.4});P('glug')},1900);T(()=>P('ding',{v:.5}),2650);T(()=>P('hush'),3300)});
+  /* ===== 第7段 老虎來了 ===== */
+  hook(S[6].seq,0,()=>{P('roar',{k:1.1});huge('吼——');steps('#h-tiger .bd',6,{first:190,gap:380,ramp:true})});
+  hook(S[6].seq,1,()=>{
+    T(()=>{P('whoosh',{v:.4})},0);
+    T(()=>{P('bonk');FX.stars(FX.lpt('#h-tiger .bd',-80,-178));FX.burst(FX.lpt('#h-tiger .bd',-80,-170),['#FFD43B','#fff'],6,50,10);T(()=>P('yelp',{v:.5}),250)},520)},
+    380,()=>{add($id('h-chest'),'wind',380);P('tick');T(()=>P('tick'),120);T(()=>P('tick'),240)});
+  hook(S[6].seq,2,()=>{
+    const t=$id('h-tiger'),e=$id('h-egg');add(t,'hit2',1600);add(e,'spin',520);P('whoosh',{v:.5});
+    T(()=>{P('splat');FX.burst(FX.lpt('#h-tiger .bd',-102,-118),['#FFF8E0','#F7B731','#fff'],14,90,40);FX.quake($('#H'),260);T(()=>P('yelp',{v:.5}),300)},520)},
+    320,()=>{add($id('h-egg'),'wind',320);P('boing',{k:.9,v:.5})});
+  hook(S[6].seq,3,()=>{
+    const t=$id('h-tiger');add(t,'hot',2400);P('whoosh',{v:.4});
+    T(()=>{P('splat',{k:.7,v:.6});P('hiss');T(()=>P('mmph'),250);const a=FX.lpt('#h-tiger .bd',-80,-120);FX.burst(a,['#7FC8F8','#fff'],8,80,60);
+      [0,300,600,900,1200,1500].forEach(d=>T(()=>FX.puff(FX.lpt('#h-tiger .bd',-80,-180)),d))},720)},
+    420,()=>{add($id('h-cake'),'wind',420);P('boing',{k:.7,v:.6})});
+  /* ===== 第8段 趕走老虎 ===== */
+  hook(S[7].seq,0,()=>{steps('#h-tiger .bd',3,{first:190,gap:380});
+    T(()=>{P('splash');FX.burst(FX.lpt('#h-jar .bd',0,-120),['#9ADCF8','#fff','#5DA9D6'],16,110,70);FX.quake($('#H'),250)},1600);T(()=>P('glug'),1900)});
+  hook(S[7].seq,1,()=>{P('snap');T(()=>P('snap'),140);T(()=>P('yelp'),260);cls('h-tiger','ouch',1100);FX.emo(FX.lpt('#h-tiger .bd',-80,-100),'💥',900)});
+  const landFx=()=>{P('thud');const a=FX.anchor('#h-tiger .bd',.5,1);FX.dust(a,6);if(a)FX.quake(a.svg,300);cls('matFlat','matsq',420)};
+  hook(S[7].seq,2,()=>{P('slide',{v:.4});T(()=>{P('boing');P('yelp',{v:.5})},900);T(landFx,1540);T(()=>{P('boing',{k:1.1});P('yelp',{v:.5})},1660);T(landFx,2300)});
+  hook(S[7].seq,3,()=>{P('swish');T(()=>P('wrap'),150);T(()=>P('mmph'),700)});
+  hook(S[7].seq,4,()=>{P('pop',{k:.8});steps('#h-tiger .bd',3,{first:190,gap:380});P('scream');
+    T(()=>{P('clack');T(()=>P('slip'),50);T(()=>{P('thud');const a=FX.anchor('#h-tiger .bd',.5,1);FX.dust(a,7);if(a)FX.quake(a.svg,350)},450)},1200)});
+  hook(S[7].seq,5,()=>{P('fall',{v:.7});T(()=>{P('clank');P('bloop');const a=FX.anchor('#h-kim .bd',.5,0);FX.dust(a,6);if(a)FX.quake(a.svg,350)},600);T(()=>P('ding',{v:.4,k:.6}),900)});
+  hook(S[7].seq,6,()=>{P('roll',{dur:3});P('doppler',{dur:2.8});[500,1100,1700,2300].forEach(d=>T(()=>FX.dust(FX.anchor('#h-kim .bd',.5,1),3),d));
+    T(()=>{FX.burst({svg:$('#H'),x:950,y:300},['#FFE45C','#fff'],10,60,0);P('ding',{k:1.2});P('sparkle')},3000);
+    T(()=>{cl('h-gm','happy');['h-gm','h-chest','h-jige'].forEach(id=>cls(id,'cheer',900));P('jingle')},3300)});
+  /* ===== 第9段 從此以後 ===== */
+  hook(S[8].acts,0,()=>{P('cheer');T(()=>P('fanfare'),150);[0,280,560,840].forEach((d,i)=>T(()=>P('pop',{k:1+i*.2,v:.5}),d));FX.confetti($('#E'),44)});
+
+  /* ===== 接在原本的函式外面 ===== */
+  const _speak=speak;speak=function(){SFX.duck(900);return _speak.apply(this,arguments)};          // 念課文時音效自動壓低
+  const _bubbleAt=bubbleAt;bubbleAt=function(id,who,text,ms=3500,dx=0){_bubbleAt(id,who,text,ms,dx);                // 說話的角色會點頭
+    later(()=>{const n=document.querySelector('#'+id);if(n&&n.classList){n.classList.add('talk');later(()=>n.classList.remove('talk'),Math.min(ms,3200))}},80)};
+  /* 音效開關：放在動作列最右邊 */
+  const btn=document.createElement('button');btn.id='sfxBtn';btn.type='button';btn.title='音效開關（預設開）';
+  btn.onclick=()=>{SFX.set(!SFX.on);if(SFX.on)SFX.play('pop')};
+  const _go=go;go=function(i){SFX.stopAll();_go(i);FX.clear();$('#acts').appendChild(btn);
+    if(S[cur].sc==='end'){later(()=>{const s=$('#E > g[transform^="translate(760,80)"]');if(s)replay(s,'signpop',900);P('jingle',{v:.7});FX.confetti($('#E'),18)},350)}
+    else if(SFX.log.length)P('page',{v:.6})};
+  $('#acts').appendChild(btn);SFX.set(SFX.on);
+})();
 </script>
 </body>
 </html>
