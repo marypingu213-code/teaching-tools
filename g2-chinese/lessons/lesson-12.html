@@ -215,6 +215,9 @@ a.hall-back{position:fixed;z-index:40;top:0;right:0;font-family:var(--kai);font-
   .scene{transition:none!important}
   #ov>.ovbye{transition:none!important}
 }
+/* ===== Flow 影片層（第一段） ===== */
+#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:6;background:#D3E8D6;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+#vid.on{opacity:1;visibility:visible;transition:opacity .5s ease,visibility 0s}
 </style>
 <script src="../../js/zh-tw-voice.js"></script>
 </head>
@@ -233,6 +236,8 @@ a.hall-back{position:fixed;z-index:40;top:0;right:0;font-family:var(--kai);font-
       <div class="scene html" id="sc-key"><div class="ws2"><div class="sheet" id="sheet"></div><div class="bank" id="bank"></div></div></div>
       <div class="scene html" id="sc-ph"><div class="sp"><div class="spl" id="phl"></div><div class="spr" id="phr"></div></div></div>
       <div class="scene html" id="sc-idiom"><div class="idi" id="idi"></div></div>
+      <video id="vid" muted playsinline preload="auto" aria-hidden="true"></video>
+      <audio id="amb" loop preload="auto" src="../media/lesson-12/ambient.m4a"></audio>
       <div id="ov"></div>
     </div>
     <div class="acts" id="acts"></div>
@@ -258,7 +263,7 @@ const NS="http://www.w3.org/2000/svg";
 function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
 let timers=[];let autoOn=false;
 function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t;}
-function stopAll(){timers.forEach(clearTimeout);timers=[];autoOn=false;try{speechSynthesis.cancel()}catch(e){};fadeOv();$('#pop').classList.remove('on');}
+function stopAll(){timers.forEach(clearTimeout);timers=[];autoOn=false;if(typeof hideVid==='function')hideVid();try{speechSynthesis.cancel()}catch(e){};fadeOv();$('#pop').classList.remove('on');}
 function ov(html,style,cls='badge'){const d=document.createElement('div');d.className=cls;d.innerHTML=html;Object.assign(d.style,style||{});$('#ov').appendChild(d);return d;}
 function temp(html,style,cls,ms=2000){const d=ov(html,style,cls);setTimeout(()=>d.remove(),ms);return d;}
 function say1(html,cls=''){$('#ov').querySelectorAll('.badge').forEach(b=>fadeEl(b));return ov(html,{left:'3%',top:'4%'},'badge '+cls)}
@@ -346,16 +351,36 @@ const ST=[
  {long:1,lines:['到野外上課，','去走森林的[[迷宮]]，','去{{逛}}動物的[[王國]]，','我們一起去找','彩色小鳥和','[[魚兒]]的家園。'],
   fx:[()=>say1('到野外上課，去森林！🌲'),()=>say1('走森林的迷宮 🌀'),()=>say1('逛動物的王國 👑'),()=>{say1('我們一起去找……');temp('🔍',{},'lens',3000)},()=>say1('彩色小鳥 🐦'),()=>say1('和魚兒的家園 🐟🏠','blue')]}
 ];
+/* ===== Flow 影片（第一段）：影片靜音，背景只放草原環境音 ===== */
+const VDIR='../media/lesson-12/';
+const VID={
+ 0:['l1-outdoor.mp4','l2-earth-book.mp4','l3-hill-model.mp4','l4-bees.mp4','l4-bees.mp4'],
+ 1:['l1-outdoor.mp4','p2-paper.mp4','p2-twig.mp4','p2-rainbow.mp4','p2-pond.mp4'],
+ 2:['l1-outdoor.mp4','p3-maze.mp4','p3-animals.mp4','p3-birds.mp4','p3-birds.mp4','p3-fish.mp4']
+};
+const vid=$('#vid'),amb=$('#amb');amb.volume=.35;
+let vidBroken=false;
+vid.addEventListener('error',()=>{vidBroken=true;hideVid()});
+function hideVid(){vid.classList.remove('on');vid.dataset.f='';try{vid.pause()}catch(e){}try{amb.pause()}catch(e){}}
+function showVid(sn,k){ // 回傳這一句要等影片多久（毫秒）
+  const list=VID[sn];if(!list||vidBroken){hideVid();return 0}
+  const f=list[k];const same=vid.dataset.f===f&&!vid.ended&&vid.classList.contains('on');
+  if(!same){vid.dataset.f=f;vid.src=VDIR+f;try{vid.currentTime=0}catch(e){}}
+  vid.classList.add('on');vid.play().catch(()=>{});amb.play().catch(()=>{});
+  if(list[k+1]===f)return 3500; // 下一句接著播同一段影片
+  return same?Math.max(0,((vid.duration||8)-vid.currentTime)*1000):8000;
+}
 let lineIdx=-1;
 function stateTo(sn,k){$('#F').setAttribute('class',['s'+(sn+1),...Array.from({length:k+1},(_,i)=>'a'+i)].join(' '));}
 function playLine(k,{onend}={}){
   const st=S[cur];if(st.st===undefined)return;const S_=ST[st.st];
   timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}
-  lineIdx=k;fadeOv();stateTo(st.st,k);S_.fx[k]();
+  lineIdx=k;fadeOv();stateTo(st.st,k);S_.fx[k]();const vms=showVid(st.st,k);
   $$('#txt .ln').forEach((l,i)=>{l.classList.toggle('on',i===k);l.classList.toggle('done',i<k)});
   $('#lineNo').textContent=`第 ${k+1} 句／共 ${S_.lines.length} 句`;
-  let done=false;const fin=()=>{if(done)return;done=true;onend&&onend()};
-  speak(S_.lines[k],()=>later(fin,700));later(fin,Math.max(2600,clean(S_.lines[k]).length*520+1500));
+  let done=false,sp=false,vd=vms<=0;const fin=()=>{if(done||!sp||!vd)return;done=true;onend&&onend()};
+  const spDone=()=>{sp=true;fin()};if(!vd)later(()=>{vd=true;fin()},vms+300);
+  speak(S_.lines[k],()=>later(spDone,700));later(spDone,Math.max(2600,clean(S_.lines[k]).length*520+1500));
 }
 function nextLine(){const st=S[cur];if(st.st===undefined)return;const n=ST[st.st].lines.length;if(lineIdx<n-1)playLine(lineIdx+1);else temp('這一段念完了！按「下一頁」繼續',{left:'50%',top:'45%',transform:'translateX(-50%)'},'badge',2000)}
 function autoPlay(){const st=S[cur];stopAll();lineIdx=-1;stateTo(st.st,-1);autoOn=true;const n=ST[st.st].lines.length;const step=i=>{if(!autoOn||i>=n){autoOn=false;return}playLine(i,{onend:()=>{if(autoOn)step(i+1)}})};later(()=>step(0),300);}
