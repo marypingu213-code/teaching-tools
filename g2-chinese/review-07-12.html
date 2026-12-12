@@ -10,6 +10,69 @@
 <style>
 :root{--panel:#fffdf4;--ink:#243e38;--soft:#516760;--gold:#ca792a;--green:#235846;--border:#c8d6c8;--sky:#f8bf75;--field:#f4d99d;--hill:#728d60}
 *{box-sizing:border-box}body{margin:0;background:#f7f4e9;color:var(--ink);font:18px/1.5 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}a{color:var(--green)}button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default;opacity:.42}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.wrap{width:min(1240px,100%);margin:auto;padding:14px clamp(14px,3.2vw,42px) 24px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-right:min(110px,22vw)}.top a{font-size:.87rem}.top span{font-size:.87rem;color:var(--soft)}h1{font-size:clamp(1.65rem,4vw,2.75rem);line-height:1.15;margin:.35em 0 .45em;letter-spacing:.025em}nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.button,nav button,.steps button,.word-list button{border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:.4em .76em;min-height:42px}.button:hover:not(:disabled),nav button:hover,.steps button:hover,.word-list button:hover{border-color:var(--green);background:#edf4e9}nav button[aria-pressed=true],.steps button[aria-pressed=true],.word-list button[aria-pressed=true],.primary,.primary:hover:not(:disabled){background:var(--green);color:white;border-color:var(--green)}.board{display:grid;grid-template-columns:minmax(275px,1fr) minmax(280px,1.36fr);min-height:380px;background:var(--panel);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 12px 27px #323e3520}.scene{position:relative;isolation:isolate;overflow:hidden;min-height:305px;background:linear-gradient(0deg,var(--field),var(--sky));display:grid;align-content:center;justify-items:center;text-align:center;padding:16px}.scene::before{content:"";position:absolute;z-index:-2;width:135%;height:50%;bottom:-23%;left:-17%;border-radius:50% 50% 0 0;background:var(--hill);box-shadow:160px -25px 0 -26px color-mix(in srgb,var(--hill),white 27%)}.scene::after{content:"";width:58px;height:58px;position:absolute;border-radius:50%;top:14%;right:15%;background:#fff9cf;z-index:-1;box-shadow:0 0 38px #fff6bb}.station{font-size:clamp(1.05rem,2.3vw,1.65rem);margin:.1em 0;position:relative}.props{display:flex;gap:.1em;align-items:center;justify-content:center;font-size:clamp(2rem,6vw,5rem);min-height:1.4em}.prop{display:inline-block;animation:scene-in .68s cubic-bezier(.2,.65,.25,1) both}.prop+ .prop{animation-delay:.13s}.scene[data-phase="1"] .prop:first-child{animation:slide-in .48s ease-out both}.scene[data-phase="2"] .prop:first-child{animation:hop-in .62s ease-out both}@keyframes scene-in{0%{opacity:0;translate:0 20px;scale:.84}100%{opacity:1;translate:0 0;scale:1}}@keyframes slide-in{from{opacity:0;translate:-.35em 0}to{opacity:1;translate:0 0}}@keyframes hop-in{0%{translate:0 0}40%{translate:0 -.23em}100%{translate:0 0}}.scene-caption{padding:.15em .7em;border-radius:99px;background:#fff8de;color:#374f45;font-size:.9rem;font-weight:700;margin:.3em 0}.lesson-panel{min-width:0;padding:clamp(15px,2.5vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:12px}.steps,.word-list,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.steps button{font-size:.95rem}.word-list button{font-size:1.15rem;min-width:42px}.flash{min-height:135px;display:grid;align-content:center;justify-items:start;animation:card-in .3s ease-out both}@keyframes card-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}.focus-char{font-size:clamp(4.5rem,11vw,8rem);font-family:"DFKai-SB","BiauKai","Noto Serif TC",serif;line-height:1.14}.bopo{font-size:1.45rem;color:var(--soft)}.focus-word{font-size:clamp(2.5rem,6vw,4.9rem);line-height:1.18;font-weight:700}.sentence{font-size:clamp(1.6rem,3.4vw,2.55rem);font-weight:700;line-height:1.45;margin:0}mark{background:#f8e3a2;color:inherit;border-radius:5px;padding:0 .05em}.hint{font-size:.95rem;color:var(--soft);margin:.35rem 0 0}.action-spacer{flex:1}.progress{font-size:.9rem;color:var(--soft);margin:8px 0 0}.quiz{padding:clamp(18px,3.5vw,38px);background:var(--panel);border:1px solid var(--border);border-radius:22px}.quiz h2{margin:0 0 8px;font-size:clamp(1.3rem,3vw,1.9rem)}.passage{padding:12px 17px;background:#edf3e8;border-radius:12px;font-size:clamp(1.15rem,2.7vw,1.65rem);margin:0;max-width:45em}.question{font-size:clamp(1.25rem,3vw,1.85rem);font-weight:700;margin:.6em 0}.answers{display:grid;gap:8px;max-width:52em}.answers button{text-align:left;padding:.45em .8em;font-size:clamp(1.04rem,2.4vw,1.45rem)}.answers button:disabled{opacity:1}.answers .correct{background:#dcefdc;border-color:#3c7955}.answers .wrong{background:#f9e4d7;border-color:#a76538}.feedback{min-height:1.65em;margin:.5em 0;font-weight:700}.result-list{padding-left:1.35em}.result-list li{margin:.35em 0}[hidden]{display:none!important}@media(max-width:675px){.board{grid-template-columns:1fr;min-height:0}.scene{min-height:142px}.props{font-size:2.7rem}.lesson-panel{gap:10px}.flash{min-height:115px}nav{gap:5px}nav button{padding:.34em .55em}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Keep teaching controls inside the usable screen, including browser toolbars. */
+body{overflow:hidden}
+.wrap{width:min(1500px,100%);height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto auto minmax(0,1fr);gap:clamp(4px,1dvh,12px);padding:max(7px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+h1,nav{margin:0}
+nav{gap:5px}
+nav button{flex:1 0 auto;white-space:nowrap}
+#review{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:3px}
+.board{height:100%;min-height:0}
+.scene{min-width:0;min-height:0}
+.lesson-panel{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:clamp(4px,1dvh,12px);padding:clamp(8px,2dvh,26px)}
+.flash{min-height:0;display:block;align-content:safe center;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.flash:focus-visible,.quiz-body:focus-visible,#result:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.focus-char{font-size:clamp(2.8rem,min(16dvh,13vw),9rem)}
+.focus-word{font-size:clamp(2rem,min(10dvh,9vw),5.5rem)}
+.sentence{font-size:clamp(1.25rem,min(5.8dvh,4.7vw),2.8rem)}
+.bopo{margin:.1em 0;font-size:clamp(1rem,3.4dvh,1.7rem)}
+.progress{margin:0}
+.quiz{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);padding:clamp(8px,2.4dvh,26px)}
+#quizCard{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;gap:6px}
+.quiz-body,#result{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 3px;scrollbar-gutter:stable}
+.quiz h2{margin:0 0 4px}
+.quiz .answers button{min-height:38px}
+@media(max-width:675px){
+  .board{grid-template-rows:clamp(66px,16dvh,120px) minmax(0,1fr)}
+  .scene{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:center;align-items:center;justify-items:start;column-gap:10px;padding:4px 13px;text-align:left}
+  .station{grid-column:1;grid-row:1;margin:0}.props{grid-column:2;grid-row:1/3;font-size:clamp(1.7rem,8vw,3.05rem)}.scene-caption{grid-column:1;grid-row:2;margin:0;font-size:.78rem}
+  .scene::after{width:32px;height:32px}
+  .actions,.steps,.word-list{gap:5px}
+  .actions .button{font-size:.88rem;padding:.33em .5em}
+  #replay{max-width:7.5em}
+  .action-spacer{display:none}
+  #next{margin-left:auto}
+  .passage{padding:7px 9px}
+}
+@media(max-width:430px){
+  nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  nav button{font-size:.86rem;padding:3px 2px;min-height:33px}
+  #stations button:last-child{grid-column:span 2}
+  .steps button,.word-list button{min-height:34px;padding:.23em .53em}
+  .word-list button{min-width:34px}
+}
+@media(max-height:590px){
+  .wrap{gap:4px}
+  h1{font-size:clamp(1.12rem,4.3dvh,1.7rem)}
+  .top{font-size:.8rem}
+  .button,nav button,.steps button,.word-list button{min-height:33px}
+  .progress{font-size:.76rem}
+  .quiz h2{font-size:clamp(1.07rem,3.4dvh,1.32rem)}
+  .quiz .answers{gap:4px}
+  .quiz .answers button{min-height:32px;padding:.24em .55em}
+  .quiz .question{margin:.22em 0}
+  .quiz .feedback{margin:.2em 0}
+}
+@media(max-height:460px) and (orientation:landscape){
+  .board{grid-template-columns:minmax(135px,.72fr) minmax(0,1.7fr);grid-template-rows:minmax(0,1fr)}
+  .scene{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;justify-items:center;text-align:center}
+  .station,.props,.scene-caption{grid-column:1;grid-row:auto}
+  .props{font-size:clamp(1.65rem,9dvh,3rem)}
+  .top span{display:none}
+  .lesson-panel{gap:3px;padding:5px 8px}
+  .focus-char{font-size:clamp(1.75rem,14dvh,3.6rem)}
+  .sentence{font-size:clamp(1.05rem,5.4dvh,1.5rem)}
+}
 </style>
 </head>
 <body>
@@ -22,7 +85,7 @@
   <div class="scene" id="scene"><h2 class="station" id="lessonTitle"></h2><div class="props" id="props" aria-hidden="true"></div><p class="scene-caption" id="stageStep"></p></div>
   <div class="lesson-panel">
     <div class="steps" id="steps" aria-label="切換練習"></div>
-    <div class="flash" id="flash" aria-live="polite" aria-atomic="true"></div>
+    <div class="flash" id="flash" tabindex="0" aria-label="複習內容" aria-live="polite" aria-atomic="true"></div>
     <div class="word-list" id="words" aria-label="選擇生字"></div>
     <div class="actions">
       <button class="button" id="read" type="button">🔊 朗讀</button>
@@ -38,13 +101,15 @@
 <section class="quiz" id="quiz" aria-label="文意選擇" hidden>
 <h2 id="quizTitle" tabindex="-1"></h2>
 <div id="quizCard">
+  <div class="quiz-body" tabindex="0" aria-label="短文、題目及答題回饋">
   <p class="passage" id="passage"></p>
   <p class="question" id="question"></p>
   <div class="answers" id="answers"></div>
   <p class="feedback" id="feedback" role="status"></p>
+  </div>
   <div class="actions"><button class="button" id="readQuestion" type="button">🔊 朗讀短文和題目</button><button class="button primary" id="nextQuestion" type="button" disabled>下一題</button></div>
 </div>
-<div id="result" hidden></div>
+<div id="result" tabindex="0" aria-label="測驗結果" hidden></div>
 </section>
 </main>
 <script>
@@ -432,6 +497,7 @@ function renderReview(){
   note.className=phase===0?'bopo':'hint';
   note.textContent=phase===0?bopo:phase===1?'找一找生字在哪裡。':'換你用「'+term+'」說一句話。';
   flash.replaceChildren(content,note);
+  flash.scrollTop=0;
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     flash.getAnimations().forEach(animation=>animation.cancel());
     flash.animate([{opacity:.55,translate:'0 6px'},{opacity:1,translate:'0 0'}],260);
@@ -484,13 +550,16 @@ function renderQuiz(){
     return;
   }
   const item=lessons[question], picked=answers[question];
+  if(picked===undefined)document.querySelector('.quiz-body').scrollTop=0;
   $('quizTitle').textContent='文意選擇 '+(question+1)+'／'+lessons.length+' · '+item.title;
   $('passage').textContent=item.story;
   $('question').textContent=item.q;
   $('answers').replaceChildren(...item.opts.map((text,i)=>{
     const b=button(circles[i]+' '+text,()=>{
       if(answers[question]!==undefined)return;
-      answers[question]=i;renderQuiz();$('nextQuestion').focus();
+      answers[question]=i;renderQuiz();
+      $('feedback').scrollIntoView({block:'nearest'});
+      $('nextQuestion').focus({preventScroll:true});
     },'button');
     if(picked!==undefined){
       b.disabled=true;
