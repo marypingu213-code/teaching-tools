@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f4e9">
+<title>二上國語複習列車｜第七～十二課</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script defer src="../js/zh-tw-voice.js"></script>
+<style>
+:root{--panel:#fffdf4;--ink:#243e38;--soft:#516760;--gold:#ca792a;--green:#235846;--border:#c8d6c8;--sky:#f8bf75;--field:#f4d99d;--hill:#728d60}
+*{box-sizing:border-box}body{margin:0;background:#f7f4e9;color:var(--ink);font:18px/1.5 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}a{color:var(--green)}button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default;opacity:.42}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.wrap{width:min(1240px,100%);margin:auto;padding:14px clamp(14px,3.2vw,42px) 24px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-right:min(110px,22vw)}.top a{font-size:.87rem}.top span{font-size:.87rem;color:var(--soft)}h1{font-size:clamp(1.65rem,4vw,2.75rem);line-height:1.15;margin:.35em 0 .45em;letter-spacing:.025em}nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.button,nav button,.steps button,.word-list button{border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:.4em .76em;min-height:42px}.button:hover:not(:disabled),nav button:hover,.steps button:hover,.word-list button:hover{border-color:var(--green);background:#edf4e9}nav button[aria-pressed=true],.steps button[aria-pressed=true],.word-list button[aria-pressed=true],.primary,.primary:hover:not(:disabled){background:var(--green);color:white;border-color:var(--green)}.board{display:grid;grid-template-columns:minmax(275px,1fr) minmax(280px,1.36fr);min-height:380px;background:var(--panel);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 12px 27px #323e3520}.scene{position:relative;isolation:isolate;overflow:hidden;min-height:305px;background:linear-gradient(0deg,var(--field),var(--sky));display:grid;align-content:center;justify-items:center;text-align:center;padding:16px}.scene::before{content:"";position:absolute;z-index:-2;width:135%;height:50%;bottom:-23%;left:-17%;border-radius:50% 50% 0 0;background:var(--hill);box-shadow:160px -25px 0 -26px color-mix(in srgb,var(--hill),white 27%)}.scene::after{content:"";width:58px;height:58px;position:absolute;border-radius:50%;top:14%;right:15%;background:#fff9cf;z-index:-1;box-shadow:0 0 38px #fff6bb}.station{font-size:clamp(1.05rem,2.3vw,1.65rem);margin:.1em 0;position:relative}.props{display:flex;gap:.1em;align-items:center;justify-content:center;font-size:clamp(2rem,6vw,5rem);min-height:1.4em}.prop{display:inline-block;animation:scene-in .68s cubic-bezier(.2,.65,.25,1) both}.prop+ .prop{animation-delay:.13s}.scene[data-phase="1"] .prop:first-child{animation:slide-in .48s ease-out both}.scene[data-phase="2"] .prop:first-child{animation:hop-in .62s ease-out both}@keyframes scene-in{0%{opacity:0;translate:0 20px;scale:.84}100%{opacity:1;translate:0 0;scale:1}}@keyframes slide-in{from{opacity:0;translate:-.35em 0}to{opacity:1;translate:0 0}}@keyframes hop-in{0%{translate:0 0}40%{translate:0 -.23em}100%{translate:0 0}}.scene-caption{padding:.15em .7em;border-radius:99px;background:#fff8de;color:#374f45;font-size:.9rem;font-weight:700;margin:.3em 0}.lesson-panel{min-width:0;padding:clamp(15px,2.5vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:12px}.steps,.word-list,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.steps button{font-size:.95rem}.word-list button{font-size:1.15rem;min-width:42px}.flash{min-height:135px;display:grid;align-content:center;justify-items:start;animation:card-in .3s ease-out both}@keyframes card-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}.focus-char{font-size:clamp(4.5rem,11vw,8rem);font-family:"DFKai-SB","BiauKai","Noto Serif TC",serif;line-height:1.14}.bopo{font-size:1.45rem;color:var(--soft)}.focus-word{font-size:clamp(2.5rem,6vw,4.9rem);line-height:1.18;font-weight:700}.sentence{font-size:clamp(1.6rem,3.4vw,2.55rem);font-weight:700;line-height:1.45;margin:0}mark{background:#f8e3a2;color:inherit;border-radius:5px;padding:0 .05em}.hint{font-size:.95rem;color:var(--soft);margin:.35rem 0 0}.action-spacer{flex:1}.progress{font-size:.9rem;color:var(--soft);margin:8px 0 0}.quiz{padding:clamp(18px,3.5vw,38px);background:var(--panel);border:1px solid var(--border);border-radius:22px}.quiz h2{margin:0 0 8px;font-size:clamp(1.3rem,3vw,1.9rem)}.passage{padding:12px 17px;background:#edf3e8;border-radius:12px;font-size:clamp(1.15rem,2.7vw,1.65rem);margin:0;max-width:45em}.question{font-size:clamp(1.25rem,3vw,1.85rem);font-weight:700;margin:.6em 0}.answers{display:grid;gap:8px;max-width:52em}.answers button{text-align:left;padding:.45em .8em;font-size:clamp(1.04rem,2.4vw,1.45rem)}.answers button:disabled{opacity:1}.answers .correct{background:#dcefdc;border-color:#3c7955}.answers .wrong{background:#f9e4d7;border-color:#a76538}.feedback{min-height:1.65em;margin:.5em 0;font-weight:700}.result-list{padding-left:1.35em}.result-list li{margin:.35em 0}[hidden]{display:none!important}@media(max-width:675px){.board{grid-template-columns:1fr;min-height:0}.scene{min-height:142px}.props{font-size:2.7rem}.lesson-panel{gap:10px}.flash{min-height:115px}nav{gap:5px}nav button{padding:.34em .55em}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top"><a class="hall-back" href="./">← 回二上國語大廳</a><span>二年級上學期</span></div>
+<h1>國語複習列車</h1>
+<nav id="stations" aria-label="選擇複習課次"></nav>
+<section id="review" aria-label="生字、造詞與造句">
+<div class="board">
+  <div class="scene" id="scene"><h2 class="station" id="lessonTitle"></h2><div class="props" id="props" aria-hidden="true"></div><p class="scene-caption" id="stageStep"></p></div>
+  <div class="lesson-panel">
+    <div class="steps" id="steps" aria-label="切換練習"></div>
+    <div class="flash" id="flash" aria-live="polite" aria-atomic="true"></div>
+    <div class="word-list" id="words" aria-label="選擇生字"></div>
+    <div class="actions">
+      <button class="button" id="read" type="button">🔊 朗讀</button>
+      <button class="button" id="replay" type="button">↻ 重播動畫</button>
+      <span class="action-spacer"></span>
+      <button class="button" id="previous" type="button">上一張</button>
+      <button class="button primary" id="next" type="button">下一張</button>
+    </div>
+  </div>
+</div>
+<p class="progress" id="progress"></p>
+</section>
+<section class="quiz" id="quiz" aria-label="文意選擇" hidden>
+<h2 id="quizTitle" tabindex="-1"></h2>
+<div id="quizCard">
+  <p class="passage" id="passage"></p>
+  <p class="question" id="question"></p>
+  <div class="answers" id="answers"></div>
+  <p class="feedback" id="feedback" role="status"></p>
+  <div class="actions"><button class="button" id="readQuestion" type="button">🔊 朗讀短文和題目</button><button class="button primary" id="nextQuestion" type="button" disabled>下一題</button></div>
+</div>
+<div id="result" hidden></div>
+</section>
+</main>
+<script>
+const lessons = [
+  {
+    "title": "等兔子來撞樹",
+    "icons": [
+      "🐇",
+      "🌳"
+    ],
+    "palette": [
+      "#f8bf75",
+      "#f4d99d",
+      "#728d60"
+    ],
+    "cards": [
+      [
+        "撞",
+        "ㄓㄨㄤˋ",
+        "撞到",
+        "小兔跑得太快，不小心撞到了樹。"
+      ],
+      [
+        "等",
+        "ㄉㄥˇ",
+        "等待",
+        "我在校門口等待爸爸來接我。"
+      ],
+      [
+        "兔",
+        "ㄊㄨˋ",
+        "兔子",
+        "兔子豎起耳朵，聽見了腳步聲。"
+      ],
+      [
+        "農",
+        "ㄋㄨㄥˊ",
+        "農夫",
+        "農夫一早就到田裡除草。"
+      ],
+      [
+        "守",
+        "ㄕㄡˇ",
+        "守著",
+        "小狗守著門口，等主人回家。"
+      ]
+    ],
+    "story": "農夫看見一隻兔子撞上樹。從那天起，他不再耕田，只守在樹旁等兔子。日子一天天過去，兔子沒有再來。",
+    "q": "農夫後來為什麼天天守在樹旁？",
+    "opts": [
+      "他想在樹下種菜。",
+      "他想再等到一隻兔子。",
+      "他想幫樹澆水。"
+    ],
+    "a": 1,
+    "why": "他以為還會有兔子撞上樹，所以天天在樹旁等。"
+  },
+  {
+    "title": "角和腳",
+    "icons": [
+      "🦌",
+      "🌿"
+    ],
+    "palette": [
+      "#bbdfe2",
+      "#daf2e7",
+      "#48918e"
+    ],
+    "cards": [
+      [
+        "角",
+        "ㄐㄧㄠˇ",
+        "鹿角",
+        "鹿角好像兩根分開的樹枝。"
+      ],
+      [
+        "腳",
+        "ㄐㄧㄠˇ",
+        "腳步",
+        "上課鐘響了，大家加快腳步。"
+      ],
+      [
+        "渴",
+        "ㄎㄜˇ",
+        "口渴",
+        "跑完步後，我覺得口渴。"
+      ],
+      [
+        "追",
+        "ㄓㄨㄟ",
+        "追趕",
+        "小狗在草地上追趕皮球。"
+      ],
+      [
+        "救",
+        "ㄐㄧㄡˋ",
+        "救命",
+        "游泳時遇到危險，可以大聲喊救命。"
+      ]
+    ],
+    "story": "花鹿很喜歡自己漂亮的角。被獅子追趕時，牠的角被樹枝卡住。後來，牠靠瘦長的腳跑離了危險。",
+    "q": "花鹿最後靠什麼離開危險？",
+    "opts": [
+      "漂亮的角。",
+      "河裡的倒影。",
+      "瘦長的腳。"
+    ],
+    "a": 2,
+    "why": "漂亮的角被樹枝卡住，瘦長的腳卻幫牠跑走。"
+  },
+  {
+    "title": "赤腳國王",
+    "icons": [
+      "👑",
+      "👟"
+    ],
+    "palette": [
+      "#ffd995",
+      "#f9e8be",
+      "#986d98"
+    ],
+    "cards": [
+      [
+        "赤",
+        "ㄔˋ",
+        "赤腳",
+        "弟弟赤腳踩在沙灘上。"
+      ],
+      [
+        "熱",
+        "ㄖㄜˋ",
+        "炎熱",
+        "夏天很炎熱，大家都想喝水。"
+      ],
+      [
+        "踩",
+        "ㄘㄞˇ",
+        "踩到",
+        "下雨天走路，要小心別踩到水坑。"
+      ],
+      [
+        "馬",
+        "ㄇㄚˇ",
+        "馬車",
+        "馬車慢慢走過村子。"
+      ],
+      [
+        "法",
+        "ㄈㄚˇ",
+        "辦法",
+        "我們一起想辦法，把風箏拿下來。"
+      ]
+    ],
+    "story": "國王下了馬車，才發現外面的路很難走。他希望大家都能舒服地走路。孩子們想到把小塊地毯穿在腳上，走到哪裡都能用。",
+    "q": "故事裡的「隨身地毯」最像我們現在用的什麼？",
+    "opts": [
+      "鞋子。",
+      "雨傘。",
+      "帽子。"
+    ],
+    "a": 0,
+    "why": "隨身地毯穿在腳上，能保護腳，就像鞋子。"
+  },
+  {
+    "title": "去農場玩",
+    "icons": [
+      "🐑",
+      "🌾"
+    ],
+    "palette": [
+      "#f3d68b",
+      "#e8f2b9",
+      "#7ba074"
+    ],
+    "cards": [
+      [
+        "群",
+        "ㄑㄩㄣˊ",
+        "成群",
+        "成群的羊在草地上吃草。"
+      ],
+      [
+        "揮",
+        "ㄏㄨㄟ",
+        "揮手",
+        "我在路口向朋友揮手。"
+      ],
+      [
+        "忽",
+        "ㄏㄨ",
+        "忽然",
+        "天空忽然下起大雨。"
+      ],
+      [
+        "聽",
+        "ㄊㄧㄥ",
+        "聽見",
+        "我聽見窗外有鳥叫聲。"
+      ],
+      [
+        "景",
+        "ㄐㄧㄥˇ",
+        "景色",
+        "山上的景色真美，我想畫下來。"
+      ]
+    ],
+    "story": "我在農場看見好多白白的羊。聽到小羊叫，我開心地向牠揮手，牠卻跑開了。天快黑了，我只好和小羊說再見。",
+    "q": "「我」為什麼要和小羊說再見？",
+    "opts": [
+      "小羊正在吃草。",
+      "天快黑了，該回家了。",
+      "農場裡沒有羊了。"
+    ],
+    "a": 1,
+    "why": "「我」還想跟小羊玩，可是天快黑了，只好回家。"
+  },
+  {
+    "title": "幸福湯圓",
+    "icons": [
+      "🍡",
+      "🥣"
+    ],
+    "palette": [
+      "#ffd3c7",
+      "#f9e7bf",
+      "#b97177"
+    ],
+    "cards": [
+      [
+        "至",
+        "ㄓˋ",
+        "冬至",
+        "冬至那天，我們一起吃湯圓。"
+      ],
+      [
+        "米",
+        "ㄇㄧˇ",
+        "糯米",
+        "奶奶用糯米粉做點心。"
+      ],
+      [
+        "湯",
+        "ㄊㄤ",
+        "湯圓",
+        "大家把湯圓搓得圓圓的。"
+      ],
+      [
+        "妹",
+        "ㄇㄟˋ",
+        "妹妹",
+        "妹妹把玩具收進盒子裡。"
+      ],
+      [
+        "盯",
+        "ㄉㄧㄥ",
+        "盯著",
+        "我盯著小芽看，想知道它何時長高。"
+      ]
+    ],
+    "story": "冬至那天，媽媽把糯米團做成不同的顏色。我想做小牛，妹妹想做小魚。我們一起做動物湯圓，邊吃邊笑。",
+    "q": "「我」覺得幸福，最主要是因為什麼？",
+    "opts": [
+      "今天不用出門。",
+      "媽媽買了新玩具。",
+      "可以和家人一起做湯圓。"
+    ],
+    "a": 2,
+    "why": "大家一起做、一起吃，湯圓裡有全家的笑聲。"
+  },
+  {
+    "title": "到野外上課",
+    "icons": [
+      "🦋",
+      "🌼"
+    ],
+    "palette": [
+      "#bddd97",
+      "#eaf2c7",
+      "#51957d"
+    ],
+    "cards": [
+      [
+        "野",
+        "ㄧㄝˇ",
+        "野外",
+        "我們到野外觀察小昆蟲。"
+      ],
+      [
+        "本",
+        "ㄅㄣˇ",
+        "課本",
+        "請把國語課本打開。"
+      ],
+      [
+        "蜂",
+        "ㄈㄥ",
+        "蜜蜂",
+        "蜜蜂在花朵旁飛來飛去。"
+      ],
+      [
+        "蝶",
+        "ㄉㄧㄝˊ",
+        "蝴蝶",
+        "一隻蝴蝶停在花瓣上。"
+      ],
+      [
+        "湖",
+        "ㄏㄨˊ",
+        "小湖",
+        "幾隻鴨子在小湖裡游泳。"
+      ]
+    ],
+    "story": "我們到野外上課，把大地想成課本，把草地想成畫紙。看見飛舞的蜜蜂和蝴蝶，就像看見會動的圖片。",
+    "q": "這一課把什麼比成畫紙？",
+    "opts": [
+      "草地。",
+      "小湖。",
+      "彩虹。"
+    ],
+    "a": 0,
+    "why": "草地像畫紙。小湖像調色盤，彩虹像顏料。"
+  }
+];
+const labels = ['認生字','練造詞','試造句'];
+const numbers = ['七','八','九','十','十一','十二'];
+const circles = ['①','②','③'];
+const $ = id => document.getElementById(id);
+let lesson=0, word=0, phase=0, question=0, answers=[], showingQuiz=false;
+function button(text, click, cls=''){
+  const b=document.createElement('button');
+  b.type='button';b.textContent=text;b.className=cls;b.onclick=click;
+  return b;
+}
+function pressed(node,on){node.setAttribute('aria-pressed',String(on));}
+function speak(value){
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(value);
+  utterance.lang='zh-TW';utterance.rate=.82;
+  if(typeof window.zhTwSpeak==='function')window.zhTwSpeak(utterance);
+  else speechSynthesis.speak(utterance);
+}
+function stopSpeech(){window.speechSynthesis?.cancel();}
+function addMarked(node,value,part){
+  let cursor=0;
+  for(let at=value.indexOf(part);at>=0;at=value.indexOf(part,cursor)){
+    node.append(value.slice(cursor,at));
+    const mark=document.createElement('mark');mark.textContent=part;node.append(mark);
+    cursor=at+part.length;
+  }
+  node.append(value.slice(cursor));
+}
+const stationButtons=lessons.map((item,i)=>button('第'+numbers[i]+'課',()=>openLesson(i)));
+const quizButton=button('文意選擇',()=>openQuiz());
+$('stations').append(...stationButtons,quizButton);
+const stepButtons=labels.map((name,i)=>button(name,()=>{phase=i;renderReview()}));
+$('steps').append(...stepButtons);
+function updateNav(){
+  stationButtons.forEach((b,i)=>pressed(b,!showingQuiz&&lesson===i));
+  pressed(quizButton,showingQuiz);
+}
+function animateScene(){
+  const item=lessons[lesson], props=$('props');
+  props.replaceChildren(...item.icons.map(icon=>{
+    const shape=document.createElement('span');shape.className='prop';shape.textContent=icon;return shape;
+  }));
+}
+function renderReview(){
+  stopSpeech();
+  const item=lessons[lesson], [char,bopo,term,line]=item.cards[word];
+  const scene=$('scene');
+  ['--sky','--field','--hill'].forEach((name,i)=>scene.style.setProperty(name,item.palette[i]));
+  scene.dataset.phase=String(phase);
+  $('lessonTitle').textContent=item.title;
+  $('stageStep').textContent=labels[phase];
+  animateScene();
+  stepButtons.forEach((b,i)=>pressed(b,phase===i));
+  const flash=$('flash');
+  const content=document.createElement(phase===2?'p':'div');
+  content.className=['focus-char','focus-word','sentence'][phase];
+  if(phase===0)content.textContent=char;
+  else if(phase===1)addMarked(content,term,char);
+  else addMarked(content,line,line.includes(term)?term:char);
+  const note=document.createElement('p');
+  note.className=phase===0?'bopo':'hint';
+  note.textContent=phase===0?bopo:phase===1?'找一找生字在哪裡。':'換你用「'+term+'」說一句話。';
+  flash.replaceChildren(content,note);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    flash.getAnimations().forEach(animation=>animation.cancel());
+    flash.animate([{opacity:.55,translate:'0 6px'},{opacity:1,translate:'0 0'}],260);
+  }
+  $('words').replaceChildren(...item.cards.map(([glyph],i)=>{
+    const b=button(glyph,()=>{word=i;phase=0;renderReview();$('words').children[i].focus()});
+    b.setAttribute('aria-label','複習生字 '+glyph);pressed(b,word===i);return b;
+  }));
+  $('progress').textContent='第'+numbers[lesson]+'課 · 生字 '+(word+1)+'／'+item.cards.length+' · '+labels[phase];
+  $('previous').disabled=lesson===0&&word===0&&phase===0;
+  $('next').textContent=phase<2?['看造詞','看造句'][phase]:word<item.cards.length-1?'下一個生字':lesson<lessons.length-1?'下一課':'開始文意選擇';
+  updateNav();
+}
+function openLesson(i){
+  lesson=i;word=0;phase=0;showingQuiz=false;
+  $('review').hidden=false;$('quiz').hidden=true;
+  renderReview();
+}
+function advance(){
+  if(phase<2)phase++;
+  else if(word<lessons[lesson].cards.length-1){word++;phase=0;}
+  else if(lesson<lessons.length-1){openLesson(lesson+1);return;}
+  else {openQuiz();return;}
+  renderReview();
+}
+function retreat(){
+  if(phase>0)phase--;
+  else if(word>0){word--;phase=2;}
+  else if(lesson>0){lesson--;word=lessons[lesson].cards.length-1;phase=2;}
+  else return;
+  renderReview();
+}
+function openQuiz(reset=false){
+  stopSpeech();
+  if(reset){question=0;answers=[];}
+  showingQuiz=true;$('review').hidden=true;$('quiz').hidden=false;
+  updateNav();renderQuiz();$('quizTitle').focus();
+}
+function renderQuiz(){
+  const complete=question>=lessons.length;
+  $('quizCard').hidden=complete;$('result').hidden=!complete;
+  if(complete){
+    const score=answers.filter((pick,i)=>pick===lessons[i].a).length;
+    $('quizTitle').textContent='完成文意選擇 · 答對 '+score+'／'+lessons.length+' 題';
+    const list=document.createElement('ul');list.className='result-list';
+    lessons.forEach((item,i)=>{
+      const li=document.createElement('li');li.textContent='第'+numbers[i]+'課 '+item.title+' · '+(answers[i]===item.a?'答對':'再複習：'+item.why);list.append(li);
+    });
+    $('result').replaceChildren(list,button('再做一次',()=>openQuiz(true),'button primary'),document.createTextNode(' '),button('回第七課',()=>{openLesson(0);stationButtons[0].focus()},'button'));
+    return;
+  }
+  const item=lessons[question], picked=answers[question];
+  $('quizTitle').textContent='文意選擇 '+(question+1)+'／'+lessons.length+' · '+item.title;
+  $('passage').textContent=item.story;
+  $('question').textContent=item.q;
+  $('answers').replaceChildren(...item.opts.map((text,i)=>{
+    const b=button(circles[i]+' '+text,()=>{
+      if(answers[question]!==undefined)return;
+      answers[question]=i;renderQuiz();$('nextQuestion').focus();
+    },'button');
+    if(picked!==undefined){
+      b.disabled=true;
+      if(i===item.a)b.classList.add('correct');
+      else if(i===picked)b.classList.add('wrong');
+    }
+    return b;
+  }));
+  $('feedback').textContent=picked===undefined?'':(picked===item.a?'答對了！':'正確答案是 '+circles[item.a]+'。')+item.why;
+  $('nextQuestion').disabled=picked===undefined;
+  $('nextQuestion').textContent=question===lessons.length-1?'看結果':'下一題';
+}
+$('previous').onclick=retreat;
+$('next').onclick=advance;
+$('replay').onclick=animateScene;
+$('read').onclick=()=>{const [char,,term,line]=lessons[lesson].cards[word];speak([char,term,line][phase]);};
+$('readQuestion').onclick=()=>{
+  const item=lessons[question];
+  speak([item.story,item.q,...item.opts.map((option,i)=>'選項'+['一','二','三'][i]+'，'+option)].join(' '));
+};
+$('nextQuestion').onclick=()=>{if(answers[question]!==undefined){stopSpeech();question++;renderQuiz();$('quizTitle').focus()}};
+document.addEventListener('keydown',e=>{
+  if(showingQuiz||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(e.key==='ArrowRight'){e.preventDefault();advance();}
+  else if(e.key==='ArrowLeft'){e.preventDefault();retreat();}
+});
+openLesson(0);
+</script>
+</body>
+</html>
