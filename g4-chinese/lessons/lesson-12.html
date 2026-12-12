@@ -113,8 +113,7 @@ aside{background:var(--panel);border-radius:20px;padding:1.4vh 1.4vh;display:gri
 #v3fog{transition:opacity 4s}
 #dusk5{opacity:0;transition:opacity 3s}.dusk #dusk5{opacity:.55}
 .passer{transition:transform 6s linear}
-.passing .passer{transform:translateX(1300px)}
-.passing .passer.b{transform:translateX(-1300px)}
+
 #steam5 path{animation:steam 2.4s ease-out infinite}
 @keyframes steam{from{transform:translateY(0);opacity:.9}to{transform:translateY(-60px);opacity:0}}
 #clump{transition:transform 1s cubic-bezier(.5,0,1,1)}
@@ -213,6 +212,37 @@ a.hall-back{position:fixed;z-index:40;top:0;right:0;font-family:var(--kai);font-
   .scene svg *{animation:none!important;transition-duration:.25s!important;transition-delay:0s!important}
   .scene{transition:none!important}
   #ov>.ovbye{transition:none!important}
+}
+/* Storybook lighting and motion */
+.stage{isolation:isolate;border:1px solid #78939b;background:#b5ccd3;box-shadow:0 9px 24px #243c4726}
+.stage:has(#sc-8.on,#sc-9.on){background:#202d49}
+.scene{pointer-events:none;transition:opacity .38s ease,visibility 0s .38s}
+.scene.on{pointer-events:auto;z-index:1;transition:opacity .38s ease,visibility 0s}
+.scene.on.html{pointer-events:auto}
+.acts button{box-shadow:0 2px 0 #2f6f7833}
+.acts button:active{transform:translateY(1px)}
+.acts button[aria-pressed="true"]{background:var(--teal);color:#fff}
+#tchip{background:#233c4bea;border:1px solid #ffffff66}
+#tchip.on,.badge,.bubble{animation:story-caption .25s ease-out both}
+@keyframes story-caption{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+@keyframes story-walk{0%,50%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4px) rotate(-1.6deg)}75%{transform:translateY(-4px) rotate(1.6deg)}}
+.walk .bd{animation:story-walk .72s ease-in-out infinite}
+.sing .bd{animation:story-walk .98s ease-in-out var(--bdl,0s) infinite}
+.flake{animation:story-snow var(--fall) linear var(--start) infinite}
+.heavy .flake{animation-duration:calc(var(--fall) * .65)}
+@keyframes story-snow{0%{transform:translate(0,-25px);opacity:0}10%,82%{opacity:var(--snow-alpha)}100%{transform:translate(var(--drift),595px);opacity:0}}
+.passing .passer>.mv{animation:story-pass 5.8s linear both}
+.passing .passer.b>.mv{--pass-distance:-1350px}
+@keyframes story-pass{from{transform:translateX(0)}to{transform:translateX(var(--pass-distance,1350px))}}
+#door9{transition:transform 1.05s cubic-bezier(.4,0,.2,1)}
+.opened #door9{transform:translateX(-420px)}
+#light9{opacity:0;transition:opacity .9s ease}
+.opened #light9{opacity:.75}
+#v9 .gift{transition:opacity .45s}
+@media(prefers-reduced-motion:reduce){
+  .stage *, .acts button{animation:none!important;transition:none!important}
+  .passing .passer>.mv{transform:translateX(calc(var(--pass-distance,1350px) * .46))}
+  .flake{opacity:var(--snow-alpha)}
 }
 </style>
 <script src="../../js/zh-tw-voice.js"></script>
@@ -328,7 +358,15 @@ function jizo(parent,id,x,y,s=1){const c=charG(parent,id,x,y,s);c.g.classList.ad
   <g class="kasa" transform="translate(0,-128)">${kasaPath(44,18)}</g>
   <g class="jscarf"><path d="M-28,-118 Q0,-160 28,-118 L24,-108 Q0,-134 -24,-108Z" fill="#3E6E8E"/><circle cx="26" cy="-114" r="6" fill="#3E6E8E"/></g>`;return c;}
 function person(parent,x,y,s,col,cls=''){const c=charG(parent,'',x,y,s);c.g.setAttribute('class','passer '+cls);c.bd.innerHTML=`<path d="M-24,0 L-18,-80 L18,-80 L24,0Z" fill="${col}"/><circle cx="0" cy="-100" r="20" fill="#EAC6A0"/><path d="M-20,-104 q2,-18 20,-18 q18,0 20,18 q-10,-10 -20,-10 q-10,0 -20,10Z" fill="#2A2A2A"/>${face(0,-100,'#3A2A1A',2.4)}`;return c;}
-function snow(parent,n=50){const g=el('g',{},parent);for(let k=0;k<n;k++)el('circle',{class:'flake',cx:Math.random()*1000,cy:Math.random()*-80,r:2+Math.random()*3.5,fill:'#fff',style:`animation-delay:${-Math.random()*6}s`},g);return g;}
+function snow(parent,count=32){
+  const layer=el('g',{'aria-hidden':'true','pointer-events':'none'},parent);
+  for(let i=0;i<count;i++){
+    const depth=i%3;
+    el('circle',{class:'flake',cx:Math.random()*1080-75,cy:Math.random()*-35,r:1.25+depth*1.1,fill:'#fff',
+      style:`--fall:${7.8-depth*1.65+Math.random()}s;--start:${-Math.random()*8}s;--drift:${30+depth*34}px;--snow-alpha:${.34+depth*.24}`},layer);
+  }
+  return layer;
+}
 function hutInside(svg){svg.insertAdjacentHTML('beforeend',`<rect width="1000" height="560" fill="#C9B48E"/><rect x="0" y="0" width="1000" height="60" fill="#8A6A3A"/><g stroke="#7A5A2A" stroke-width="8"><line x1="0" y1="60" x2="1000" y2="60"/><line x1="250" y1="60" x2="250" y2="420"/><line x1="750" y1="60" x2="750" y2="420"/></g>
   <rect x="300" y="110" width="160" height="120" fill="#2B3A56"/><g stroke="#7A5A2A" stroke-width="6"><line x1="353" y1="110" x2="353" y2="230"/><line x1="406" y1="110" x2="406" y2="230"/><rect x="300" y="110" width="160" height="120" fill="none"/></g>
   <rect y="420" width="1000" height="140" fill="#B9965E"/><rect x="430" y="440" width="140" height="40" fill="#5A4A3A"/><path d="M450,440 q50,-30 100,0" fill="#E8742A" opacity=".8"/>`);}
@@ -364,7 +402,7 @@ function hutInside(svg){svg.insertAdjacentHTML('beforeend',`<rect width="1000" h
   oldwoman($('#c2'),'ow2',250,470,1.1);oldman($('#c2'),'om2',620,470,1.1);
   // v3 snowstorm path
   const v3=$('#v3');v3.innerHTML='<rect width="1000" height="560" fill="#C9D6DC"/><path d="M0,300 L200,200 L400,280 L600,180 L800,260 L1000,200 L1000,560 L0,560Z" fill="#E6EDF0"/><path d="M360,560 Q470,420 520,300 L540,300 Q560,420 700,560Z" fill="#D4DDE1"/><g id="c3"></g><rect id="v3fog" width="1000" height="560" fill="#fff" opacity="0"/>';
-  oldman($('#c3'),'om3',540,540,1.3);const s3=snow(v3,90);v3.classList.add('heavy');
+  oldman($('#c3'),'om3',540,540,1.3);snow(v3,51);v3.classList.add('heavy');
   // v4 roadside jizos
   const v4=$('#v4');v4.innerHTML='<rect width="1000" height="560" fill="#D3DFE4"/><path d="M0,330 L180,240 L360,320 L560,230 L760,300 L1000,250 L1000,560 L0,560Z" fill="#EAF0F2"/><rect y="440" width="1000" height="120" fill="#F4F7F8"/><g id="jz4"></g><g id="c4"></g>';
   snow(v4,30);
@@ -406,13 +444,50 @@ function hutInside(svg){svg.insertAdjacentHTML('beforeend',`<rect width="1000" h
    <g id="far9"></g>
    <g id="gifts9"></g>
    <rect x="0" y="0" width="300" height="560" fill="#8A6A4A"/><rect x="300" y="0" width="30" height="560" fill="#5A4A2A"/>
-   <rect id="door9" x="330" y="0" width="420" height="560" fill="#A0805A" stroke="#5A4A2A" stroke-width="6"/>
+   <defs><clipPath id="doorway9"><rect x="330" width="420" height="560"/></clipPath></defs>
+   <g clip-path="url(#doorway9)"><g id="door9">
+     <rect x="330" y="0" width="420" height="560" fill="#A0805A" stroke="#5A4A2A" stroke-width="6"/>
+     <rect x="354" y="30" width="372" height="500" rx="5" fill="none" stroke="#5A4A2A" stroke-width="5" opacity=".65"/>
+     <path d="M448 31V530 M542 31V530 M636 31V530" fill="none" stroke="#6D5135" stroke-width="3" opacity=".55"/>
+     <rect x="691" y="258" width="14" height="45" rx="7" fill="#604631"/>
+   </g></g>
    <g id="c9"></g>`;
   const gf=$('#gifts9');[['M360,470 h90 v60 h-90Z','#E6D7A8','米'],['M470,480 h90 v54 h-90Z','#E6D7A8','米'],['M580,500 h70 v34 h-70Z','#8EBF5A','菜'],['M670,505 h80 v30 h-80Z','#6FA9D6','魚'],['M520,440 h70 v40 h-70Z','#F7F3EA','年糕']].forEach(([d,c,tx],i)=>{const g=el('g',{class:'gift',style:`animation-delay:${i*.25}s`},gf);el('path',{d,fill:c,stroke:'#7A6A4A','stroke-width':3},g);const m=d.match(/M(\d+),(\d+) h(\d+) v(\d+)/);el('text',{x:+m[1]+ +m[3]/2,y:+m[2]+ +m[4]/2+8,'text-anchor':'middle','font-size':tx.length>1?18:24,class:'lbl',fill:'#4A3A2A'},g).textContent=tx;});
   const fr=$('#far9');[0,1,2,3,4,5].forEach(i=>{const j=jizo(fr,'j9-'+i,700+i*26,330,.3);j.g.classList.add('wearhat','cleared');if(i===5){j.g.classList.remove('wearhat');j.g.classList.add('wearscarf')}});
   oldman($('#c9'),'om9',160,540,1.1);$('#om9').classList.add('hidehat','noscarf');oldwoman($('#c9'),'ow9',250,545,1.05);
   snow(v9,20);
 })();
+function addStoryLighting(){
+  const skies=[['#729eaf','#e4eef1'],['#705448','#e3bc86'],['#90adba','#edf3f5'],['#8babbb','#e5eef0'],['#90afbf','#e9d6bf'],['#7089a3','#e5c9bc'],['#654844','#eab880'],['#111b38','#506486'],['#182849','#637e99']];
+  for(let index=1;index<=9;index++){
+    const picture=$('#v'+index);
+    const defs=el('defs');
+    picture.prepend(defs);
+    const gradient=el('linearGradient',{id:'sky'+index,x2:'0%',y2:'100%'},defs);
+    skies[index-1].forEach((color,i)=>el('stop',{offset:i,'stop-color':color},gradient));
+    defs.nextElementSibling.setAttribute('fill',`url(#sky${index})`);
+    if(index===8){
+      const moon=el('radialGradient',{id:'moonHalo'},defs);
+      el('stop',{offset:0,'stop-color':'#fff2bd','stop-opacity':'.62'},moon);
+      el('stop',{offset:1,'stop-color':'#fff2bd','stop-opacity':'0'},moon);
+      const disc=picture.querySelector('circle[cx="860"]');
+      disc.before(el('circle',{cx:860,cy:90,r:91,fill:'url(#moonHalo)'}));
+      picture.querySelector('rect[fill="#FFD77A"]').setAttribute('fill','#ffe1a3');
+    }
+    if([1,3,4,6].includes(index)){
+      const firstRidge=picture.querySelector('path');
+      firstRidge.before(el('path',{d:'M0 290 Q140 212 230 244 Q355 112 470 218 Q640 105 750 227 Q890 155 1000 207 V400 H0Z',fill:'#f1f7fa',opacity:'.48'}));
+    }
+    if(index===9){
+      const glow=el('linearGradient',{id:'doorGlow',x2:'100%',y2:'100%'},defs);
+      el('stop',{offset:0,'stop-color':'#ffe2a1'},glow);
+      el('stop',{offset:1,'stop-color':'#ffe2a1','stop-opacity':'0'},glow);
+      $('#gifts9').before(el('path',{id:'light9',d:'M329 297 L575 481 800 560 H332Z',fill:'url(#doorGlow)'}));
+    }
+  }
+}
+addStoryLighting();
+
 function pos(id,dx,dy,dur,sc){const m=$('#'+id+' > .mv');if(!m)return;if(dur!==undefined)m.style.transitionDuration=dur+'ms';m.style.transform=`translate(${dx}px,${dy}px)`+(sc?` scale(${sc})`:'');}
 function cl(id,c,on=true){$('#'+id).classList.toggle(c,on)}
 
@@ -463,11 +538,16 @@ function nextQ(){const fb=$('#qfb');fb.textContent='';if(qi>=qList.length){$('#q
 $('#qclose').onclick=()=>$('#quiz').classList.remove('on');
 
 /* ---------- steps ---------- */
-function resetAll(){for(let n=1;n<=9;n++){const v=$('#v'+n);v.setAttribute('class',n===3?'heavy':'')}
-  $$('.mv').forEach(m=>{m.style.transform='';m.style.transitionDuration='';m.style.opacity=''});
-  ['om2','om5','om4','om3','om6','om7'].forEach(id=>{const g=$('#'+id);if(g){g.setAttribute('class','')}});
-  $$('#jz4 .jz,#jz6 .jz').forEach(j=>j.setAttribute('class','jz'));$$('.stackH').forEach(s=>s.classList.remove('on'));
-  $('#wish2').style.opacity=0;$('#v3fog').setAttribute('opacity',0);$('#om1').setAttribute('class','hidehat');$('#om9').setAttribute('class','hidehat noscarf');
+function resetScene(v){
+  v.setAttribute('class',v.id==='v3'?'heavy':'');
+  v.querySelectorAll('.mv').forEach(m=>{m.style.transform='';m.style.removeProperty('transition');m.style.opacity=''});
+  ['om2','om5','om4','om3','om6','om7','ow7','ow9'].forEach(id=>{const g=$('#'+id);if(g && v.contains(g)){g.setAttribute('class','')}});
+  v.querySelectorAll('.jz.sing').forEach(j=>j.classList.remove('sing'));
+  v.querySelectorAll('#jz4 .jz,#jz6 .jz').forEach(j=>j.setAttribute('class','jz'));
+  v.querySelectorAll('.stackH').forEach(s=>s.classList.remove('on'));
+  if(v.id==='v2')$('#wish2').style.opacity=0;
+  if(v.id==='v3')$('#v3fog').setAttribute('opacity',0);
+  if(v.id==='v9')$('#om9').setAttribute('class','hidehat noscarf');
 }
 const S=[
  {sc:'1',tag:'貧苦的老夫妻',no:'第1段',time:'從前・日本的深山裡',text:'從前，在日本的深山裡，住著一對[[貧苦]]的老[[夫妻]]。他們除了下田耕作，還做[[斗笠]]到山下賣。',
@@ -478,9 +558,9 @@ const S=[
  {sc:'3',tag:'大雪中出門',no:'第3段',time:'新年的前一天',text:'屋外正飄著大雪，他的身影消失在[[白茫茫]]的風雪中。',
   acts:[['🚶 走進風雪中',()=>{cl('om3','walk');pos('om3',-20,-240,5000,.25);$('#v3fog').setAttribute('opacity',.85);later(()=>{cl('om3','walk',false);say1('身影消失在白茫茫的風雪中')},5000)}],['🔁 再看一次',()=>{pos('om3',0,0,10);$('#v3fog').setAttribute('opacity',0)}]]},
  {sc:'4',tag:'路旁的地藏',no:'第4段',time:'走到半路',text:'老爺爺[[打算]]先到山腳下的村子碰運氣，走到半路，看見路旁並排著六座大小不一的[[地藏菩薩]]石像，他便向地藏[[祈求]]好運。接著，又[[繼續]]趕路。',
-  acts:[['🗿 六座地藏',()=>{$$('#jz4 .jz').forEach((j,i)=>later(()=>{j.classList.add('hi');temp(String(i+1),{left:(40+i*9.5)+'%',top:'38%'},'bub',1500);speak(['一','二','三','四','五','六'][i])},i*650));later(()=>say1('六座大小不一的地藏菩薩石像<small>日本人的守護神</small>'),4100)}],['🙏 祈求好運',()=>{cl('om4','bow');later(()=>cl('om4','bow',false),2200);say1('請保佑我，賣出斗笠吧！','gold')}],['🚶 繼續趕路',()=>{cl('om4','walk');pos('om4',900,0,4000)}]]},
+  acts:[['🗿 六座地藏',()=>{$$('#jz4 .jz').forEach((j,i)=>later(()=>{j.classList.add('hi');temp(String(i+1),{left:(40+i*9.5)+'%',top:'38%'},'bub',1500);speak(['一','二','三','四','五','六'][i])},i*650));later(()=>say1('六座大小不一的地藏菩薩石像<small>日本人的守護神</small>'),4100)}],['🙏 祈求好運',()=>{cl('om4','bow');later(()=>cl('om4','bow',false),2200);say1('請保佑我，賣出斗笠吧！','gold')}],['🚶 繼續趕路',()=>{cl('om4','walk');pos('om4',900,0,4000);later(()=>cl('om4','walk',false),4000)}]]},
  {sc:'5',tag:'沿街叫賣',no:'第5段',time:'山腳下的村子',xlong:1,text:'「斗笠！[[便宜]]又[[耐用]]的斗笠……。」老爺爺沿街叫賣，卻都{{無人聞問}}。街角的年糕店擺著{{應景}}的年糕，店裡飄出陣陣年糕湯的香氣。這時，他耳邊響起老婆婆的心願：「好想嘗嘗年糕……。」老爺爺想用斗笠交換年糕，但失敗了。老爺爺失望的[[離開]]，繼續沿街大聲叫賣。直到[[傍晚]]，都沒賣出一頂斗笠。',
-  acts:[['📣 沿街叫賣',()=>{bubbleAt('om5','老爺爺','斗笠！便宜又耐用的斗笠……',3800);speak('斗笠！便宜又耐用的斗笠',.8);replay($('#v5'),'passing');later(()=>say1('大家走過去，都沒有人理他'),3000)}],['🍡 年糕湯的香氣',()=>bubbles(['好香……','年糕湯！'],{x:40,y:20,w:15,h:15})],['💭 想起老婆婆',()=>{bubbleAt('om5','（耳邊響起）','好想嘗嘗年糕……',3500,'faint');speak('好想嘗嘗年糕',1.3)}],['🔄 斗笠換年糕？',()=>{bubbleAt('om5','老爺爺','可以用斗笠換年糕嗎？',2400);later(()=>{bubbleAt('keeper','年糕店老闆','不行喔！',2400);temp('✖',{left:'47%',top:'30%',fontSize:'14vh',color:'#C8362B'},'bub',1800)},2500)}],['🌆 直到傍晚',()=>{$('#v5').classList.add('dusk');cl('om5','sad');say1('直到傍晚，一頂斗笠也沒賣出<small>賣出：0 頂</small>','red')}]]},
+  acts:[['📣 沿街叫賣',()=>{bubbleAt('om5','老爺爺','斗笠！便宜又耐用的斗笠……',3800);speak('斗笠！便宜又耐用的斗笠',.8);replay($('#v5'),'passing',6000);later(()=>say1('大家走過去，都沒有人理他'),3000)}],['🍡 年糕湯的香氣',()=>bubbles(['好香……','年糕湯！'],{x:40,y:20,w:15,h:15})],['💭 想起老婆婆',()=>{bubbleAt('om5','（耳邊響起）','好想嘗嘗年糕……',3500,'faint');speak('好想嘗嘗年糕',1.3)}],['🔄 斗笠換年糕？',()=>{bubbleAt('om5','老爺爺','可以用斗笠換年糕嗎？',2400);later(()=>{bubbleAt('keeper','年糕店老闆','不行喔！',2400);temp('✖',{left:'47%',top:'30%',fontSize:'14vh',color:'#C8362B'},'bub',1800)},2500)}],['🌆 直到傍晚',()=>{$('#v5').classList.add('dusk');cl('om5','sad');say1('直到傍晚，一頂斗笠也沒賣出<small>賣出：0 頂</small>','red')}]]},
  {sc:'6',tag:'幫地藏戴斗笠',no:'第6段',time:'傍晚・回家路上',long:1,text:'回家路上，經過地藏菩薩石像時，忽然一團雪塊掉落，他才{{驚覺}}六座地藏頭上都積滿白雪。老爺爺心想：(@設問,擬人|r2|沒戴斗笠，地藏菩薩的頭都凍壞了吧？@)他決定幫地藏戴上斗笠，但是少了一頂，便解下自己的頭巾，為小地藏菩薩戴上。',
   acts:[['❄️ 雪塊掉落',()=>{replay($('#v6'),'dropc');later(()=>{temp('啪！',{left:'45%',top:'40%'},'bub',1500);replay($('#om6'),'shake',1000);say1('六座地藏頭上都積滿白雪！')},1000)}],['❓ 頭都凍壞了吧？',()=>{bubbleAt('om6','老爺爺心想','沒戴斗笠，地藏菩薩的頭都凍壞了吧？',4200,'faint');speak('沒戴斗笠，地藏菩薩的頭都凍壞了吧？',.8)}],['🎩 戴上斗笠',()=>{cl('om6','walk');pos('om6',120,0,1200);later(()=>cl('om6','walk',false),1200);for(let i=0;i<5;i++)later(()=>{const j=$('#j6-'+i);j.classList.add('cleared','wearhat');temp(String(i+1)+' 頂',{left:(40+i*9.5)+'%',top:'30%'},'bub',1400)},1300+i*700);later(()=>say1('斗笠只有五頂，少了一頂！','red'),1300+5*700)}],['🧣 解下頭巾',()=>{for(let i=0;i<5;i++){$('#j6-'+i).classList.add('cleared','wearhat')}pos('om6',600,0,1500);cl('om6','walk');later(()=>{cl('om6','walk',false);cl('om6','noscarf');$('#j6-5').classList.add('cleared','wearscarf');say1('解下自己的頭巾，為小地藏戴上','gold')},1600)}]]},
  {sc:'7',tag:'回家',no:'第7段',time:'回到家',text:'回到家，老爺爺把這件事告訴老婆婆。原以為她會很失望，沒想到老婆婆不但沒有怪他，反而認為他做了好事。',
@@ -489,7 +569,7 @@ const S=[
  {sc:'8',tag:'除夕夜的歌聲',no:'第8段',time:'除夕夜裡',text:'除夕夜裡，老夫妻被奇怪的歌聲驚醒，[[隱約]]聽到有人說著：(@擬人,感嘆|r3|「[[託]]老爺爺的福，我們頭頂一暖，全身暖和，可以過個好年了！我們沒有錢，門外這些東西請[[笑納]]。」@)',
   acts:[['🎶 奇怪的歌聲',()=>{$('#v8').classList.add('music');ac();song();$$('#jz8 .jz').forEach(j=>j.classList.add('sing'))}],['👂 隱約聽到',()=>{$('#v8').classList.add('music');$$('#jz8 .jz').forEach(j=>j.classList.add('sing'));bubbleAt('j8-2','（隱約聽到）','託老爺爺的福，我們頭頂一暖，全身暖和，可以過個好年了！我們沒有錢，門外這些東西請笑納。',7000,'faint');speak('託老爺爺的福，我們頭頂一暖，全身暖和，可以過個好年了！我們沒有錢，門外這些東西請笑納。',1.2)}]]},
  {sc:'9',tag:'門外的驚喜',no:'第9段',time:'除夕夜裡',text:'老爺爺好奇的開門一看，驚喜的發現屋外堆滿白米、青菜和魚，還有老婆婆想吃的年糕。歌聲越來越遠，(@譬喻|r4|老夫妻只見遠處[[漸漸]]消失的身影，像極了那些戴斗笠的地藏。@)',
-  acts:[['🚪 開門一看',()=>{$('#v9').classList.add('opened');cl('om9','happy');cl('ow9','happy')}],['🎁 堆滿禮物',()=>{$('#v9').classList.add('opened','gifts');bubbles(['白米！','青菜！','魚！','年糕！'],{x:35,y:45,w:35,h:15,gap:450})}],['👣 漸漸消失的身影',()=>{$('#v9').classList.add('opened');for(let i=0;i<6;i++){pos('j9-'+i,140,-60,6000,.4);const m=$('#j9-'+i+' > .mv');m.style.transition='transform 6s linear, opacity 6s';later(()=>m.style.opacity=0,100)}later(()=>say1('遠處的身影，像極了那些戴斗笠的地藏'),2500)}]]},
+  acts:[['🚪 開門一看',()=>{$('#v9').classList.add('opened');cl('om9','happy');cl('ow9','happy')}],['🎁 堆滿禮物',()=>{$('#v9').classList.add('opened','gifts');bubbles(['白米！','青菜！','魚！','年糕！'],{x:35,y:45,w:35,h:15,gap:450})}],['👣 漸漸消失的身影',()=>{$('#v9').classList.add('opened');for(let i=0;i<6;i++){pos('j9-'+i,140,-60,6000,.4);const m=$('#j9-'+i+' > .mv');m.style.transition='transform 6s linear, opacity 6s';later(()=>m.style.opacity=0,100+i*100)}later(()=>say1('遠處的身影，像極了那些戴斗笠的地藏'),2500)}]]},
  {sc:'rh',tag:'修辭小教室',no:'統整一',text:'這一課用了四種修辭：擬人、譬喻、感嘆、設問。點上面的卡片認識它們，再按「考考你」練習。也可以回到課文，打開右上角的「🔍 修辭」，看看句子藏在哪裡！',
   enter(){buildRh()},acts:[['🎯 考考你',rhQuiz],['📖 看說明',buildRh]]},
  {sc:'ce',tag:'改變結局的原因',no:'統整二',text:'想一想，故事中的哪一件事，是改變結局的主要原因？點一點中間的選項。',
@@ -510,8 +590,13 @@ function renderText(t){
   return h;}
 function go(i){
   stopAll();cur=Math.max(0,Math.min(S.length-1,i));const st=S[cur];
-  $$('.scene').forEach(s=>s.classList.toggle('on',s.id==='sc-'+st.sc));
-  resetAll();
+  const picture=$('#sc-'+st.sc+' > svg');
+  if(picture)resetScene(picture);
+  $$('.scene').forEach(s=>{
+    const active=s.id==='sc-'+st.sc;
+    s.classList.toggle('on',active);
+    s.inert=!active;
+  });
   const tc=$('#tchip');if(st.time){tc.textContent='🕒 '+st.time;tc.classList.add('on')}else tc.classList.remove('on');
   $('#ptag').textContent=st.tag;$('#pno').textContent=st.no;
   const t=$('#txt');t.classList.toggle('long',!!st.long);t.classList.toggle('xlong',!!st.xlong);t.innerHTML=renderText(st.text);
