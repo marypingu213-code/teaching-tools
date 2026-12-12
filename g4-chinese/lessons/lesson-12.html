@@ -253,6 +253,23 @@ a.hall-back{position:fixed;z-index:40;top:0;right:0;font-family:var(--kai);font-
 #om4 .prayer-eyes{opacity:0}
 #om4.close-eyes .prayer-eyes{opacity:1}
 #om4.prayer-bow .bd{transform:translate(8px,9px) rotate(17deg)}
+/* Field work: move the wrists, hoe, and seeds on separate SVG layers. */
+.farm-gesture,.farm-seed,.farm-soil{opacity:0;transition:opacity .22s ease}
+#v1.working .farm-gesture{opacity:1}
+#v1.working .attached-hands{opacity:0}
+#v1.working #om1 .bd{animation:farm-lean 1.12s ease-in-out 3}
+#v1.working .farm-hoe{transform-origin:27px -65px;animation:farm-hoe 1.12s ease-in-out 3}
+#v1.sowing .farm-sower{transform-origin:18px -85px;animation:farm-sow 1.12s ease-in-out 2}
+#v1.sowing .farm-seed{animation:farm-drop .66s ease-in both;animation-delay:var(--drop-delay)}
+#v1.working .farm-soil{animation:farm-dust 1.12s ease-out 3}
+#v1.planted .farm-mark{opacity:1}
+.farm-mark{opacity:0;transition:opacity .3s}
+@keyframes farm-lean{0%,100%{transform:rotate(-2deg)}58%{transform:rotate(11deg)}}
+@keyframes farm-hoe{0%,100%{transform:rotate(-25deg)}58%{transform:rotate(15deg)}}
+@keyframes farm-sow{0%,100%{transform:rotate(-16deg)}45%,66%{transform:rotate(8deg)}}
+@keyframes farm-drop{from{opacity:1;transform:translate(0,0)}to{opacity:1;transform:translate(var(--dx),var(--dy))}}
+@keyframes farm-dust{0%,48%,100%{opacity:0}60%{opacity:.85}95%{transform:translate(9px,-11px);opacity:0}}
+@media(prefers-reduced-motion:reduce){#v1.sowing .farm-seed{opacity:1;transform:translate(var(--dx),var(--dy))}}
 </style>
 <script src="../../js/zh-tw-voice.js"></script>
 </head>
@@ -405,16 +422,41 @@ function hutInside(svg){svg.insertAdjacentHTML('beforeend',`<rect width="1000" h
    <path d="M0,320 L150,140 L300,300 L460,110 L640,300 L800,150 L1000,320 L1000,420 L0,420Z" fill="#8FA9A8"/>
    <path d="M150,140 L190,186 L160,180 L130,196 Z M460,110 L506,164 L470,154 L430,166Z M800,150 L842,198 L808,190 L770,200Z" fill="#fff"/>
    <rect y="400" width="1000" height="160" fill="#EEF3F5"/>
-   <g><rect x="60" y="430" width="220" height="70" fill="#D9E4DC"/><g stroke="#B9C7BD" stroke-width="3">${[0,1,2,3].map(i=>`<line x1="70" y1="${442+i*16}" x2="270" y2="${442+i*16}"/>`).join('')}</g><text x="170" y="530" text-anchor="middle" font-size="24" fill="#4A5A50" class="lbl">田</text></g>
+   <g aria-hidden="true">
+     <path d="M92 428 Q219 416 319 433 L369 501 Q198 532 47 506Z" fill="#A77C57" stroke="#815B43" stroke-width="3"/>
+     <path d="M86 453 Q191 434 335 454 M74 476 Q200 459 350 478 M61 498 Q197 482 362 498" fill="none" stroke="#79543D" stroke-width="5" stroke-linecap="round"/>
+     <path d="M90 448 Q201 431 329 448 M77 471 Q199 453 346 473 M63 492 Q198 478 358 493" fill="none" stroke="#C2986C" stroke-width="4" stroke-linecap="round"/>
+     <g class="farm-mark" fill="#E4BC7D"><ellipse cx="174" cy="474" rx="4" ry="2"/><ellipse cx="189" cy="479" rx="4" ry="2"/><ellipse cx="202" cy="483" rx="4" ry="2"/></g>
+     <g class="farm-soil" fill="#E4BC7D"><circle cx="318" cy="472" r="3"/><circle cx="328" cy="477" r="4"/><circle cx="337" cy="473" r="2.5"/></g>
+     <text x="198" y="547" text-anchor="middle" font-size="24" fill="#4A5A50" class="lbl">田</text>
+   </g>
    <path d="M420,230 L640,150 L860,230 L840,250 L440,250Z" fill="#B8923A" stroke="#8A6A2A" stroke-width="4"/>
    <path d="M430,240 Q640,175 850,240" stroke="#fff" stroke-width="10" fill="none" opacity=".9"/>
    <rect x="460" y="250" width="360" height="200" fill="#C9B48E" stroke="#7A5A2A" stroke-width="4"/>
    <rect x="480" y="270" width="320" height="170" fill="#9A7A52"/>
-   <g id="stack1"></g><g id="couple1"></g><g id="mapJ"></g>`;
+   <g id="stack1"></g><g id="couple1"></g><g id="seeds1" aria-hidden="true"></g><g id="mapJ"></g>`;
   snow(v1,40);
   const st=$('#stack1');for(let i=0;i<6;i++){const g=el('g',{class:'stackH',transform:`translate(${560+(i%2)*16},${430-i*16})`},st);g.innerHTML=kasaPath(46,18);}
-  oldman($('#couple1'),'om1',700,440,.9).g.querySelector('.bd');$('#om1').classList.add('hidehat');
-  oldwoman($('#couple1'),'ow1',620,440,.9);
+  const farmer=oldman($('#couple1'),'om1',700,440,.9);
+  farmer.g.classList.add('hidehat');
+  farmer.bd.insertAdjacentHTML('beforeend',`<g class="farm-gesture farm-hoe" aria-hidden="true">
+    <path d="M3 -85 L83 -3" stroke="#563D2C" stroke-width="7" stroke-linecap="round"/>
+    <path d="M77 -12 Q91 -11 97 3 L83 8 L76 -5Z" fill="#748087" stroke="#3D4A53" stroke-width="2"/>
+    <path d="M-17 -98 Q-20 -73 15 -74 M22 -98 Q43 -83 42 -49" fill="none" stroke="#756347" stroke-width="15" stroke-linecap="round"/>
+    <g fill="#E9C29A" stroke="#955B3D" stroke-width="1.5"><circle cx="16" cy="-72" r="7"/><circle cx="42" cy="-48" r="7"/></g>
+  </g>`);
+  const sower=oldwoman($('#couple1'),'ow1',620,440,.9);
+  sower.bd.insertAdjacentHTML('beforeend',`<g class="farm-gesture" aria-hidden="true">
+    <path d="M-21 -87 Q-33 -72 -31 -54" stroke="#9F4F50" stroke-width="15" stroke-linecap="round" fill="none"/>
+    <path d="M-44 -58 H-14 L-18 -33 H-39Z" fill="#BF935A" stroke="#74513B" stroke-width="3"/>
+    <path d="M-39 -59 q10 -17 20 0 M-39 -47 h21" fill="none" stroke="#74513B" stroke-width="3"/>
+    <g class="farm-sower">
+      <path d="M20 -88 Q30 -74 45 -65" stroke="#9F4F50" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <ellipse cx="49" cy="-63" rx="9" ry="6" fill="#E9C29A" stroke="#955B3D" stroke-width="1.5"/>
+    </g>
+  </g>`);
+  [0,1,2].forEach(i=>el('ellipse',{class:'farm-seed',cx:165+i*4,cy:409+i*3,rx:3,ry:1.8,fill:'#E4BC7D',
+    style:`--dx:${9+i*10}px;--dy:${66+i*2}px;--drop-delay:${.36+i*.1}s`},$('#seeds1')));
   // map
   const mp=$('#mapJ');const P=(lo,la)=>[(lo-119)*14,(46-la)*16];const poly=a=>a.map(([lo,la])=>P(lo,la).map(v=>v.toFixed(1)).join(',')).join(' ');
   const g=el('g',{transform:'translate(30,30) scale(.95)'},mp);
@@ -571,6 +613,10 @@ function resetScene(v){
   v.querySelectorAll('.jz.sing').forEach(j=>j.classList.remove('sing'));
   v.querySelectorAll('#jz4 .jz,#jz6 .jz').forEach(j=>j.setAttribute('class','jz'));
   v.querySelectorAll('.stackH').forEach(s=>s.classList.remove('on'));
+  if(v.id==='v1'){
+    $('#om1').setAttribute('class','hidehat');
+    $('#ow1').removeAttribute('class');
+  }
   if(v.id==='v2')$('#wish2').style.opacity=0;
   if(v.id==='v3')$('#v3fog').setAttribute('opacity',0);
   if(v.id==='v9')$('#om9').setAttribute('class','hidehat noscarf');
@@ -608,9 +654,39 @@ function showPrayer(){
   },3420);
   later(clearPrayerPose,3950);
 }
+function showFieldWork(){
+  const scene=$('#v1');
+  if(scene.classList.contains('farming'))return;
+  stopAll();
+  resetScene(scene);
+  const farmers=[['om1',-494,31],['ow1',-553,36]];
+  for(const [id] of farmers)$('#'+id+' > .mv').style.transition='none';
+  void scene.getBoundingClientRect();
+  scene.classList.add('farming');
+  for(const [id,x,y] of farmers){
+    $('#'+id+' > .mv').style.removeProperty('transition');
+    cl(id,'walk');
+    pos(id,x,y,1700);
+  }
+  later(()=>{
+    farmers.forEach(([id])=>cl(id,'walk',false));
+    scene.classList.add('working');
+    say1('老爺爺用鋤頭翻鬆泥土','gold');
+  },1700);
+  later(()=>{
+    scene.classList.add('sowing');
+    say1('老婆婆把種子撒進田裡','gold');
+  },2820);
+  later(()=>scene.classList.add('planted'),3890);
+  later(()=>{
+    scene.classList.remove('working','sowing','farming');
+    say1('翻土、播種，就是下田耕作','gold');
+  },5110);
+}
+
 const S=[
  {sc:'1',tag:'貧苦的老夫妻',no:'第1段',time:'從前・日本的深山裡',text:'從前，在日本的深山裡，住著一對[[貧苦]]的老[[夫妻]]。他們除了下田耕作，還做[[斗笠]]到山下賣。',
-  acts:[['📍 日本在哪裡？',()=>$('#v1').classList.toggle('showmap')],['🌾 下田耕作',()=>say1('老夫妻在田裡耕作')],['🎋 做斗笠',()=>{$$('.stackH').forEach((s,i)=>{s.classList.remove('on');later(()=>s.classList.add('on'),i*400)});later(()=>say1('做好的斗笠，要拿到山下賣'),2600)}]]},
+  acts:[['📍 日本在哪裡？',()=>$('#v1').classList.toggle('showmap')],['🌾 下田耕作',showFieldWork],['🎋 做斗笠',()=>{stopAll();resetScene($('#v1'));$$('.stackH').forEach((s,i)=>{s.classList.remove('on');later(()=>s.classList.add('on'),i*400)});later(()=>say1('做好的斗笠，要拿到山下賣'),2600)}]]},
  {sc:'2',tag:'老婆婆的心願',no:'第2段',time:'新年的前一天',text:'有一天，老婆婆說：(@感嘆|r1|「明天就是新年了！我好想嘗嘗年糕的味道！」@)老爺爺聽了心想，只有賣了斗笠，才有錢買年糕。於是，背起斗笠就出門去了。',
   enter(){cl('om2','hidehat')},
   acts:[['💬 老婆婆說',()=>{$('#wish2').style.opacity=1;bubbleAt('ow2','老婆婆','明天就是新年了！我好想嘗嘗年糕的味道！',4200);speak('明天就是新年了！我好想嘗嘗年糕的味道！',1.3)}],['💭 老爺爺心想',()=>{$('#ov').querySelectorAll('.chain').forEach(c=>c.remove());ov('<span>賣了斗笠</span><i>➜</i><span style="animation-delay:.6s">💰 有錢</span><i style="animation-delay:.9s">➜</i><span style="animation-delay:1.2s">🍡 買年糕</span>',{},'chain');}],['🎒 背起斗笠出門',()=>{cl('om2','hidehat',false);later(()=>{cl('om2','walk');pos('om2',520,0,2600)},700);later(()=>cl('om2','walk',false),3300)}]]},
