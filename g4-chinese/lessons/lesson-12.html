@@ -722,7 +722,7 @@ const S=[
 
 /* ===== Flow 影片：每段一支，影片靜音，背景放風雪環境音 ===== */
 const VDIR='../media/lesson-12/';
-const VID={'1':'k1-old-couple.mp4','2':'k2-wish.mp4','3':'k3-snowstorm.mp4','4':'k3-snowstorm.mp4','5':'k5-selling.mp4','6':'k6-hats.mp4','7':'k7-home.mp4','8':'k8-night.mp4','9':'k9-surprise.mp4'};
+const VID={'1':'k1-old-couple.mp4','2':'k2-wish.mp4','3':'k3-snowstorm.mp4','4':'k4-jizo.mp4','5':'k5-selling.mp4','6':'k6-hats.mp4','7':'k7-home.mp4','8':'k8-night.mp4','9':'k9-surprise.mp4'};
 const vid=document.getElementById('vid'),amb=document.getElementById('amb');amb.volume=.35;
 vid.addEventListener('error',()=>{hideVid();temp('影片載入失敗，請用下方按鈕看動畫',{left:'50%',top:'45%',transform:'translateX(-50%)'},'badge',2500)});
 function hideVid(){vid.classList.remove('on');try{vid.pause()}catch(e){}try{amb.pause()}catch(e){}}
