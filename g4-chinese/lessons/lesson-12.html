@@ -213,6 +213,10 @@ a.hall-back{position:fixed;z-index:40;top:0;right:0;font-family:var(--kai);font-
   .scene{transition:none!important}
   #ov>.ovbye{transition:none!important}
 }
+/* ===== Flow 影片層 ===== */
+#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:6;background:#b5ccd3;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s ease,visibility 0s linear .5s}
+#vid.on{opacity:1;visibility:visible;transition:opacity .5s ease,visibility 0s}
+.acts button.vbtn{background:var(--teal);color:#fff;font-weight:700}
 /* Storybook lighting and motion */
 .stage{isolation:isolate;border:1px solid #78939b;background:#b5ccd3;box-shadow:0 9px 24px #243c4726}
 .stage:has(#sc-8.on,#sc-9.on){background:#202d49}
@@ -314,6 +318,8 @@ a.hall-back{position:fixed;z-index:40;top:0;right:0;font-family:var(--kai);font-
       </div>
 
       <div id="tchip"></div>
+      <video id="vid" muted playsinline preload="metadata" aria-hidden="true"></video>
+      <audio id="amb" loop preload="auto" src="../media/lesson-12/ambient-snow.m4a"></audio>
       <div id="ov"></div>
     </div>
     <div class="acts" id="acts"></div>
@@ -342,7 +348,7 @@ const NS="http://www.w3.org/2000/svg";
 function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
 let timers=[];
 function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t;}
-function stopAll(){timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){};fadeOv();$('#pop').classList.remove('on');}
+function stopAll(){timers.forEach(clearTimeout);timers=[];if(typeof hideVid==='function')hideVid();try{speechSynthesis.cancel()}catch(e){};fadeOv();$('#pop').classList.remove('on');}
 function ov(html,style,cls='badge'){const d=document.createElement('div');d.className=cls;d.innerHTML=html;Object.assign(d.style,style||{});$('#ov').appendChild(d);return d;}
 function temp(html,style,cls,ms=2000){const d=ov(html,style,cls);setTimeout(()=>d.remove(),ms);return d;}
 function say1(html,cls=''){$('#ov').querySelectorAll('.badge').forEach(b=>fadeEl(b));return ov(html,{left:'3%',top:'4%'},'badge '+cls)}
@@ -714,6 +720,14 @@ const S=[
   acts:[['📖 全部打開',()=>$$('.cell').forEach(c=>c.classList.add('open'))],['🙈 全部蓋起來',()=>$$('.cell').forEach(c=>c.classList.remove('open'))],['🎯 考考你',startQuiz]]}
 ];
 
+/* ===== Flow 影片：每段一支，影片靜音，背景放風雪環境音 ===== */
+const VDIR='../media/lesson-12/';
+const VID={'1':'k1-old-couple.mp4','2':'k2-wish.mp4','3':'k3-snowstorm.mp4','4':'k3-snowstorm.mp4','5':'k5-selling.mp4','6':'k6-hats.mp4','7':'k7-home.mp4','8':'k8-night.mp4','9':'k9-surprise.mp4'};
+const vid=document.getElementById('vid'),amb=document.getElementById('amb');amb.volume=.35;
+vid.addEventListener('error',()=>{hideVid();temp('影片載入失敗，請用下方按鈕看動畫',{left:'50%',top:'45%',transform:'translateX(-50%)'},'badge',2500)});
+function hideVid(){vid.classList.remove('on');try{vid.pause()}catch(e){}try{amb.pause()}catch(e){}}
+function playVid(f){if(!vid.src.endsWith(f))vid.src=VDIR+f;try{vid.currentTime=0}catch(e){}vid.classList.add('on');vid.play().catch(()=>{});amb.play().catch(()=>{})}
+
 /* ---------- navigation ---------- */
 const TABS=[['老夫妻',0,1],['心願',1,2],['風雪',2,3],['地藏',3,4],['叫賣',4,5],['戴斗笠',5,6],['回家',6,7],['歌聲',7,8],['驚喜',8,9],['修辭',9],['結局原因',10],['人事時地物',11]];
 TABS.forEach(([n,i,num],k)=>{if(k===9)$('#tabs').insertAdjacentHTML('beforeend','<span class="sep">｜</span>');else if(k>0&&k<9)$('#tabs').insertAdjacentHTML('beforeend','<span class="sep">›</span>');
@@ -738,7 +752,9 @@ function go(i){
   t.querySelectorAll('.v').forEach(v=>{v.onclick=e=>{e.stopPropagation();showVocab(v.dataset.w)};v.onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();showVocab(v.dataset.w)}}});
   t.querySelectorAll('.rh').forEach(r=>{const f=()=>{if(rhOn)showRh(r.dataset.t.split(','),r.dataset.k,r.textContent)};r.onclick=f;r.onkeydown=e=>{if(e.key==='Enter')f()}});
   t.scrollTop=0;t.scrollLeft=0;
-  const A=$('#acts');A.innerHTML='';st.acts.forEach(([l,f])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{ac();f()};A.appendChild(b)});
+  const A=$('#acts');A.innerHTML='';const vf=VID[st.sc];
+  if(vf){const b=document.createElement('button');b.textContent='🎬 看影片';b.className='vbtn';b.onclick=()=>{stopAll();playVid(vf)};A.appendChild(b)}
+  st.acts.forEach(([l,f])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{hideVid();ac();f()};A.appendChild(b)});
   let active=0;TABS.forEach(([n,ti])=>{if(cur>=ti)active=ti});
   $$('#tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.i===active));
   $('#prev').disabled=cur===0;$('#next').disabled=cur===S.length-1;
