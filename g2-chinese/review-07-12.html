@@ -433,11 +433,178 @@ const lessons = [
     "why": "草地像畫紙。小湖像調色盤，彩虹像顏料。"
   }
 ];
+const worksheetQuestions = [
+  [
+    5,
+    "「我們在□□裡走了很久，才找到出口。」□□中適合填入什麼語詞？",
+    [
+      "模型",
+      "迷宮",
+      "地毯"
+    ],
+    1,
+    "迷宮的路彎彎曲曲，要找一找才知道出口在哪裡。"
+  ],
+  [
+    4,
+    "課文中，作者和妹妹對於自己做湯圓有什麼感覺？",
+    [
+      "覺得非常辛苦，下次想直接用買的",
+      "覺得過程有趣又好玩",
+      "沒有感覺"
+    ],
+    1,
+    "作者和妹妹開心地做出各種動物湯圓，覺得有趣又幸福。"
+  ],
+  [
+    4,
+    "有關「冬至」的敘述，下列選項哪一個正確？",
+    [
+      "通常在七月",
+      "冬至在十二月",
+      "冬至吃的湯圓只有一種口味"
+    ],
+    1,
+    "冬至在十二月，湯圓也有不同的口味。"
+  ],
+  [
+    3,
+    "甲、假如　乙、放假　丙、假髮。「假」字的字音哪些相同？",
+    [
+      "甲、乙",
+      "乙、丙",
+      "甲、丙"
+    ],
+    2,
+    "「假如」和「假髮」的「假」念ㄐㄧㄚˇ，「放假」的「假」念ㄐㄧㄚˋ。"
+  ],
+  [
+    3,
+    "下列哪一個語詞指「晴天」？",
+    [
+      "烏雲密布",
+      "風和日麗",
+      "雷雨交加"
+    ],
+    1,
+    "「風和日麗」形容微風輕吹、陽光明亮的好天氣。"
+  ],
+  [
+    3,
+    "「山坡上開滿白色小花，□□像一群蝴蝶，□□是一片雪白世界。」□□中按順序應該填入什麼語詞？",
+    [
+      "看見／近看",
+      "遠看／近看",
+      "近看／遠看"
+    ],
+    2,
+    "靠近看才看得清楚小花的形狀，遠看能看到整片山坡。"
+  ],
+  [
+    3,
+    "課文中，作者覺得小小的羊兒像什麼？",
+    [
+      "棉花",
+      "白雲",
+      "棉花糖"
+    ],
+    0,
+    "課文寫大大小小的羊近看像一堆堆棉花。"
+  ],
+  [
+    3,
+    "課文最後，作者有什麼願望？",
+    [
+      "希望能領養小羊",
+      "希望小羊健康長大",
+      "希望能再次拜訪農場"
+    ],
+    2,
+    "作者和爸爸說好，下次放假時再去找小羊玩。"
+  ],
+  [
+    0,
+    "在〈等兔子來撞樹〉中，農夫總共得到幾隻兔子？",
+    [
+      "一隻",
+      "兩隻",
+      "一隻都沒有"
+    ],
+    0,
+    "農夫只得到第一次撞上樹的那隻兔子，後來沒有再等到兔子。"
+  ],
+  [
+    1,
+    "根據〈角和腳〉一課，下面哪一個敘述正確？",
+    [
+      "花鹿很愛漂亮，因此到河邊照鏡子",
+      "花鹿體會到「欣賞自己特色」的道理",
+      "花鹿的腳太瘦長，所以逃命時跑不動"
+    ],
+    1,
+    "花鹿發現自己原先嫌棄的瘦長雙腳，反而在危險時救了牠。"
+  ],
+  [
+    1,
+    "小天的□受傷了，走起路來一拐一拐的。",
+    [
+      "嘴",
+      "腳",
+      "手"
+    ],
+    1,
+    "「走起路來一拐一拐」是腳受傷時可能出現的樣子。"
+  ],
+  [
+    1,
+    "小貓□著老鼠跑來跑去。",
+    [
+      "追",
+      "撞",
+      "跳"
+    ],
+    0,
+    "「追著」表示小貓跟在老鼠後面跑。"
+  ],
+  [
+    1,
+    "花花跑步□□很快，在比賽中得到第二名。",
+    [
+      "快速",
+      "加快",
+      "速度"
+    ],
+    2,
+    "「速度」表示快慢，可以說「跑步速度很快」。"
+  ],
+  [
+    1,
+    "別□□這位老伯伯，他可是打火英雄呢！",
+    [
+      "好看",
+      "看見",
+      "小看"
+    ],
+    2,
+    "「小看」是低估別人的能力。"
+  ],
+  [
+    1,
+    "我聽見身後有人喊我的名字，□□一看，原來是小君。",
+    [
+      "回頭",
+      "頭頂",
+      "低頭"
+    ],
+    0,
+    "聲音從身後傳來，所以要回頭看。"
+  ]
+];
 const labels = ['認生字','練造詞','試造句'];
 const numbers = ['七','八','九','十','十一','十二'];
 const circles = ['①','②','③'];
 const $ = id => document.getElementById(id);
-let lesson=0, word=0, phase=0, question=0, answers=[], showingQuiz=false;
+let lesson=0, word=0, phase=0, question=0, answers=[], quizQuestions=[], showingQuiz=false;
 function button(text, click, cls=''){
   const b=document.createElement('button');
   b.type='button';b.textContent=text;b.className=cls;b.onclick=click;
@@ -530,29 +697,48 @@ function retreat(){
   else return;
   renderReview();
 }
+function shuffled(items){
+  const result=items.slice();
+  for(let i=result.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+  return result;
+}
+function newQuiz(){
+  const bank=lessons.map(({title,story,q,opts,a,why})=>({title,story,q,opts,a,why}));
+  worksheetQuestions.forEach(([lessonIndex,q,opts,a,why])=>{
+    bank.push({title:lessons[lessonIndex].title,story:'',q,opts,a,why});
+  });
+  return shuffled(bank).map(item=>{
+    const options=shuffled(item.opts.map((label,index)=>({label,correct:index===item.a})));
+    return {...item,opts:options.map(option=>option.label),a:options.findIndex(option=>option.correct)};
+  });
+}
 function openQuiz(reset=false){
   stopSpeech();
-  if(reset){question=0;answers=[];}
+  if(reset||!quizQuestions.length){question=0;answers=[];quizQuestions=newQuiz();}
   showingQuiz=true;$('review').hidden=true;$('quiz').hidden=false;
   updateNav();renderQuiz();$('quizTitle').focus();
 }
 function renderQuiz(){
-  const complete=question>=lessons.length;
+  const complete=question>=quizQuestions.length;
   $('quizCard').hidden=complete;$('result').hidden=!complete;
   if(complete){
-    const score=answers.filter((pick,i)=>pick===lessons[i].a).length;
-    $('quizTitle').textContent='完成文意選擇 · 答對 '+score+'／'+lessons.length+' 題';
+    const score=answers.filter((pick,i)=>pick===quizQuestions[i].a).length;
+    $('quizTitle').textContent='完成文意選擇 · 答對 '+score+'／'+quizQuestions.length+' 題';
     const list=document.createElement('ul');list.className='result-list';
-    lessons.forEach((item,i)=>{
-      const li=document.createElement('li');li.textContent='第'+numbers[i]+'課 '+item.title+' · '+(answers[i]===item.a?'答對':'再複習：'+item.why);list.append(li);
+    quizQuestions.forEach((item,i)=>{
+      const li=document.createElement('li');li.textContent=item.q+' '+(answers[i]===item.a?'✓ 答對':'正確答案是「'+item.opts[item.a]+'」。'+item.why);list.append(li);
     });
     $('result').replaceChildren(list,button('再做一次',()=>openQuiz(true),'button primary'),document.createTextNode(' '),button('回第七課',()=>{openLesson(0);stationButtons[0].focus()},'button'));
     return;
   }
-  const item=lessons[question], picked=answers[question];
+  const item=quizQuestions[question], picked=answers[question];
   if(picked===undefined)document.querySelector('.quiz-body').scrollTop=0;
-  $('quizTitle').textContent='文意選擇 '+(question+1)+'／'+lessons.length+' · '+item.title;
+  $('quizTitle').textContent='文意選擇 '+(question+1)+'／'+quizQuestions.length+' · '+item.title;
   $('passage').textContent=item.story;
+  $('passage').hidden=!item.story;
   $('question').textContent=item.q;
   $('answers').replaceChildren(...item.opts.map((text,i)=>{
     const b=button(circles[i]+' '+text,()=>{
@@ -570,14 +756,14 @@ function renderQuiz(){
   }));
   $('feedback').textContent=picked===undefined?'':(picked===item.a?'答對了！':'正確答案是 '+circles[item.a]+'。')+item.why;
   $('nextQuestion').disabled=picked===undefined;
-  $('nextQuestion').textContent=question===lessons.length-1?'看結果':'下一題';
+  $('nextQuestion').textContent=question===quizQuestions.length-1?'看結果':'下一題';
 }
 $('previous').onclick=retreat;
 $('next').onclick=advance;
 $('replay').onclick=animateScene;
 $('read').onclick=()=>{const [char,,term,line]=lessons[lesson].cards[word];speak([char,term,line][phase]);};
 $('readQuestion').onclick=()=>{
-  const item=lessons[question];
+  const item=quizQuestions[question];
   speak([item.story,item.q,...item.opts.map((option,i)=>'選項'+['一','二','三'][i]+'，'+option)].join(' '));
 };
 $('nextQuestion').onclick=()=>{if(answers[question]!==undefined){stopSpeech();question++;renderQuiz();$('quizTitle').focus()}};
