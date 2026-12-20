@@ -354,6 +354,14 @@ svg.quake{animation:quakeK .08s linear infinite alternate}
 @media (prefers-reduced-motion: reduce){
   svg.quake,#S2.arrive #tiger2W .mv,#S2.arrive #tiger2W .bd,.signpop{animation:none!important}
 }
+/* ===== Flow 影片（第7、8段）===== */
+#vbox{position:absolute;inset:0;z-index:20;background:#000;display:none}
+#vbox.on{display:block}
+#vbox video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+#vbox .vbar{position:absolute;right:1.5%;top:2.5%;display:flex;gap:.6vw}
+#vbox .vbar button{font:inherit;font-size:2.4vh;padding:.6vh 1.1vw;border-radius:999px;border:3px solid #fff;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
+#vbox .vno{position:absolute;left:1.5%;top:2.5%;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:.5vh 1vw;font-size:2.2vh}
+.acts button.vidb{background:#26211B;color:#fff;border-color:#26211B;font-weight:700}
 </style>
 <script src="../../js/zh-tw-voice.js"></script>
 </head>
@@ -442,6 +450,7 @@ svg.quake{animation:quakeK .08s linear infinite alternate}
       <div id="tchip"></div>
       <div class="scene html" id="sc-rh"><div class="rcards" id="rcards"></div><div class="rex" id="rex"></div></div>
       <div id="ov"></div>
+      <div id="vbox"><video id="vplay" playsinline preload="metadata"></video><span class="vno" id="vno"></span><div class="vbar"><button id="vreplay">🔁 重播</button><button id="vclose">✖ 回到動畫</button></div></div>
     </div>
     <div class="acts" id="acts"></div>
   </div>
@@ -466,7 +475,7 @@ const NS="http://www.w3.org/2000/svg";
 function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
 let timers=[];
 function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t;}
-function stopAll(){timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){};fadeOv();$('#pop').classList.remove('on');}
+function stopAll(){timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){};fadeOv();$('#pop').classList.remove('on');if(typeof hideVid==='function')hideVid();}
 function ov(html,style,cls='badge'){const d=document.createElement('div');d.className=cls;d.innerHTML=html;Object.assign(d.style,style||{});$('#ov').appendChild(d);return d;}
 function temp(html,style,cls,ms=2000){const d=ov(html,style,cls);setTimeout(()=>d.remove(),ms);return d;}
 function clearBadges(){$('#ov').querySelectorAll('.badge,.bubble').forEach(b=>fadeEl(b))}
@@ -726,10 +735,38 @@ function go(i){
     st.seq.forEach(([l],k)=>{const b=document.createElement('button');b.className='sq';b.textContent=l;b.onclick=()=>{if(!run(k))temp('要照順序喔！先按「'+st.seq[seqIdx][0]+'」',{left:'50%',top:'45%',transform:'translateX(-50%)'},'badge',1800)};A.appendChild(b);btns.push(b)});
     const rb=document.createElement('button');rb.textContent='🔁 重來';rb.onclick=()=>go(cur);A.appendChild(rb);
   } else st.acts.forEach(([l,f])=>{const b=document.createElement('button');b.textContent=l;b.onclick=f;A.appendChild(b)});
+  addVidBtn(st);
   let active=0;TABS.forEach(([n,ti])=>{if(cur>=ti)active=ti});
   $$('#tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.i===active));
   $('#prev').disabled=cur===0;$('#next').disabled=cur===S.length-1;
   st.enter&&st.enter();
+}
+
+/* ===== Flow 影片（第7、8段）：按「📺 看影片」播放，播完自動接下一支 ===== */
+const VDIR='../media/lesson-11/';
+const VIDS={
+ '老虎來了':[['p7-1-tiger-chestnut.mp4','老虎進門・栗子敲頭'],['p7-2-egg-cake.mp4','蛋打眼睛・熱年糕封口']],
+ '趕走老虎':[['p8-1-crab-mat.mp4','藍蟹夾鼻・草蓆捲住'],['p8-2-kimchi-roll.mp4','木背架絆倒・泡菜缸滾走']]
+};
+let vList=[],vK=0;
+const vEl=document.getElementById('vplay');
+function hideVid(){const b=document.getElementById('vbox');if(!b)return;b.classList.remove('on');try{vEl.pause()}catch(e){}vEl.removeAttribute('src');try{vEl.load()}catch(e){}}
+function playVid(k){
+  if(k>=vList.length){hideVid();return}
+  vK=k;const [f,name]=vList[k];
+  document.getElementById('vno').textContent=`🎬 ${k+1}／${vList.length}　${name}`;
+  vEl.src=VDIR+f;vEl.currentTime=0;document.getElementById('vbox').classList.add('on');
+  vEl.play().catch(()=>{});
+}
+vEl.addEventListener('ended',()=>playVid(vK+1));
+vEl.addEventListener('error',()=>{if(vEl.getAttribute('src'))playVid(vK+1)}); // 檔案還沒上傳就跳過
+document.getElementById('vclose').onclick=hideVid;
+document.getElementById('vreplay').onclick=()=>playVid(vK);
+function addVidBtn(st){
+  const list=VIDS[st.tag];if(!list)return;
+  const b=document.createElement('button');b.className='vidb';b.textContent='📺 看影片';
+  b.onclick=()=>{stopAll();vList=list;playVid(0)};
+  $('#acts').appendChild(b);
 }
 $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
 $('#say').onclick=()=>speak(S[cur].text);
