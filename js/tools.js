@@ -39,6 +39,14 @@ window.TOOLBOX_TOOLS = [
     status: "ready",
   },
   {
+    id: "g2-s2-chinese",
+    href: "g2-s2-chinese/",
+    title: "2下國語課文大廳",
+    summary: "二年級下學期的國語課文動起來。目前有第一課到第六課。",
+    subject: "國語文",
+    status: "ready",
+  },
+  {
     id: "g4-chinese",
     href: "g4-chinese/",
     title: "4上國語課文大廳",

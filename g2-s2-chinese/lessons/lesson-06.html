@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>二下第六課 給地球的一封信｜課文動起來</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kai:"LXGW WenKai TC","BiauKai","DFKai-SB","標楷體","Kaiti TC","Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;
+  --bg:#F3EEE3; --panel:#FFFFFF; --ink:#2B2A24; --soft:#6E6A5C;
+  --orange:#E8762A; --gold:#E8A33A; --pink:#E86A8A;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#1E1D1A; --panel:#2A2925; --ink:#F3EEE3; --soft:#C2BCAE; color-scheme:dark; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--kai);background:var(--bg);color:var(--ink);display:grid;grid-template-rows:auto 1fr;overflow:hidden;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{display:flex;align-items:center;gap:1.2vw;padding:1vh 1.6vw .8vh;flex-wrap:wrap}
+h1{margin:0;font-size:4.4vh;color:var(--orange);letter-spacing:.12em;white-space:nowrap}
+h1 small{font-size:.5em;color:var(--soft);letter-spacing:.05em;margin-right:.4em}
+nav{display:flex;gap:.25vw;flex-wrap:wrap;align-items:center}
+nav button{font:inherit;font-size:2.4vh;padding:.5vh .7vw;border-radius:10px;border:2px solid transparent;background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:.3em}
+nav button i{font-style:normal;display:inline-grid;place-items:center;width:2.7vh;height:2.7vh;border-radius:50%;background:var(--orange);color:#fff;font-size:1.7vh}
+nav button.on{background:var(--panel);border-color:var(--orange);color:var(--orange);font-weight:700}
+nav .sep{color:var(--soft)}
+main{display:grid;grid-template-columns:1fr 60vh;gap:1.2vw;padding:0 1.6vw 1.4vh;min-height:0}
+.stagewrap{display:grid;grid-template-rows:1fr auto;gap:1vh;min-height:0}
+.stage{position:relative;border-radius:20px;overflow:hidden;background:#DCEFD6;min-height:0}
+#ov{position:absolute;inset:0;pointer-events:none;z-index:7}
+.acts{display:flex;flex-wrap:wrap;gap:.7vw;min-height:6vh;align-items:center}
+.acts button{font:inherit;font-size:2.6vh;padding:.9vh 1.2vw;border-radius:999px;border:3px solid var(--orange);background:var(--panel);color:var(--ink);cursor:pointer}
+.acts button:hover{background:var(--orange);color:#fff}
+.acts button.main{background:var(--orange);color:#fff;font-weight:700}
+.acts .hint{font-size:2.3vh;color:var(--soft)}
+#sfxBtn{font-size:2.2vh;border-color:var(--gold);padding:.6vh 1vw;margin-left:auto}
+#sfxBtn[aria-pressed="false"]{border-color:#9AA6B5;color:var(--soft);text-decoration:line-through}
+button:focus-visible,.v:focus-visible,.ln:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+aside{background:var(--panel);border-radius:20px;padding:1.6vh 1.4vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);gap:1vh;min-height:0}
+.ptitle{display:flex;justify-content:space-between;align-items:center;font-size:2.6vh;color:var(--soft)}
+.ptitle b{color:var(--orange);font-size:1.15em}
+.txt{writing-mode:vertical-rl;font-size:4.3vh;line-height:1.6;letter-spacing:.06em;width:100%;height:100%;min-height:0;overflow:auto;display:block}
+.ln{cursor:pointer;border-radius:8px;transition:background .3s;padding:.1em 0}
+.ln:hover{background:rgba(0,0,0,.05)}
+.ln.on{background:#FFE7A8;color:#22301F}
+.ln.done{color:var(--soft)}
+.guide .ln{cursor:default;display:block;font-size:.85em}
+.v{border:2px solid var(--gold);border-radius:6px;cursor:pointer;color:#1F6FA0;padding:.1em 0}
+@media (prefers-color-scheme: dark){ .v{color:#86C9F0} .ln.on .v{color:#1F6FA0} }
+.pnav{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:.8vh}
+.pnav button{font:inherit;font-size:2.6vh;padding:1vh 0;border-radius:12px;border:2px solid var(--soft);background:transparent;color:var(--ink);cursor:pointer}
+.pnav .say{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.pnav button:disabled{opacity:.35}
+#pop{position:fixed;left:3vw;bottom:13vh;max-width:48vw;background:#fff;color:#22301F;border:4px solid var(--gold);border-radius:16px;padding:1.4vh 1.6vw;font-size:3.2vh;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;z-index:20}
+#pop.on{display:block;animation:pop .3s}
+#pop h3{margin:0 0 .4vh;color:#C8622A;font-size:1.3em}
+#pop .row{display:flex;gap:1vw;margin-top:.8vh}
+#pop button{font:inherit;font-size:.85em;border-radius:10px;border:2px solid #C8622A;background:#fff;color:#C8622A;padding:.3vh 1vw;cursor:pointer}
+
+.badge{position:absolute;background:#fff;color:#22301F;border:4px solid var(--orange);border-radius:14px;padding:.6vh 1.2vw;font-size:3.2vh;font-weight:700;animation:pop .45s cubic-bezier(.3,1.6,.6,1);white-space:nowrap;z-index:8}
+.badge.gold{border-color:var(--gold)}.badge.green{border-color:#2E8B57}.badge.blue{border-color:#2E6FB3}.badge.red{border-color:#D8452F}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+
+
+/* ===== 繪本場景：只動 transform / opacity，交給 GPU 合成 ===== */
+.scene{position:absolute;inset:0;display:block!important;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s .55s}
+.scene.on{opacity:1;visibility:visible;transition:opacity .55s ease,visibility 0s}
+.scene:not(.on) *{animation-play-state:paused!important}
+.fit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--k,1));transform-origin:50% 50%}
+#Wfit{width:1000px;height:560px}
+#W{position:relative;width:1000px;height:560px;overflow:visible;pointer-events:none;contain:layout style;border-radius:0}
+#W svg{overflow:visible;display:block}
+.abs{position:absolute}
+.pt{position:absolute;inset:0}
+.pt>svg{position:absolute;inset:0;width:100%;height:100%}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
+#W.p1 #sc1,#W.p2 #sc2,#W.p3 #sc3,#W.p4 #sc4{opacity:1;visibility:visible;transition:opacity .9s ease,visibility 0s}
+#W:not(.p1) #sc1 *,#W:not(.p2) #sc2 *,#W:not(.p3) #sc3 *,#W:not(.p4) #sc4 *{animation-play-state:paused!important}
+.sky{position:absolute;inset:-600px -900px}
+.sc::after{content:"";position:absolute;left:-900px;right:-900px;top:100%;height:600px;background:var(--bot,#8ED36A)}
+#sc1{--bot:#C9A06A}#sc2{--bot:#8ED36A}#sc3{--bot:#B9A98A}#sc4{--bot:#F2C98A}
+.stage{background:#BFE8F7}
+.full{position:absolute;left:0;top:0;width:1000px;height:560px}
+
+/* idle loops */
+.cloud{animation:cloudGo linear infinite}
+@keyframes cloudGo{from{transform:translateX(0)}to{transform:translateX(-1750px)}}
+.blink{animation:blink 4.4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.breathe{animation:breathe 3.2s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1,1)}to{transform:scale(1.015,1.03)}}
+.bob{animation:bob 2.6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+.sway{transform-origin:50% 100%;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.spin{animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tw{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.55)}}
+.flw{transform-origin:50% 100%;animation:sway 2.8s ease-in-out infinite alternate}
+.popin{opacity:0;transform:scale(.2);transition:opacity .6s,transform .8s cubic-bezier(.3,1.5,.5,1)}
+.rise{opacity:0;transform:translateY(40px) scale(.8);transition:opacity .7s,transform .9s cubic-bezier(.3,1.4,.5,1)}
+
+/* 角色 */
+.kid{position:absolute;width:120px;height:192px}
+.kid .pt{transform-origin:0 0}
+.kid .legA,.kid .legB,.kid .armA,.kid .armB,.kid .head,.kid .hm{transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.kid .m{transition:opacity .5s}
+.kid .m-sad,.kid .m-angry,.kid .m-moved,.kid .tear,.kid .angrybrow{opacity:0}
+.kid .flip{transition:transform .6s}
+.kid .mover{position:absolute;inset:0;transition:transform 1s cubic-bezier(.4,0,.2,1)}
+
+/* 地球 */
+.earth .eg{transition:opacity 1.2s}
+.earth .sickg{opacity:0}
+.earth .eface .sad,.earth .eface .sick{opacity:0;transition:opacity .8s}
+.earth .eface .happy{transition:opacity .8s}
+.earth .float{animation:bob 3s ease-in-out infinite alternate}
+.earth .glow{opacity:0;transition:opacity 1.2s}
+.earth .arm{transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.lbl{position:absolute;font-family:var(--kai);font-weight:700;white-space:nowrap;color:#22301F}
+
+/* ---------- 第一段 開頭與問候 ---------- */
+#sc1 .sky{background:linear-gradient(#FFE9C8 0%,#FFF4E0 60%,#F6E2C0 100%)}
+#kid1{left:300px;top:236px;z-index:2}
+#sc1 .deskfront{z-index:3}
+#kid1 .armB{transform:rotate(-62deg)}
+#kid1 .armA{transform:rotate(40deg)}
+#kid1 .head{transform:rotate(8deg)}
+#pen1{position:absolute;left:300px;top:236px;width:120px;height:192px;z-index:4}
+#W.p1.a0 #pen1 .mv,#W.p1.a4 #pen1 .mv{animation:writeS 1.1s ease-in-out infinite alternate}
+@keyframes writeS{from{transform:translate(-4px,1px) rotate(-3deg)}to{transform:translate(6px,-2px) rotate(3deg)}}
+#paper1{left:392px;top:372px;width:190px;height:120px;transform-origin:50% 100%;opacity:0;transform:translateY(20px) scale(.9);transition:opacity .7s,transform .8s cubic-bezier(.3,1.4,.5,1)}
+#W.p1.a0 #paper1,#W.p1.a1 #paper1,#W.p1.a2 #paper1,#W.p1.a3 #paper1,#W.p1.a4 #paper1{opacity:1;transform:none}
+#paper1 .wl{opacity:0;transition:opacity .5s}
+#W.p1.a0 #paper1 .wl{opacity:1}
+#W.p1.a4 #paper1 .wl{opacity:1}
+#earth1{left:640px;top:150px;width:230px;height:230px}
+#earth1 .wave{transform-origin:20px 120px}
+#W.p1.a1 #earth1 .wave{animation:waveHand 1s ease-in-out 3}
+@keyframes waveHand{0%,100%{transform:rotate(0)}50%{transform:rotate(-35deg)}}
+#W.p1.a1 #earth1 .float{animation:helloBob .9s ease-in-out 3}
+@keyframes helloBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+#cal1{left:60px;top:40px;width:230px;height:270px;transform-origin:50% 0;opacity:0;transform:translateY(-60px) rotate(-6deg);transition:opacity .7s,transform .9s cubic-bezier(.3,1.4,.5,1)}
+#W.p1.a2 #cal1,#W.p1.a3 #cal1,#W.p1.a4 #cal1{opacity:1;transform:none}
+#cal1 .ring{opacity:0;transform:scale(1.8);transform-origin:0 0;transition:opacity .5s .5s,transform .6s .5s cubic-bezier(.3,1.5,.5,1)}
+#W.p1.a2 #cal1 .ring,#W.p1.a3 #cal1 .ring,#W.p1.a4 #cal1 .ring{opacity:1;transform:scale(1)}
+#think1{left:470px;top:60px;width:300px;height:170px;transform-origin:20% 100%;transition:opacity .6s,transform .8s cubic-bezier(.3,1.5,.5,1)}
+#W.p1.a3 #think1{opacity:1;transform:none}
+#W.p1.a4 #think1{opacity:0;transform:scale(.6)}
+#W.p1:not(.a4) #letterFly{}
+#letterFly1{left:420px;top:360px;width:120px;height:80px;opacity:0}
+#W.p1.a4 #letterFly1{animation:letterTo 2.2s cubic-bezier(.4,0,.2,1) .3s both}
+@keyframes letterTo{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.6)}12%{opacity:1;transform:translate(10px,-30px) rotate(-6deg) scale(1)}70%{opacity:1;transform:translate(150px,-60px) rotate(10deg) scale(1)}100%{opacity:1;transform:translate(190px,-10px) rotate(4deg) scale(.95)}}
+.heart1{position:absolute;width:30px;height:30px;opacity:0}
+#W.p1.a4 .heart1{animation:heartUp 2.6s ease-out infinite;animation-delay:var(--dl,0s)}
+@keyframes heartUp{0%{opacity:0;transform:translate(0,0) scale(.3)}20%{opacity:1;transform:translate(0,-20px) scale(1)}100%{opacity:0;transform:translate(var(--hx,20px),-150px) scale(1.1)}}
+
+/* ---------- 第二段 感謝地球的禮物 ---------- */
+#sc2 .sky{background:linear-gradient(#9ED8F5 0%,#CDEEFA 55%,#E6F7E0 100%)}
+.gift{position:absolute;width:250px;height:300px}
+.gift .box{transition:transform .8s cubic-bezier(.4,0,.2,1)}
+.gift .lid{transition:transform .9s cubic-bezier(.3,1.3,.5,1);transform-origin:50% 100%}
+.gift .rib{transition:opacity .6s,transform .8s cubic-bezier(.4,0,.2,1)}
+.gift .inner{position:absolute;left:0;top:0;width:250px;height:300px;opacity:0;transform:translateY(60px) scale(.5);transform-origin:50% 100%;transition:opacity .7s .25s,transform 1s .25s cubic-bezier(.3,1.4,.5,1)}
+.gift .tag{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-family:var(--kai);font-weight:700;font-size:30px;color:#fff;-webkit-text-stroke:2px var(--tc,#2E6FB3);paint-order:stroke fill;opacity:0;transition:opacity .6s .6s}
+.gift.open .inner,.gift.open .tag{opacity:1;transform:none}
+#W.p2.a1 #giftO .inner,#W.p2.a1 #giftO .tag,#W.p2.a2 #giftO .inner,#W.p2.a2 #giftO .tag,#W.p2.a3 #giftO .inner,#W.p2.a3 #giftO .tag,#W.p2.a4 #giftO .inner,#W.p2.a4 #giftO .tag,
+#W.p2.a2 #giftL .inner,#W.p2.a2 #giftL .tag,#W.p2.a3 #giftL .inner,#W.p2.a3 #giftL .tag,#W.p2.a4 #giftL .inner,#W.p2.a4 #giftL .tag,
+#W.p2.a3 #giftM .inner,#W.p2.a3 #giftM .tag,#W.p2.a4 #giftM .inner,#W.p2.a4 #giftM .tag{opacity:1;transform:none}
+#W.p2.a1 #giftO .lid,#W.p2.a2 #giftO .lid,#W.p2.a3 #giftO .lid,#W.p2.a4 #giftO .lid,
+#W.p2.a2 #giftL .lid,#W.p2.a3 #giftL .lid,#W.p2.a4 #giftL .lid,
+#W.p2.a3 #giftM .lid,#W.p2.a4 #giftM .lid{transform:translate(-70px,-120px) rotate(-28deg);opacity:.0}
+#W.p2.a1 #giftO .rib,#W.p2.a2 #giftO .rib,#W.p2.a3 #giftO .rib,#W.p2.a4 #giftO .rib,
+#W.p2.a2 #giftL .rib,#W.p2.a3 #giftL .rib,#W.p2.a4 #giftL .rib,
+#W.p2.a3 #giftM .rib,#W.p2.a4 #giftM .rib{opacity:0;transform:translateY(-40px) scale(1.3)}
+.gift .lid{transition:transform .9s cubic-bezier(.3,1.3,.5,1),opacity .9s}
+#giftO{left:40px;top:230px}#giftL{left:375px;top:230px}#giftM{left:710px;top:230px}
+.gift .idle{animation:giftBob 2.4s ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes giftBob{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-7px) rotate(1.5deg)}}
+#earth2{left:400px;top:10px;width:200px;height:200px}
+#W.p2.a0 #earth2 .armsUp .armL{transform:rotate(-40deg)}
+#W.p2.a0 #earth2 .armsUp .armR{transform:rotate(40deg)}
+.swimf{animation:swimX 6s ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes swimX{from{transform:translateX(-14px)}to{transform:translateX(16px)}}
+.swimf .tail{transform-origin:100% 50%;animation:tailW .5s ease-in-out infinite alternate}
+@keyframes tailW{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.bub2{opacity:0}
+.bub2{animation:bubUp 3s ease-in infinite;animation-delay:var(--dl,0s)}
+@keyframes bubUp{0%{opacity:0;transform:translateY(10px)}20%{opacity:.9}100%{opacity:0;transform:translateY(-60px)}}
+.bloom{transform-origin:50% 100%;transform:scale(.2);opacity:0;transition:transform 1s cubic-bezier(.3,1.5,.5,1),opacity .6s;transition-delay:var(--dl,0s)}
+#W.p2.a2 #giftL .bloom,#W.p2.a3 #giftL .bloom,#W.p2.a4 #giftL .bloom{transform:scale(1);opacity:1}
+.grow{transform-origin:50% 100%;transform:scaleY(.1);opacity:0;transition:transform 1.1s cubic-bezier(.3,1.3,.5,1),opacity .6s;transition-delay:var(--dl,0s)}
+#W.p2.a3 #giftM .grow,#W.p2.a4 #giftM .grow{transform:scaleY(1);opacity:1}
+.bird{animation:birdX 5s ease-in-out infinite alternate}
+@keyframes birdX{from{transform:translate(-10px,0)}to{transform:translate(14px,-8px)}}
+#share2{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+#W.p2.a4 #share2{opacity:1}
+.shareH{position:absolute;width:34px;height:34px;opacity:0}
+#W.p2.a4 .shareH{animation:heartUp 2.8s ease-out infinite;animation-delay:var(--dl,0s)}
+#big2{left:330px;top:212px;font-size:44px;color:#E8762A;-webkit-text-stroke:3px #fff;paint-order:stroke fill;opacity:0;transform:scale(.3)}
+#W.p2.a4 #big2{animation:waPop 1.1s cubic-bezier(.3,1.6,.5,1) .3s both}
+@keyframes waPop{0%{opacity:0;transform:scale(.2) rotate(-20deg)}60%{opacity:1;transform:scale(1.15) rotate(6deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+
+/* ---------- 第三段 地球生病了與我的約定 ---------- */
+#sc3 .sky{background:linear-gradient(#8FD0F2 0%,#C6EBF8 55%,#E8F7E4 100%)}
+#sc3 .dirty{position:absolute;inset:-600px -900px;background:linear-gradient(#9A958A 0%,#B5AC9A 55%,#C9BFA6 100%);opacity:0;transition:opacity 1.4s}
+#W.p3.a0 #sc3 .dirty,#W.p3.a1 #sc3 .dirty{opacity:1}
+#W.p3.a2 #sc3 .dirty{opacity:.55}
+#W.p3.a3 #sc3 .dirty{opacity:.25}
+#earth3{left:370px;top:90px;width:260px;height:260px}
+#earth3 .sickg{transition:opacity 1.4s}
+#W.p3.a0 #earth3 .sickg,#W.p3.a1 #earth3 .sickg{opacity:1}
+#W.p3.a2 #earth3 .sickg{opacity:.55}
+#W.p3.a3 #earth3 .sickg{opacity:.25}
+#W.p3.a0 #earth3 .happy,#W.p3.a1 #earth3 .happy,#W.p3.a2 #earth3 .happy,#W.p3.a3 #earth3 .happy{opacity:0}
+#W.p3.a0 #earth3 .sick,#W.p3.a1 #earth3 .sick{opacity:1}
+#W.p3.a2 #earth3 .sick,#W.p3.a3 #earth3 .sick{opacity:1}
+#W.p3.a2 #earth3 .sad,#W.p3.a3 #earth3 .sad{opacity:0}
+#med3{opacity:0;transform:scale(.3);transform-origin:50% 50%;transition:opacity .6s .3s,transform .8s .3s cubic-bezier(.3,1.5,.5,1)}
+#W.p3.a0 #med3,#W.p3.a1 #med3{opacity:1;transform:none}
+#W.p3.a2 #med3{opacity:.6}
+.cough{position:absolute;opacity:0}
+#W.p3.a0 .cough,#W.p3.a1 .cough{animation:coughP 2.6s ease-out infinite;animation-delay:var(--dl,0s)}
+@keyframes coughP{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:.75}100%{opacity:0;transform:translate(var(--cx,40px),-50px) scale(1.5)}}
+.trash{position:absolute;opacity:0;transform:translateY(-120px) rotate(-30deg);transition:opacity .6s,transform .9s cubic-bezier(.4,0,.6,1.2);transition-delay:var(--dl,0s)}
+#W.p3.a0 .trash,#W.p3.a1 .trash{opacity:1;transform:none}
+#W.p3.a2 .trash{opacity:.6;transform:none}
+#W.p3.a3 .trash{opacity:.25;transform:none}
+.smog{position:absolute;opacity:0;transition:opacity 1.2s}
+#W.p3.a0 .smog,#W.p3.a1 .smog{opacity:.8;animation:smogD 5s ease-in-out infinite alternate}
+#W.p3.a2 .smog{opacity:.4}
+@keyframes smogD{from{transform:translateX(-20px)}to{transform:translateX(24px)}}
+#kid3{left:90px;top:330px}
+#W.p3.a1 #kid3 .armB{transform:rotate(-150deg)}
+#W.p3.a1 #kid3 .hop{animation:happyHop 1.1s ease-in-out infinite}
+@keyframes happyHop{0%,100%{transform:translateY(0)}35%{transform:translateY(-12px)}55%{transform:translateY(0)}70%{transform:translateY(-5px)}}
+#W.p3.a2 #kid3 .armB,#W.p3.a3 #kid3 .armB,#W.p3.a4 #kid3 .armB{transform:rotate(-60deg)}
+.eco{position:absolute;width:170px;height:190px;opacity:0;transform:translateY(50px) scale(.3);transition:opacity .6s,transform .9s cubic-bezier(.3,1.5,.5,1)}
+.eco .cap{position:absolute;left:-20px;right:-20px;bottom:-4px;text-align:center;font-family:var(--kai);font-weight:700;font-size:28px;color:#1F6B3A;background:#fff;border:3px solid #3E9B57;border-radius:999px;padding:2px 0}
+#eco1{left:690px;top:40px}#eco2{left:790px;top:250px}#eco3{left:640px;top:350px}
+#W.p3.a2 #eco1,#W.p3.a3 #eco1,#W.p3.a4 #eco1{opacity:1;transform:none}
+#W.p3.a3 #eco2,#W.p3.a4 #eco2{opacity:1;transform:none}
+#W.p3.a4 #eco3{opacity:1;transform:none}
+#W.p3.a4 #earth3 .glow{opacity:1}
+#W.p3.a4 #earth3 .sick,#W.p3.a4 #earth3 .sad{opacity:0}
+#W.p3.a4 #earth3 .happy{opacity:1}
+#W.p3.a4 #earth3 .sickg{opacity:0}
+#W.p3.a4 #med3{opacity:0;transform:scale(.3)}
+#W.p3.a4 .smog{opacity:0}
+#W.p3.a4 .trash{opacity:0;transform:translateY(30px) scale(.6)}
+#W.p3.a4 #sc3 .dirty{opacity:0}
+.spark3{position:absolute;width:30px;height:30px;opacity:0}
+#W.p3.a4 .spark3{animation:twinkle 1.8s ease-in-out infinite;animation-delay:var(--dl,0s)}
+#W.p3.a4 #earth3 .float{animation:happyHop 1.4s ease-in-out infinite}
+
+/* ---------- 第四段 祝福與署名 ---------- */
+#sc4 .sky{background:linear-gradient(#FFD9A8 0%,#FFEBCB 55%,#FFF3DC 100%)}
+#letter4{left:120px;top:90px;width:330px;height:400px;transition:opacity .8s,transform .9s}
+#letter4 .w1,#letter4 .w2,#letter4 .w3,#letter4 .w4{opacity:0;transition:opacity .6s}
+#W.p4.a0 #letter4 .w1,#W.p4.a1 #letter4 .w1{opacity:1}
+#W.p4.a1 #letter4 .w2{opacity:1}
+#W.p4.a2 #letter4 .w2,#W.p4.a2 #letter4 .w3{opacity:1}
+#W.p4.a3 #letter4 .w2,#W.p4.a3 #letter4 .w3,#W.p4.a3 #letter4 .w4{opacity:1}
+#W.p4.a0 #letter4 .w1{opacity:1}
+#pen4{left:236px;top:300px;width:40px;height:150px;opacity:0;transform-origin:50% 100%}
+#W.p4.a0 #pen4,#W.p4.a1 #pen4,#W.p4.a2 #pen4{opacity:1;animation:writeS 1s ease-in-out infinite alternate}
+#W.p4.a3 #pen4{opacity:0;transition:opacity .5s}
+#fold4{left:120px;top:90px;width:330px;height:400px;opacity:0}
+#env4{left:150px;top:230px;width:300px;height:200px;opacity:0;transform:scale(.6);transition:opacity .7s,transform .9s cubic-bezier(.3,1.4,.5,1)}
+#W.p4.a3 #letter4{opacity:0;transform:scale(.8);transition-delay:1.4s}
+#W.p4.a3 #fold4{animation:foldL 1.6s ease-in-out .2s both}
+@keyframes foldL{0%{opacity:0;transform:scale(1)}10%{opacity:1}50%{opacity:1;transform:scaleY(.55) translateY(60px)}100%{opacity:0;transform:scale(.7) translateY(120px)}}
+#W.p4.a3 #env4{opacity:1;transform:none;transition-delay:1.5s}
+#env4 .stamp{opacity:0;transform:scale(2.2) rotate(-20deg);transform-origin:0 0;transition:opacity .4s 2.3s,transform .5s 2.3s cubic-bezier(.3,1.6,.5,1)}
+#W.p4.a3 #env4 .stamp{opacity:1;transform:none}
+#plane4{left:300px;top:260px;width:130px;height:90px;opacity:0}
+#W.p4.a3 #plane4{animation:planeFly 3.2s cubic-bezier(.4,0,.3,1) 2.8s both}
+@keyframes planeFly{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.5)}8%{opacity:1;transform:translate(20px,-20px) rotate(-15deg) scale(1)}50%{opacity:1;transform:translate(200px,-170px) rotate(-22deg) scale(1)}100%{opacity:1;transform:translate(300px,-190px) rotate(-4deg) scale(.85)}}
+#earth4{left:660px;top:120px;width:250px;height:250px}
+#earth4 .glow{opacity:.35}
+#W.p4.a3 #earth4 .glow{opacity:1;transition-delay:4.5s}
+#W.p4.a3 #earth4 .armsUp .armR{animation:waveHand 1s ease-in-out 4 5s}
+#dove4{left:520px;top:60px;width:110px;height:80px;opacity:0}
+#W.p4.a3 #dove4{animation:doveFly 4s ease-in-out 3.2s both}
+@keyframes doveFly{0%{opacity:0;transform:translate(-200px,200px) scale(.6)}15%{opacity:1}60%{transform:translate(-40px,20px) scale(1)}100%{opacity:1;transform:translate(60px,-10px) scale(1)}}
+.dove .wing{transform-origin:50% 60%;animation:flap .35s ease-in-out infinite alternate}
+@keyframes flap{from{transform:rotate(-25deg)}to{transform:rotate(30deg)}}
+#kid4{left:20px;top:350px}
+#W.p4.a3 #kid4 .armB{transform:rotate(-150deg)}
+.heart4{position:absolute;width:30px;height:30px;opacity:0}
+#W.p4.a3 .heart4{animation:heartUp 3s ease-out infinite 4.5s;animation-delay:calc(4.5s + var(--dl,0s))}
+
+@media (max-height:800px) and (min-aspect-ratio:1/1){ .sbl{overflow:auto} }
+/* ---------- 互動分頁 ---------- */
+.html{background:linear-gradient(#FFF8EE,#FBFDF8)}
+.pal{position:absolute;inset:3%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:1.2vh;color:#22301F}
+.pal h4,.sb h4{margin:0;font-size:3.2vh;color:#C8622A}
+.pal .q{font-size:3vh;background:#FFF2D6;border-radius:12px;padding:.6vh 1vw}
+.palgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:1.2vw;min-height:0}
+.pcol{display:grid;grid-template-rows:repeat(4,1fr);gap:1vh;min-height:0}
+.emo{font:inherit;display:flex;align-items:center;gap:1vw;padding:.4vh 1vw;border-radius:16px;border:4px solid #D9D2C0;background:#fff;color:#22301F;cursor:pointer;font-size:3.6vh;font-weight:700;text-align:left}
+.emo .face{width:6.4vh;height:6.4vh;flex:none}
+.emo.sel{border-color:var(--orange);background:#FFF1E4;transform:scale(1.02)}
+.emo.ok{border-color:#3E9B57;background:#E8F6EA}
+.emo.bad{animation:shakeX .45s}
+.card{font:inherit;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1vw;padding:.4vh 1vw;border-radius:16px;border:4px solid var(--c);background:#fff;color:#22301F;cursor:pointer;text-align:left}
+.card .pic{width:11vh;height:7.4vh;border-radius:10px;overflow:hidden;background:#eef}
+.card .pic svg{width:100%;height:100%;display:block}
+.card b{font-size:3.2vh;color:var(--c);display:block}
+.card small{font-size:2.3vh;color:#5F6E5A}
+.card.ok{background:color-mix(in srgb,var(--c) 16%,#fff)}
+.card.bad{animation:shakeX .45s}
+.card:disabled,.emo:disabled{cursor:default}
+@keyframes shakeX{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.palfb{min-height:4.6vh;font-size:3vh;font-weight:700;color:#C8622A}
+
+.sb{position:absolute;inset:3%;display:grid;grid-template-columns:1.05fr 1fr;gap:1.4vw;color:#22301F}
+.sbl,.sbr{background:#fff;border-radius:18px;padding:1.4vh 1.2vw;display:flex;flex-direction:column;gap:.8vh;min-height:0;overflow:hidden}
+.slot h5{margin:.3vh 0;font-size:2.4vh;color:#5F6E5A}
+.chips{display:flex;flex-wrap:wrap;gap:.6vh}
+.chips button{font:inherit;font-size:2.6vh;padding:.3vh .9vw;border-radius:999px;border:3px solid var(--c);background:#fff;color:#22301F;cursor:pointer}
+.chips button.on{background:var(--c);color:#fff}
+.sentout{display:flex;flex-wrap:wrap;align-items:center;gap:.4vw;font-size:3vh;font-weight:700;margin-top:auto;background:#FFF8EE;border-radius:12px;padding:.6vh .6vw}
+.sentout .blk{border:3px solid var(--c);border-radius:10px;padding:.1vh .5vw;min-width:2em;text-align:center;color:var(--c)}
+.sbart{flex:1;min-height:0;position:relative;border-radius:14px;overflow:hidden;background:#EEF6EC}
+.sbart .pic{position:absolute;inset:0;transition:opacity .5s}
+.sbart svg.full{width:100%;height:100%;display:block}
+.sbart .cap{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:2.6vh;font-weight:700;color:#C8622A;background:rgba(255,255,255,.82);padding:.4vh .4vw}
+.sbart .pic.pop{animation:lkpop .65s cubic-bezier(.3,1.45,.5,1) both}
+@keyframes lkpop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+.note{font-size:2.5vh;background:#FFF2D6;border-radius:12px;padding:.6vh .8vw;line-height:1.5}
+
+/* 書信小達人 */
+.lt{position:absolute;inset:3%;display:grid;grid-template-columns:1.15fr 1fr;gap:1.4vw;color:#22301F}
+.ltl,.ltr{background:#fff;border-radius:18px;padding:1.4vh 1.2vw;display:flex;flex-direction:column;gap:.8vh;min-height:0;overflow:hidden}
+.lt h4{margin:0;font-size:3.2vh;color:#C8622A}
+.letter{flex:1;min-height:0;display:flex;flex-direction:column;gap:.5vh;background:#FFFDF6;border:3px solid #E8D9B8;border-radius:12px;padding:1.2vh 1.2vw;font-size:2.45vh;line-height:1.5;letter-spacing:.03em;overflow:auto;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.55em - 1px),#EFE3C8 calc(1.55em - 1px),#EFE3C8 1.55em)}
+.letter .lrow{display:block}
+.letter .ind{text-indent:2em}
+.letter .rt{align-self:flex-end;text-align:right}
+.letter .bl{margin-top:auto}
+.lp{display:inline;border:3px dashed #C9BFA6;border-radius:8px;padding:0 .15em;cursor:pointer;transition:background .3s,border-color .3s;margin:0 .08em}
+.lp:hover{background:#FFF1E4}
+.lp.sel{border-color:var(--orange);background:#FFE7A8}
+.lp.ok{border-style:solid;border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
+.lp.bad{animation:shakeX .45s}
+.lp .tag{writing-mode:horizontal-tb;display:inline-block;vertical-align:middle;font-size:.55em;background:var(--c);color:#fff;border-radius:6px;padding:0 .3em;margin:.1em 0;font-weight:700}
+.lparts{display:grid;grid-template-columns:1fr 1fr;gap:.8vh;flex:1;min-height:0;align-content:start}
+.lpart{font:inherit;display:flex;flex-direction:column;justify-content:center;gap:.2vh;text-align:left;padding:.5vh .8vw;border-radius:14px;border:4px solid var(--c);background:#fff;color:#22301F;cursor:pointer}
+.lpart b{font-size:3vh;color:var(--c)}
+.lpart small{font-size:2vh;color:#5F6E5A;line-height:1.35}
+.lpart.sel{background:color-mix(in srgb,var(--c) 18%,#fff);transform:scale(1.02)}
+.lpart.ok{background:#E8F6EA;border-color:#3E9B57}
+.lpart.ok b::after{content:" ✓"}
+.lpart.bad{animation:shakeX .45s}
+.ltfb{min-height:4.4vh;font-size:2.8vh;font-weight:700;color:#C8622A}
+
+@media (max-width:820px), (max-aspect-ratio:1/1){
+  body{overflow:auto;display:block}
+  main{grid-template-columns:1fr}
+  .stage{height:60vh}
+  .txt{writing-mode:horizontal-tb;height:auto;font-size:22px}
+  .acts button,.pnav button,nav button{font-size:16px}
+  h1{font-size:26px}
+  .sb{grid-template-columns:1fr;overflow:auto}
+  .palgrid{grid-template-columns:1fr 1.2fr}
+  .emo{font-size:20px}.card b{font-size:18px}
+  .sb{display:flex;flex-direction:column;overflow:auto}
+  .sbl,.sbr{flex:0 0 auto}
+  .sbl{overflow:visible;height:auto;min-height:min-content}
+  .sbr{min-height:46vh}
+  .sbart{min-height:38vh}
+  .sbl{overflow:visible}
+  .sentout{margin-top:.4vh}
+  .lt{display:flex;flex-direction:column;overflow:auto}
+  .lt{grid-template-columns:1fr}
+  .ltl,.ltr{flex:0 0 auto;overflow:visible}
+  .letter{font-size:19px;min-height:30vh}
+  .lpart b{font-size:20px}.lpart small{font-size:14px}
+}
+@media (prefers-reduced-motion: reduce){
+  #W *,.badge,#pop.on,.sbart .pic.pop,.emo.bad,.card.bad,.lp.bad,.lpart.bad{animation:none!important}
+  #W *{transition-duration:.35s!important;transition-delay:0s!important}
+  #W.p1.a4 #letterFly1{opacity:1;transform:translate(190px,-10px) rotate(4deg) scale(.95)}
+  #W.p2.a4 #big2{opacity:1;transform:none}
+  #W.p4.a3 #plane4{opacity:1;transform:translate(300px,-190px) rotate(-4deg) scale(.85)}
+  #W.p4.a3 #dove4{opacity:1;transform:translate(60px,-10px)}
+  #W.p4.a3 #fold4{opacity:0}
+}
+
+a.hall-back{position:fixed;z-index:40;top:0;right:0;font-family:var(--kai);font-size:1.7vh;line-height:1.2;padding:.45vh .8vw;white-space:nowrap;background:var(--panel);color:var(--soft);text-decoration:none;border:1px solid var(--soft);border-top:0;border-right:0;border-bottom-left-radius:12px}a.hall-back:hover,a.hall-back:focus-visible{color:var(--ink)}
+</style>
+<script src="../../js/zh-tw-voice.js"></script>
+</head>
+<body>
+<a class="hall-back" href="../">← 回課文大廳</a>
+<header>
+  <h1><small>二下第六課</small>給地球的一封信</h1>
+  <nav id="tabs"></nav>
+</header>
+
+<main>
+  <div class="stagewrap">
+    <div class="stage" id="stage">
+      <div class="scene" id="sc-poem"><div class="fit" id="Wfit"><div id="W"></div></div></div>
+      <div class="scene html" id="sc-lt"><div class="lt"></div></div>
+      <div class="scene html" id="sc-sb"><div class="sb"><div class="sbl" id="sbl"></div><div class="sbr" id="sbr"></div></div></div>
+      <div id="ov"></div>
+    </div>
+    <div class="acts" id="acts"></div>
+  </div>
+
+  <aside>
+    <div class="ptitle"><span id="ptag"></span><b id="pno"></b></div>
+    <div class="txt" id="txt"></div>
+    <div class="pnav">
+      <button id="prev">◀ 上一頁</button>
+      <button id="say" class="say">🔊 念給我聽</button>
+      <button id="next">下一頁 ▶</button>
+    </div>
+  </aside>
+</main>
+
+<div id="pop"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+let timers=[];let autoOn=false;
+function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t;}
+function stopAll(){timers.forEach(clearTimeout);timers=[];autoOn=false;try{speechSynthesis.cancel()}catch(e){};$('#ov').innerHTML='';$('#pop').classList.remove('on');}
+function ov(html,style,cls='badge'){const d=document.createElement('div');d.className=cls;d.innerHTML=html;Object.assign(d.style,style||{});$('#ov').appendChild(d);return d;}
+function temp(html,style,cls,ms=2000){const d=ov(html,style,cls);setTimeout(()=>d.remove(),ms);return d;}
+function say1(html,cls=''){$('#ov').querySelectorAll('.badge').forEach(b=>b.remove());return ov(html,{left:'3%',top:'4%'},'badge '+cls)}
+const clean=t=>t.replace(/\[\[([^|\]]+)(?:\|[^\]]+)?\]\]/g,'$1');
+/* 語音：優先用網站共用的台灣國語語音；單獨開啟、載不到語音檔時，改用瀏覽器內建的 zh-TW 語音 */
+function speak(text,onend){
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(clean(text));u.lang='zh-TW';u.rate=.78;u.pitch=1.05;
+    if(onend){u.onend=onend;u.onerror=onend;}
+    if(typeof window.zhTwSpeak==='function')window.zhTwSpeak(u);
+    else{const v=(speechSynthesis.getVoices()||[]).find(v=>/zh[-_]TW/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u);}
+  }catch(e){onend&&setTimeout(onend,1500)}
+}
+function fitTo(elm,w,h){const p=elm.parentElement;const f=()=>{const r=p.getBoundingClientRect();if(!r.width||!r.height)return;const k=Math.min(r.width/w,r.height/h);elm.style.setProperty('--k',k.toFixed(4))};new ResizeObserver(f).observe(p);f();}
+
+/* ===== 音效（Web Audio 合成，不需外部檔案，離線可用） ===== */
+const SFX=(()=>{
+  const KEY='teaching-tools-g2-s2-06-sfx';
+  let ctx=null,master=null,on=true,duckUntil=0;
+  try{on=localStorage.getItem(KEY)!=='0'}catch(e){}
+  const log=[],live=new Set();
+  const NB=c=>{if(c._nb)return c._nb;const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return c._nb=b};
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function env(c,o,t,{a=.005,d=.2,g=.5,hold=0}){const n=c.createGain();n.gain.setValueAtTime(.0001,t);n.gain.exponentialRampToValueAtTime(Math.max(.0002,g),t+a);if(hold)n.gain.setValueAtTime(Math.max(.0002,g),t+a+hold);n.gain.exponentialRampToValueAtTime(.0001,t+a+hold+d);n.connect(o);return n}
+  function tone(c,o,t,{f=440,f2,type='sine',a=.005,d=.2,g=.4,hold=0,vib=0,vd=0}){
+    const os=c.createOscillator();os.type=type;os.frequency.setValueAtTime(f,t);if(f2)os.frequency.exponentialRampToValueAtTime(f2,t+a+hold+d);
+    if(vib){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=vib;lg.gain.value=vd||f*.03;l.connect(lg);lg.connect(os.frequency);l.start(t);l.stop(t+a+hold+d+.05)}
+    os.connect(env(c,o,t,{a,d,g,hold}));os.start(t);os.stop(t+a+hold+d+.05)}
+  function noise(c,o,t,{type='bandpass',f=1000,f2,q=1,a=.01,d=.2,g=.3,hold=0}){
+    const s=c.createBufferSource();s.buffer=NB(c);s.loop=true;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+a+hold+d);fl.Q.value=q;
+    s.connect(fl);fl.connect(env(c,o,t,{a,d,g,hold}));s.start(t);s.stop(t+a+hold+d+.05)}
+  const bell=(c,o,t,f,g=.3,d=.8)=>{tone(c,o,t,{f,d,g});tone(c,o,t,{f:f*2.01,d:d*.5,g:g*.25});tone(c,o,t,{f:f*3,d:d*.25,g:g*.08})};
+  const harp=(c,o,t,f,g=.28)=>{tone(c,o,t,{f,type:'triangle',a:.004,d:1.1,g});tone(c,o,t,{f:f*2,d:.5,g:g*.2})};
+  const xylo=(c,o,t,f,g=.32)=>{tone(c,o,t,{f,type:'sine',a:.003,d:.35,g});tone(c,o,t,{f:f*3.9,d:.08,g:g*.18})};
+  const D={
+   pop:(c,o,t)=>tone(c,o,t,{f:480,f2:900,d:.1,g:.35}),
+   page:(c,o,t)=>noise(c,o,t,{f:500,f2:1700,q:.8,a:.06,d:.24,g:.28}),
+   chime:(c,o,t)=>{[784,988,1175,1568].forEach((f,i)=>bell(c,o,t+i*.11,f,.26,.9))},
+   slide:(c,o,t)=>{noise(c,o,t,{f:700,f2:2400,q:1.2,a:.25,hold:.5,d:.35,g:.45});tone(c,o,t,{f:500,f2:1000,type:'triangle',a:.2,hold:.5,d:.3,g:.08})},
+   giggle:(c,o,t)=>{[0,.16,.32,.52,.68,.84].forEach((x,i)=>{const f=[880,1046,880,1175,1046,1319][i];tone(c,o,t+x,{f,f2:f*1.12,type:'triangle',a:.01,d:.11,g:.22,vib:14,vd:18})});[1319,1568,1760].forEach((f,i)=>bell(c,o,t+1.05+i*.09,f,.16,.6))},
+   wave:(c,o,t)=>{noise(c,o,t,{type:'lowpass',f:500,f2:180,q:.7,a:.7,hold:.6,d:1.1,g:.55});noise(c,o,t+.2,{f:900,f2:400,q:.6,a:.6,hold:.4,d:.9,g:.12})},
+   bubbles:(c,o,t)=>{for(let i=0;i<9;i++){const f=rnd(420,760);tone(c,o,t+i*.13+rnd(0,.05),{f,f2:f*1.7,d:.08,g:.2})}},
+   tear:(c,o,t)=>{tone(c,o,t,{f:1200,f2:700,d:.18,g:.16});for(let i=0;i<5;i++){const f=rnd(600,1000);tone(c,o,t+.5+i*.16,{f,f2:f*1.6,d:.09,g:.14})}},
+   drum:(c,o,t)=>{[0,.22,.44,.6].forEach((x,i)=>{tone(c,o,t+x,{f:i===3?150:120,f2:45,d:.22,g:.75});noise(c,o,t+x,{type:'lowpass',f:600,f2:100,d:.1,g:.3})})},
+   whoosh:(c,o,t)=>noise(c,o,t,{f:400,f2:2800,q:1,a:.14,d:.45,g:.6}),
+   run:(c,o,t)=>{for(let i=0;i<8;i++){tone(c,o,t+i*.17,{f:140,f2:60,d:.08,g:.35});noise(c,o,t+i*.17,{type:'lowpass',f:700,d:.05,g:.15})}},
+   angry:(c,o,t)=>{tone(c,o,t,{f:220,f2:180,type:'sawtooth',d:.3,g:.08,vib:18,vd:20});[0,.18].forEach(x=>noise(c,o,t+x,{f:1800,f2:900,d:.12,g:.18}))},
+   harp:(c,o,t)=>{[523,659,784,988,1175,1319].forEach((f,i)=>harp(c,o,t+i*.13,f))},
+   twinkle:(c,o,t)=>{[1568,2093,1760,2637,2349,3136].forEach((f,i)=>bell(c,o,t+i*.12,f,.16,.7))},
+   dance:(c,o,t)=>{[659,784,880,1047,880,784,988].forEach((f,i)=>harp(c,o,t+i*.16,f,.22))},
+   xylo:(c,o,t)=>{[523,587,659,698,784,880,988,1047,1175,1319].forEach((f,i)=>xylo(c,o,t+i*.08,f))},
+   celebrate:(c,o,t)=>{[1047,1319,1568,2093].forEach(f=>bell(c,o,t,f,.2,1.4));[523,659,784,1047,1319].forEach((f,i)=>xylo(c,o,t+.25+i*.09,f,.26))},
+   brush:(c,o,t)=>{noise(c,o,t,{f:2500,f2:1200,q:.6,a:.15,hold:.5,d:.3,g:.22})},
+   ok:(c,o,t)=>{bell(c,o,t,1047,.28,.6);bell(c,o,t+.12,1568,.28,.8)},
+   hello:(c,o,t)=>{tone(c,o,t,{f:660,f2:880,type:'triangle',d:.18,g:.25});tone(c,o,t+.2,{f:880,f2:1100,type:'triangle',d:.26,g:.25})},
+   calendar:(c,o,t)=>{noise(c,o,t,{f:1800,f2:900,d:.08,g:.25});[784,988,1319].forEach((f,i)=>bell(c,o,t+.15+i*.1,f,.22,.7))},
+   think:(c,o,t)=>{[523,659,784].forEach((f,i)=>tone(c,o,t+i*.18,{f,type:'sine',d:.3,g:.18}))},
+   write:(c,o,t)=>{for(let i=0;i<6;i++)noise(c,o,t+i*.12,{f:3000,f2:1800,q:.7,d:.06,g:.16})},
+   gift:(c,o,t)=>{[659,784,1047].forEach((f,i)=>harp(c,o,t+i*.12,f,.24))},
+   unwrap:(c,o,t)=>{noise(c,o,t,{f:900,f2:3000,q:.7,a:.08,d:.3,g:.35});tone(c,o,t+.25,{f:520,f2:980,d:.12,g:.3});[1047,1319,1568].forEach((f,i)=>bell(c,o,t+.4+i*.09,f,.18,.6))},
+   bloom:(c,o,t)=>{[784,988,1175,1319,1568].forEach((f,i)=>harp(c,o,t+i*.14,f,.2))},
+   birds:(c,o,t)=>{[0,.22,.5,.7].forEach((x,i)=>{const f=[2400,2800,2600,3100][i];tone(c,o,t+x,{f,f2:f*1.25,d:.12,g:.12,vib:30,vd:120})})},
+   sick:(c,o,t)=>{tone(c,o,t,{f:300,f2:220,type:'triangle',a:.05,d:.6,g:.2,vib:5,vd:8});tone(c,o,t+.7,{f:260,f2:190,type:'triangle',a:.05,d:.7,g:.18,vib:5,vd:8})},
+   trash:(c,o,t)=>{[0,.25,.5].forEach(x=>{noise(c,o,t+x,{f:1200,f2:400,q:.6,d:.14,g:.25});tone(c,o,t+x,{f:180,f2:80,d:.1,g:.2})})},
+   heal:(c,o,t)=>{[523,659,784,1047,1319,1568].forEach((f,i)=>bell(c,o,t+i*.12,f,.2,.9));[1047,1319,1568,2093].forEach(f=>bell(c,o,t+.9,f,.14,1.4))},
+   fold:(c,o,t)=>{noise(c,o,t,{f:1500,f2:600,q:.6,a:.05,d:.25,g:.3});noise(c,o,t+.6,{f:1500,f2:600,q:.6,a:.05,d:.25,g:.3});tone(c,o,t+1.5,{f:200,f2:90,d:.12,g:.4})},
+   no:(c,o,t)=>{tone(c,o,t,{f:330,f2:300,type:'triangle',d:.18,g:.22});tone(c,o,t+.18,{f:262,f2:240,type:'triangle',d:.26,g:.22})},
+   pick:(c,o,t)=>xylo(c,o,t,880,.22)
+  };
+  function mk(){
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+    ctx=new AC();const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=6;
+    master=ctx.createGain();master.gain.value=.5;master.connect(comp);comp.connect(ctx.destination);
+    setInterval(()=>{const sp=(window.speechSynthesis&&speechSynthesis.speaking)||performance.now()<duckUntil;master.gain.setTargetAtTime(sp?.12:.5,ctx.currentTime,.06)},100);
+    return ctx}
+  function unlock(){try{if(!ctx)mk();if(ctx&&ctx.state==='suspended')ctx.resume()}catch(e){}}
+  ['pointerdown','keydown','touchend'].forEach(e=>addEventListener(e,unlock,{capture:true,passive:true}));
+  function play(n,p){p=p||{};const rec={n,t:Math.round(performance.now()),played:false};log.push(rec);if(log.length>500)log.shift();
+    if(!on||!ctx||ctx.state==='closed'||!D[n])return;
+    if(ctx.state==='suspended')ctx.resume();
+    const vg=ctx.createGain();vg.gain.value=p.v==null?1:p.v;vg.connect(master);
+    try{D[n](ctx,vg,ctx.currentTime+.01+(p.delay||0),p);rec.played=true}catch(e){console.error(e)}
+    live.add(vg);setTimeout(()=>{live.delete(vg);try{vg.disconnect()}catch(e){}},((p.dur||2)+2+(p.delay||0))*1000)}
+  function stopAll(){if(!ctx)return;const now=ctx.currentTime;live.forEach(v=>{try{v.gain.cancelScheduledValues(now);v.gain.setTargetAtTime(0,now,.03)}catch(e){}});live.clear()}
+  return {play,stopAll,log,unlock,
+    duck(ms){duckUntil=performance.now()+ms;if(master&&ctx)master.gain.setTargetAtTime(.12,ctx.currentTime,.03)},
+    get on(){return on},
+    set(v){on=!!v;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}if(!on)stopAll();const b=document.getElementById('sfxBtn');if(b){b.setAttribute('aria-pressed',on);b.textContent=on?'🔊 音效 開':'🔇 音效 關'}},
+    get state(){return ctx?ctx.state:'none'}};
+})();
+const P=(n,p)=>SFX.play(n,p);
+</script>
+
+<script>
+const KVB="-60 -186 120 192";
+function kid(id,o={}){
+  const skin='#F8D6B6',skinS='#DDA982',ink='#3E2C22';
+  const shirt=o.shirt||'#F2B544',shirtS='#C98A22',hair='#4A2E1E',pants='#4E78B8';
+  const h=-100,R=24,sh=h+R+6,hip=-40;
+  const P=(cls,inner,ox,oy,kids='',style='')=>'<div class="pt '+cls+'" style="transform-origin:'+(ox+60)+'px '+(oy+186)+'px;'+style+'">'+(inner?sv(KVB,inner):'')+kids+'</div>';
+  const leg=x=>'<path d="M'+x+','+hip+' L'+x+',-7" stroke="'+pants+'" stroke-width="11" stroke-linecap="round"/><ellipse cx="'+(x+(x<0?-3:3))+'" cy="-3.5" rx="10" ry="5" fill="#E8624A"/>';
+  const arm=(x,dir)=>'<path d="M'+x+','+(sh+3)+' Q'+(x+dir*9)+','+(sh+18)+' '+(x+dir*10)+','+(sh+33)+'" stroke="'+shirt+'" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="'+(x+dir*10.5)+'" cy="'+(sh+36)+'" r="5.4" fill="'+skin+'"/>';
+  const extra=o.brush?'<g transform="translate(24,'+(sh+36)+') rotate(-40)"><rect x="-3" y="-30" width="6" height="34" rx="3" fill="#C98A4B"/><rect x="-4" y="-36" width="8" height="8" rx="2" fill="#B9C2CC"/><path d="M-4,-36 Q0,-50 4,-36Z" fill="'+o.brush+'"/></g>':'';
+  return '<div class="kid '+(o.cls||'')+'" id="'+id+'"><div class="mover"><div class="swim"><div class="flip"><div class="hop"><div class="stp"><div class="lean"><div class="dance"><div class="shake">'
+  + sv(KVB,'<ellipse cx="0" cy="0" rx="30" ry="5.5" fill="rgba(40,70,20,.18)"/>')
+  + P('armA',arm(-13,-1),-13,sh+3)
+  + P('legA',leg(-8),-8,hip)+P('legB',leg(8),8,hip)
+  + P('breathe','<rect x="-5" y="'+(h+R-5)+'" width="10" height="10" fill="'+skin+'"/>'
+     + '<path d="M-14,'+(sh-2)+' Q0,'+(sh-7)+' 14,'+(sh-2)+' L24,-44 Q0,-39 -24,-44Z" fill="'+shirt+'" stroke="'+shirtS+'" stroke-width="2.5" stroke-linejoin="round"/>'
+     + '<path d="M-16,-46 L16,-46 L17,-36 Q0,-32 -17,-36Z" fill="'+pants+'"/>'
+     + '<g fill="#fff" opacity=".9"><circle cx="-6" cy="-58" r="3"/><circle cx="7" cy="-52" r="3"/></g>',0,-30)
+  + P('armB',arm(13,1)+extra,13,sh+3)
+  + P('head','',0,h+R,
+    P('hm','<circle cx="0" cy="'+h+'" r="'+R+'" fill="'+skin+'" stroke="'+skinS+'" stroke-width="2"/>'
+      + '<circle cx="'+(-R)+'" cy="'+(h+3)+'" r="5" fill="'+skin+'" stroke="'+skinS+'" stroke-width="1.5"/><circle cx="'+R+'" cy="'+(h+3)+'" r="5" fill="'+skin+'" stroke="'+skinS+'" stroke-width="1.5"/>'
+      + '<path d="M'+(-R-1)+','+(h+2)+' Q'+(-R-2)+','+(h-R-7)+' -2,'+(h-R-5)+' Q4,'+(h-R-12)+' 8,'+(h-R-5)+' Q'+(R+2)+','+(h-R-6)+' '+(R+1)+','+(h+2)+' Q'+(R-4)+','+(h-10)+' 10,'+(h-12)+' Q2,'+(h-6)+' -6,'+(h-12)+' Q'+(-R+3)+','+(h-9)+' '+(-R-1)+','+(h+2)+'Z" fill="'+hair+'"/>'
+      + '<circle cx="-14" cy="'+(h+9)+'" r="5" fill="#F59A93" opacity=".6"/><circle cx="14" cy="'+(h+9)+'" r="5" fill="#F59A93" opacity=".6"/>'
+      + '<g class="angrybrow" stroke="'+hair+'" stroke-width="2.6" stroke-linecap="round"><path d="M-13,'+(h-6)+' L-4,'+(h-2)+'"/><path d="M13,'+(h-6)+' L4,'+(h-2)+'"/></g>',0,h+R,
+      P('blink','<ellipse cx="-8" cy="'+(h+2)+'" rx="3" ry="3.6" fill="'+ink+'"/><ellipse cx="8" cy="'+(h+2)+'" rx="3" ry="3.6" fill="'+ink+'"/><circle cx="-7" cy="'+(h+.7)+'" r="1.1" fill="#fff"/><circle cx="9" cy="'+(h+.7)+'" r="1.1" fill="#fff"/>',0,h+2,'','animation-delay:'+(o.dl||0)+'s')
+      + P('m m-happy','<path d="M-7,'+(h+10)+' Q0,'+(h+19)+' 7,'+(h+10)+'Z" fill="#B8463A"/><path d="M-3,'+(h+14.5)+' Q0,'+(h+17)+' 3,'+(h+14.5)+'" stroke="#F28C8C" stroke-width="1.5" fill="none"/>')
+      + P('m m-sad','<path d="M-6,'+(h+15)+' Q0,'+(h+10)+' 6,'+(h+15)+'" stroke="#A0452D" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-13,'+(h-2)+' L-4,'+(h-5)+' M13,'+(h-2)+' L4,'+(h-5)+'" stroke="'+hair+'" stroke-width="2.2" stroke-linecap="round"/>')
+      + P('m m-angry','<path d="M-6,'+(h+15)+' Q0,'+(h+10)+' 6,'+(h+15)+'" stroke="#A0452D" stroke-width="2.6" fill="none" stroke-linecap="round"/>')
+      + P('m m-moved','<ellipse cx="0" cy="'+(h+13)+'" rx="3.6" ry="4.4" fill="#B8463A"/><path d="M-13,'+(h-4)+' Q-8,'+(h-7)+' -4,'+(h-4)+' M13,'+(h-4)+' Q8,'+(h-7)+' 4,'+(h-4)+'" stroke="'+hair+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>')
+      + P('tear','<path d="M-9,'+(h+6)+' q4.5,8 0,12 q-4.5,-4 0,-12Z" fill="#5BB4E8"/>')
+    ))
+  + '</div></div></div></div></div></div></div></div></div>';
+}
+/* ===== 繪本素材 ===== */
+const sv=(vb,inner)=>'<svg viewBox="'+vb+'" preserveAspectRatio="none">'+inner+'</svg>';
+const CLOUD='<g fill="#fff"><ellipse cx="80" cy="46" rx="70" ry="22"/><circle cx="58" cy="34" r="22"/><circle cx="92" cy="26" r="28"/><circle cx="122" cy="40" r="18"/></g><ellipse cx="80" cy="58" rx="62" ry="8" fill="#E3F1FA" opacity=".8"/>';
+function clouds(list,svg=CLOUD,cls=''){return list.map(([x,y,s,d])=>'<div class="abs cloud '+cls+'" style="left:'+x+'px;top:'+y+'px;width:'+(160*s)+'px;height:'+(70*s)+'px;animation-duration:'+(120/s).toFixed(0)+'s;animation-delay:'+(d*120/s).toFixed(1)+'s"><svg viewBox="0 0 160 70" style="width:100%;height:100%">'+svg+'</svg></div>').join('')}
+const STAR=(c='#FFF6C8')=>'<svg viewBox="-10 -10 20 20" style="width:100%;height:100%"><path d="M0,-9 L2.4,-2.4 L9,0 L2.4,2.4 L0,9 L-2.4,2.4 L-9,0 L-2.4,-2.4Z" fill="'+c+'"/></svg>';
+const HEART=(c='#FF7A9A')=>'<svg viewBox="-10 -10 20 20" style="width:100%;height:100%"><path d="M0,8 C-9,1 -10,-6 -5,-8 C-2,-9 0,-6 0,-5 C0,-6 2,-9 5,-8 C10,-6 9,1 0,8Z" fill="'+c+'"/></svg>';
+const SPARK=(c='#FFD95A')=>'<svg viewBox="-10 -10 20 20" style="width:100%;height:100%"><path d="M0,-10 Q1.5,-1.5 10,0 Q1.5,1.5 0,10 Q-1.5,1.5 -10,0 Q-1.5,-1.5 0,-10Z" fill="'+c+'"/></svg>';
+function flower(x,y,c,s=1,cls=''){return '<div class="abs flw '+cls+'" style="left:'+x+'px;top:'+(y-26*s)+'px;width:'+(16*s)+'px;height:'+(28*s)+'px;transition-delay:0s"><svg viewBox="-8 -28 16 30" style="width:100%;height:100%"><path d="M0,0 L0,-18" stroke="#3E8B3A" stroke-width="2"/><g fill="'+c+'"><circle cx="0" cy="-23" r="4"/><circle cx="-4.5" cy="-19" r="4"/><circle cx="4.5" cy="-19" r="4"/><circle cx="-3" cy="-14.5" r="4"/><circle cx="3" cy="-14.5" r="4"/></g><circle cx="0" cy="-19" r="2.6" fill="#FFE27A"/></svg></div>'}
+
+/* 地球角色：健康／生病兩種顏色，表情可切換 */
+function earthFace(){
+  return '<g class="eface">'
+   +'<g class="happy"><path d="M-26,14 Q0,38 26,14" stroke="#1E4F7A" stroke-width="5" fill="#E8566A" stroke-linejoin="round"/><path d="M-12,26 Q0,34 12,26" fill="#FF9AAA"/></g>'
+   +'<g class="sad"><path d="M-22,26 Q0,8 22,26" stroke="#3A4A3A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-40,-26 L-20,-18 M40,-26 L20,-18" stroke="#3A4A3A" stroke-width="4" stroke-linecap="round"/><path d="M30,-4 q7,12 0,18 q-7,-6 0,-18Z" fill="#7FB8E6"/></g>'
+   +'<g class="sick"><path d="M-22,24 Q-11,16 0,24 T22,24" stroke="#3A4A3A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-40,-24 L-20,-20 M40,-24 L20,-20" stroke="#3A4A3A" stroke-width="4" stroke-linecap="round"/></g>'
+   +'<g class="blink" style="transform-origin:0px -8px"><ellipse cx="-28" cy="-8" rx="7" ry="9" fill="#1E2F3A"/><ellipse cx="28" cy="-8" rx="7" ry="9" fill="#1E2F3A"/><circle cx="-25" cy="-11" r="2.6" fill="#fff"/><circle cx="31" cy="-11" r="2.6" fill="#fff"/></g>'
+   +'<ellipse cx="-46" cy="12" rx="10" ry="6" fill="#F59A93" opacity=".65"/><ellipse cx="46" cy="12" rx="10" ry="6" fill="#F59A93" opacity=".65"/>'
+   +'</g>';
+}
+const LAND='<path d="M-70,-40 Q-50,-70 -20,-62 Q-6,-50 -14,-34 Q-30,-30 -34,-14 Q-50,-6 -66,-20Z"/><path d="M10,-66 Q44,-72 62,-48 Q70,-30 50,-26 Q40,-40 24,-36 Q6,-44 10,-66Z"/><path d="M-20,30 Q10,20 30,36 Q44,56 20,70 Q-4,74 -22,58 Q-30,44 -20,30Z"/><path d="M52,10 Q72,14 70,36 Q60,50 48,40 Q42,24 52,10Z"/><path d="M-72,20 Q-56,22 -54,40 Q-62,54 -74,44Z"/>';
+function earth(id,size,o={}){
+  const arms=o.arms?'<g class="armsUp"><g class="arm armL" style="transform-origin:22px 120px"><path d="M22,118 Q-6,110 -14,86" stroke="#2E86C8" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="-15" cy="82" r="10" fill="#3E9BE0"/></g><g class="arm armR wave" style="transform-origin:'+(size-22)+'px 120px"><path d="M'+(size-22)+',118 Q'+(size+6)+',104 '+(size+12)+',76" stroke="#2E86C8" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="'+(size+13)+'" cy="72" r="10" fill="#3E9BE0"/></g></g>':'';
+  const c=size/2, r=size/2-18;
+  return '<div class="abs earth" id="'+id+'" style="width:'+size+'px;height:'+size+'px"><div class="float" style="position:absolute;inset:0">'
+   +'<svg viewBox="-30 -30 '+(size+60)+' '+(size+60)+'" style="position:absolute;left:-30px;top:-30px;width:'+(size+60)+'px;height:'+(size+60)+'px">'
+   +'<circle class="glow" cx="'+c+'" cy="'+c+'" r="'+(r+26)+'" fill="#FFF1A8" opacity=".55"/>'
+   +'<circle class="glow" cx="'+c+'" cy="'+c+'" r="'+(r+14)+'" fill="#FFF7CC" opacity=".7"/>'
+   + arms.replace(/translate/g,'translate')
+   +'<g transform="translate('+c+','+c+') scale('+(r/100)+')">'
+   +'<circle r="100" fill="#3E9BE0" stroke="#2B78B8" stroke-width="4"/><g fill="#4FBF6A">'+LAND+'</g>'
+   +'<g class="eg sickg"><circle r="100" fill="#8C8A78"/><g fill="#8A7A4A">'+LAND+'</g><g fill="#6E6650" opacity=".7"><ellipse cx="-40" cy="40" rx="14" ry="8"/><ellipse cx="30" cy="-10" rx="10" ry="6"/></g></g>'
+   +'<ellipse cx="-40" cy="-55" rx="26" ry="12" fill="#fff" opacity=".28" transform="rotate(-30 -40 -55)"/>'
+   + earthFace()
+   + (o.med?'<g id="med3"><g transform="translate(58,-62) rotate(18)"><rect x="-34" y="-13" width="68" height="26" rx="7" fill="#F6D7A8" stroke="#D9AE78" stroke-width="2"/><rect x="-12" y="-13" width="24" height="26" fill="#FFF1DC"/><g fill="#D9AE78"><circle cx="-23" cy="-4" r="1.6"/><circle cx="-23" cy="4" r="1.6"/><circle cx="23" cy="-4" r="1.6"/><circle cx="23" cy="4" r="1.6"/></g></g>'
+       +'<g transform="translate(86,10)"><rect x="-6" y="-58" width="12" height="70" rx="6" fill="#fff" stroke="#B9C2CC" stroke-width="2"/><circle cx="0" cy="14" r="12" fill="#E8453A"/><rect x="-3" y="-40" width="6" height="52" rx="3" fill="#E8453A"/><g stroke="#8A94A0" stroke-width="1.5"><path d="M1,-46 L5,-46 M1,-36 L5,-36 M1,-26 L5,-26"/></g></g></g>':'')
+   +'</g></svg></div></div>';
+}
+function fish(x,y,c,s=1,dl=0,flip=false){return '<g transform="translate('+x+','+y+') scale('+(flip?-s:s)+','+s+')"><g class="swimf" style="animation-delay:'+dl+'s"><ellipse cx="0" cy="0" rx="20" ry="11" fill="'+c+'"/><g class="tail" style="transform-box:fill-box"><path d="M17,0 L32,-11 L29,0 L32,11Z" fill="'+c+'"/></g><path d="M-4,-10 Q2,-18 10,-10Z" fill="'+c+'" opacity=".8"/><circle cx="-11" cy="-3" r="3" fill="#fff"/><circle cx="-11.5" cy="-3" r="1.6" fill="#22301F"/><path d="M-18,3 Q-14,6 -10,3" stroke="#22301F" stroke-width="1.2" fill="none"/></g></g>'}
+function shrimp(x,y,s=1){return '<g transform="translate('+x+','+y+') scale('+s+')"><g class="swimf"><path d="M-18,4 Q-16,-12 2,-12 Q18,-12 18,2 Q14,-2 8,-2 Q10,8 0,10 Q-8,12 -12,6Z" fill="#FF8A6B"/><path d="M-18,4 L-28,0 L-26,8 L-30,12 L-20,10Z" fill="#FF8A6B"/><path d="M-8,-10 Q-4,-2 -8,6 M2,-12 Q6,-2 2,8" stroke="#E8664A" stroke-width="1.5" fill="none"/><circle cx="12" cy="-6" r="2" fill="#22301F"/><path d="M18,-8 Q28,-16 30,-24 M18,-4 Q30,-8 36,-14" stroke="#FF8A6B" stroke-width="1.3" fill="none"/></g></g>'}
+function tree(x,y,s=1,c='#2E8B45',dl=0){return '<g class="grow" style="transition-delay:'+dl+'s;transform-box:fill-box" transform="translate('+x+','+y+')"><g transform="scale('+s+')"><rect x="-5" y="-30" width="10" height="32" rx="3" fill="#8A5A32"/><circle cx="0" cy="-48" r="24" fill="'+c+'"/><circle cx="-16" cy="-36" r="16" fill="'+c+'"/><circle cx="16" cy="-36" r="16" fill="'+c+'"/><circle cx="-6" cy="-54" r="10" fill="#fff" opacity=".15"/></g></g>'}
+function pine(x,y,s=1,c='#2F7D4A',dl=0){return '<g transform="translate('+x+','+y+')"><g class="grow" style="transition-delay:'+dl+'s;transform-box:fill-box"><g transform="scale('+s+')"><rect x="-4" y="-16" width="8" height="18" fill="#7A4E2A"/><path d="M0,-78 L22,-40 L12,-42 L28,-14 L-28,-14 L-12,-42 L-22,-40Z" fill="'+c+'"/></g></g></g>'}
+
+function buildWorld(){
+  /* ---------- 第一段 ---------- */
+  const calDays=(()=>{ // 2026 年 4 月：4/1 星期三
+    let s='';const names=['日','一','二','三','四','五','六'];
+    names.forEach((n,i)=>{s+='<text x="'+(24+i*30)+'" y="92" font-size="17" text-anchor="middle" fill="'+(i===0||i===6?'#D8452F':'#5F6E5A')+'" font-family="LXGW WenKai TC,serif">'+n+'</text>'});
+    for(let d=1;d<=30;d++){const idx=3+d-1,col=idx%7,row=Math.floor(idx/7);const x=24+col*30,y=122+row*28;
+      s+='<text x="'+x+'" y="'+y+'" font-size="18" text-anchor="middle" fill="'+(col===0||col===6?'#D8452F':'#2B2A24')+'" font-family="LXGW WenKai TC,serif">'+d+'</text>';
+      if(d===22)s+='<g transform="translate('+x+','+(y-6)+')"><g class="ring"><ellipse rx="15" ry="13" fill="none" stroke="#E8453A" stroke-width="3.5"/></g></g>';
+    }
+    return s;})();
+  const sc1='<div class="sc" id="sc1"><div class="sky"></div>'
+   + clouds([[1100,40,.9,-.2],[1500,90,.7,-.6],[1850,30,1,-.9]])
+   + '<div class="full"><svg viewBox="0 0 1000 560">'
+   + '<rect x="0" y="0" width="1000" height="420" fill="#FFF1DA"/>'
+   + '<rect x="0" y="420" width="1000" height="140" fill="#C9A06A"/><g stroke="#B58A55" stroke-width="2" opacity=".6"><path d="M0,460 L1000,460 M0,510 L1000,510"/></g>'
+   + '</svg></div>'
+   + '<div class="abs" id="cal1"><svg viewBox="0 0 230 270" style="width:100%;height:100%"><rect x="4" y="14" width="222" height="252" rx="14" fill="#fff" stroke="#E3D3B0" stroke-width="3"/><path d="M4,28 Q4,14 18,14 L212,14 Q226,14 226,28 L226,66 L4,66Z" fill="#3E9B57"/><g fill="#8A94A0"><rect x="50" y="4" width="8" height="24" rx="4"/><rect x="172" y="4" width="8" height="24" rx="4"/></g>'
+   + '<text x="115" y="48" font-size="26" text-anchor="middle" fill="#fff" font-weight="700" font-family="LXGW WenKai TC,serif">2026 年 4 月</text>'
+   + calDays
+   + '<text x="115" y="258" font-size="20" text-anchor="middle" fill="#2E8B57" font-weight="700" font-family="LXGW WenKai TC,serif">🌍 4/22 世界地球日</text></svg></div>'
+   // desk
+   + '<div class="full deskfront"><svg viewBox="0 0 1000 560">'
+   + '<rect x="250" y="440" width="470" height="22" rx="6" fill="#B9824B"/><rect x="250" y="440" width="470" height="7" rx="3" fill="#D29A60"/>'
+   + '<rect x="280" y="462" width="18" height="98" fill="#9C6A3C"/><rect x="672" y="462" width="18" height="98" fill="#9C6A3C"/>'
+   + '<rect x="640" y="404" width="34" height="36" rx="4" fill="#7FB8E6"/><rect x="648" y="372" width="5" height="36" rx="2" fill="#E8A33A" transform="rotate(12 650 390)"/><rect x="660" y="370" width="5" height="38" rx="2" fill="#E86A8A" transform="rotate(-8 662 390)"/>'
+   + '</svg></div>'
+   + kid('kid1',{shirt:'#F2B544'})
+   + '<div class="abs" id="pen1" style="z-index:4"><div class="mv" style="position:absolute;inset:0"><svg viewBox="-60 -186 120 192" style="width:100%;height:100%"><g transform="translate(30,-40) rotate(35)"><rect x="-3" y="-4" width="6" height="40" rx="3" fill="#E8A33A"/><path d="M-3,36 L0,44 L3,36Z" fill="#3E2C22"/></g></svg></div></div>'
+   + '<div class="abs" id="paper1" style="z-index:4"><svg viewBox="0 0 190 120" style="width:100%;height:100%"><path d="M6,10 L184,4 L186,112 L4,116Z" fill="#FFFEF8" stroke="#E3D8C4" stroke-width="2"/><g class="wl" stroke="#7A8FA8" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M160,20 L160,70"/><path d="M140,22 L140,90"/><path d="M120,22 L120,80"/><path d="M100,22 L100,96"/></g></svg></div>'
+   + earth('earth1',230,{arms:true})
+   + '<div class="abs popin" id="think1"><svg viewBox="0 0 300 170" style="width:100%;height:100%"><ellipse cx="160" cy="80" rx="135" ry="72" fill="#fff" stroke="#E8A33A" stroke-width="4"/><circle cx="52" cy="146" r="12" fill="#fff" stroke="#E8A33A" stroke-width="3"/><circle cx="30" cy="164" r="7" fill="#fff" stroke="#E8A33A" stroke-width="3"/>'
+   + '<text x="160" y="62" font-size="30" text-anchor="middle" fill="#C8622A" font-weight="700" font-family="LXGW WenKai TC,serif">地球對我們</text><text x="160" y="104" font-size="30" text-anchor="middle" fill="#C8622A" font-weight="700" font-family="LXGW WenKai TC,serif">有多重要呢？</text>'
+   + '<g transform="translate(60,118) scale(.8)"><path d="M0,8 C-9,1 -10,-6 -5,-8 C-2,-9 0,-6 0,-5 C0,-6 2,-9 5,-8 C10,-6 9,1 0,8Z" fill="#FF7A9A"/></g><g transform="translate(256,118) scale(.8)"><path d="M0,8 C-9,1 -10,-6 -5,-8 C-2,-9 0,-6 0,-5 C0,-6 2,-9 5,-8 C10,-6 9,1 0,8Z" fill="#FF7A9A"/></g></svg></div>'
+   + '<div class="abs" id="letterFly1" style="z-index:5"><svg viewBox="0 0 120 80" style="width:100%;height:100%"><rect x="2" y="2" width="116" height="76" rx="6" fill="#FFFDF6" stroke="#D9C49A" stroke-width="3"/><path d="M4,6 L60,46 L116,6" fill="none" stroke="#D9C49A" stroke-width="3"/><g transform="translate(60,52) scale(1.1)"><path d="M0,8 C-9,1 -10,-6 -5,-8 C-2,-9 0,-6 0,-5 C0,-6 2,-9 5,-8 C10,-6 9,1 0,8Z" fill="#E8453A"/></g></svg></div>'
+   + [[700,330,0],[760,350,.5],[820,330,1]].map(([x,y,d])=>'<div class="abs heart1" style="left:'+x+'px;top:'+y+'px;--dl:'+d+'s;--hx:'+(x>760?30:-20)+'px">'+HEART()+'</div>').join('')
+   + '</div>';
+
+  /* ---------- 第二段 ---------- */
+  const giftBox=(id,bc,rc,inner,tag,tc,dl)=>'<div class="abs gift" id="'+id+'" style="--tc:'+tc+'"><div class="idle" style="position:absolute;inset:0;--dl:'+dl+'s">'
+    + '<div class="inner">'+inner+'</div>'
+    + '<svg viewBox="0 0 250 300" style="position:absolute;inset:0;width:100%;height:100%">'
+    + '<ellipse cx="125" cy="292" rx="110" ry="10" fill="rgba(40,70,20,.15)"/>'
+    + '<g class="box"><rect x="30" y="170" width="190" height="118" rx="8" fill="'+bc+'"/><rect x="30" y="170" width="190" height="14" fill="#000" opacity=".08"/><rect x="112" y="170" width="26" height="118" fill="'+rc+'"/></g>'
+    + '<g class="lid"><rect x="18" y="140" width="214" height="36" rx="8" fill="'+bc+'"/><rect x="18" y="140" width="214" height="10" rx="5" fill="#fff" opacity=".25"/><rect x="112" y="140" width="26" height="36" fill="'+rc+'"/></g>'
+    + '<g class="rib"><path d="M125,140 C90,100 60,112 80,134 C92,146 112,142 125,140Z" fill="'+rc+'"/><path d="M125,140 C160,100 190,112 170,134 C158,146 138,142 125,140Z" fill="'+rc+'"/><circle cx="125" cy="140" r="9" fill="'+rc+'"/><path d="M125,140 C90,100 60,112 80,134" fill="none" stroke="#fff" stroke-width="2" opacity=".4"/></g>'
+    + '</svg><div class="tag">'+tag+'</div></div></div>';
+  const oceanIn='<svg viewBox="0 0 250 300" style="width:100%;height:100%"><defs><clipPath id="oc"><rect x="20" y="20" width="210" height="160" rx="22"/></clipPath></defs><g clip-path="url(#oc)"><rect x="20" y="20" width="210" height="160" fill="#2E86C8"/><rect x="20" y="20" width="210" height="30" fill="#5BB4E8"/><path d="M20,50 Q40,42 60,50 T100,50 T140,50 T180,50 T220,50 T260,50" stroke="#A9DCF5" stroke-width="4" fill="none"/>'
+    + fish(90,100,'#FFB347',1,0)+fish(160,135,'#FF7A9A',.8,-1.5,true)+shrimp(120,160,1)
+    + '<path d="M40,180 Q36,150 46,130 M50,180 Q58,156 52,138" stroke="#2E8B6A" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    + '<circle class="bub2" cx="190" cy="90" r="5" fill="none" stroke="#fff" stroke-width="2" style="--dl:0s"/><circle class="bub2" cx="200" cy="100" r="3.5" fill="none" stroke="#fff" stroke-width="2" style="--dl:-1s"/><circle class="bub2" cx="184" cy="110" r="4" fill="none" stroke="#fff" stroke-width="2" style="--dl:-2s"/>'
+    + '<rect x="20" y="168" width="210" height="12" fill="#E9D9A8"/></g><rect x="20" y="20" width="210" height="160" rx="22" fill="none" stroke="#fff" stroke-width="5"/></svg>';
+  const landIn='<svg viewBox="0 0 250 300" style="width:100%;height:100%"><defs><clipPath id="lc"><rect x="20" y="20" width="210" height="160" rx="22"/></clipPath></defs><g clip-path="url(#lc)"><rect x="20" y="20" width="210" height="160" fill="#CDEEFA"/><circle cx="196" cy="50" r="16" fill="#FFE066"/><path d="M20,120 Q80,96 140,116 Q190,130 230,108 L230,180 L20,180Z" fill="#8ED36A"/><path d="M20,150 Q90,134 160,150 Q200,158 230,146 L230,180 L20,180Z" fill="#6FC257"/></g>'
+    + '<g class="bloom" style="--dl:.1s">'+flower(60,150,'#F28CB1',1.6).replace('<div class="abs flw "','<div class="abs flw"')+'</g>'
+    + '<g class="bloom" style="--dl:.3s">'+flower(100,160,'#FFD95A',1.9)+'</g>'
+    + '<g class="bloom" style="--dl:.5s">'+flower(140,150,'#C79BE8',1.6)+'</g>'
+    + '<g class="bloom" style="--dl:.7s">'+flower(180,160,'#FF8A6B',1.8)+'</g>'
+    + '<g class="bloom" style="--dl:.9s">'+flower(205,146,'#FFFFFF',1.3)+'</g>'
+    + '<rect x="20" y="20" width="210" height="160" rx="22" fill="none" stroke="#fff" stroke-width="5"/></svg>';
+  const mtnIn='<svg viewBox="0 0 250 300" style="width:100%;height:100%"><defs><clipPath id="mc"><rect x="20" y="20" width="210" height="160" rx="22"/></clipPath></defs><g clip-path="url(#mc)"><rect x="20" y="20" width="210" height="160" fill="#CFEAFA"/><circle cx="60" cy="52" r="14" fill="#FFE066"/>'
+    + '<path d="M20,150 L80,50 L120,110 L160,40 L230,150Z" fill="#7E9BC4"/><path d="M80,50 L96,76 L86,72 L72,78Z M160,40 L178,70 L166,66 L150,72Z" fill="#fff"/>'
+    + '<path d="M20,150 Q120,130 230,146 L230,180 L20,180Z" fill="#5FB35A"/>'
+    + pine(60,160,1,'#2F7D4A',.1)+tree(100,162,1,'#3E9B57',.3)+pine(140,162,1.15,'#276B40',.5)+tree(184,160,.9,'#4FAE5A',.7)+pine(210,158,.8,'#2F7D4A',.9)
+    + '<g class="bird" stroke="#3E4A5A" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M110,50 Q116,44 122,50 Q128,44 134,50"/></g>'
+    + '</g><rect x="20" y="20" width="210" height="160" rx="22" fill="none" stroke="#fff" stroke-width="5"/></svg>';
+  const sc2='<div class="sc" id="sc2"><div class="sky"></div>'
+   + clouds([[1150,60,.8,-.3],[1600,30,.6,-.7]])
+   + '<div class="full"><svg viewBox="0 0 1000 560"><path d="M0,560 L0,470 Q250,440 500,466 Q750,490 1000,456 L1000,560Z" fill="#8ED36A"/><path d="M0,560 L0,510 Q300,490 600,512 Q800,524 1000,504 L1000,560Z" fill="#79C95C"/></svg></div>'
+   + earth('earth2',200,{arms:true})
+   + giftBox('giftO','#5BB4E8','#FFE066',oceanIn,'海洋・魚蝦','#2E6FB3',0)
+   + giftBox('giftL','#7CCB72','#FF8FB1',landIn,'大地・花草','#2E8B57',-.8)
+   + giftBox('giftM','#C79BE8','#FFD166',mtnIn,'高山・森林','#6B4FA0',-1.6)
+   + '<div id="share2">'+[[330,150,0],[660,150,.6],[300,250,1.2],[690,250,1.8]].map(([x,y,d])=>'<div class="abs shareH" style="left:'+x+'px;top:'+y+'px;--dl:'+d+'s;--hx:'+(x>500?30:-30)+'px">'+HEART('#FF7A9A')+'</div>').join('')+'</div>'
+   + '<div class="abs lbl" id="big2">真是了不起！</div>'
+   + '</div>';
+
+  /* ---------- 第三段 ---------- */
+  const trash=(x,y,kind,dl)=>{
+    const k={bottle:'<path d="M-8,-26 L8,-26 L8,-20 Q14,-16 14,-8 L14,22 Q14,28 8,28 L-8,28 Q-14,28 -14,22 L-14,-8 Q-14,-16 -8,-20Z" fill="#BFE3F2" stroke="#7FB8D6" stroke-width="2"/><rect x="-7" y="-32" width="14" height="7" rx="2" fill="#3E78B8"/><rect x="-13" y="-2" width="26" height="12" fill="#fff" opacity=".7"/>',
+      can:'<rect x="-13" y="-22" width="26" height="46" rx="5" fill="#C9CED6" stroke="#8A94A0" stroke-width="2"/><ellipse cx="0" cy="-22" rx="13" ry="4" fill="#E3E7EC" stroke="#8A94A0" stroke-width="2"/><rect x="-13" y="-8" width="26" height="14" fill="#E8453A"/>',
+      bag:'<path d="M-18,-14 Q-10,-26 0,-20 Q10,-26 18,-14 L22,24 Q0,30 -22,24Z" fill="#E8E4DA" stroke="#B8B2A4" stroke-width="2"/><path d="M-8,-6 L-4,16 M6,-4 L8,18" stroke="#C8C2B4" stroke-width="2"/>',
+      box:'<path d="M-22,-16 L20,-20 L24,20 L-20,24Z" fill="#D2A66E" stroke="#A87A46" stroke-width="2"/><path d="M-22,-16 L0,-4 L20,-20 M0,-4 L2,22" stroke="#A87A46" stroke-width="2" fill="none"/>'}[kind];
+    return '<div class="abs trash" style="left:'+x+'px;top:'+y+'px;width:60px;height:70px;--dl:'+dl+'s"><svg viewBox="-30 -35 60 70" style="width:100%;height:100%">'+k+'</svg></div>';};
+  const smoke=(x,y,dl)=>'<div class="abs cough" style="left:'+x+'px;top:'+y+'px;width:50px;height:50px;--dl:'+dl+'s;--cx:'+(x>500?50:-50)+'px"><svg viewBox="-25 -25 50 50" style="width:100%;height:100%"><g fill="#7D776A"><circle cx="0" cy="0" r="14"/><circle cx="-12" cy="6" r="9"/><circle cx="12" cy="5" r="10"/></g></svg></div>';
+  const sc3='<div class="sc" id="sc3"><div class="sky"></div><div class="dirty"></div>'
+   + '<div class="abs smog" style="left:80px;top:40px;width:260px;height:90px"><svg viewBox="0 0 260 90" style="width:100%;height:100%"><g fill="#6F6A5E" opacity=".8"><ellipse cx="130" cy="56" rx="120" ry="28"/><circle cx="80" cy="40" r="30"/><circle cx="140" cy="30" r="36"/><circle cx="196" cy="46" r="24"/></g></svg></div>'
+   + '<div class="abs smog" style="left:640px;top:20px;width:300px;height:100px;animation-delay:-2s"><svg viewBox="0 0 300 100" style="width:100%;height:100%"><g fill="#6F6A5E" opacity=".8"><ellipse cx="150" cy="62" rx="140" ry="30"/><circle cx="90" cy="44" r="34"/><circle cx="160" cy="32" r="40"/><circle cx="226" cy="50" r="28"/></g><rect x="250" y="60" width="26" height="120" fill="#6F6A5E"/><rect x="222" y="90" width="22" height="100" fill="#6F6A5E"/></svg></div>'
+   + '<div class="full"><svg viewBox="0 0 1000 560"><path d="M0,560 L0,470 Q250,446 500,468 Q750,490 1000,456 L1000,560Z" fill="#A9B58A"/><path d="M0,560 L0,512 Q300,496 600,514 Q800,524 1000,506 L1000,560Z" fill="#98A67A"/></svg></div>'
+   + earth('earth3',260,{med:true})
+   + smoke(330,150,0)+smoke(660,170,-1.3)+smoke(640,260,-2)
+   + trash(250,470,'bottle',0)+trash(330,500,'can',-.2)+trash(690,480,'bag',-.4)+trash(770,510,'box',-.1)+trash(600,520,'bottle',-.5)+trash(180,520,'box',-.3)
+   + kid('kid3',{shirt:'#5BB4E8'})
+   + '<div class="abs eco" id="eco1"><svg viewBox="0 0 170 150" style="width:100%;height:150px"><rect x="6" y="6" width="158" height="140" rx="18" fill="#fff" stroke="#3E9B57" stroke-width="4"/>'
+   + '<rect x="30" y="96" width="110" height="16" rx="6" fill="#E8C89A"/><rect x="40" y="70" width="90" height="26" rx="12" fill="#F4F1E8" stroke="#C9C2B0" stroke-width="2"/><ellipse cx="85" cy="72" rx="45" ry="9" fill="#fff" stroke="#C9C2B0" stroke-width="2"/>'
+   + '<g transform="translate(50,30)"><rect x="-3" y="0" width="6" height="40" rx="3" fill="#9CC3E6"/><path d="M-8,0 L8,0 L6,14 L-6,14Z" fill="#9CC3E6"/></g><rect x="116" y="28" width="6" height="42" rx="3" fill="#C9CED6"/><ellipse cx="119" cy="30" rx="8" ry="5" fill="#C9CED6"/></svg><div class="cap">自備餐具</div></div>'
+   + '<div class="abs eco" id="eco2"><svg viewBox="0 0 170 150" style="width:100%;height:150px"><rect x="6" y="6" width="158" height="140" rx="18" fill="#fff" stroke="#3E9B57" stroke-width="4"/>'
+   + '<path d="M46,50 L124,50 L116,126 L54,126Z" fill="#3E78B8"/><rect x="38" y="40" width="94" height="12" rx="4" fill="#2E5E96"/>'
+   + '<g transform="translate(85,88)" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M-4,-16 L8,-8 L2,-4"/><path d="M12,0 L4,14 L-2,8" /><path d="M-12,6 L-16,-8 L-8,-8"/></g>'
+   + '<rect x="60" y="22" width="20" height="22" rx="2" fill="#E8E4DA" transform="rotate(-12 70 33)"/><rect x="92" y="18" width="14" height="26" rx="4" fill="#BFE3F2"/></svg><div class="cap">資源回收</div></div>'
+   + '<div class="abs eco" id="eco3"><svg viewBox="0 0 170 150" style="width:100%;height:150px"><rect x="6" y="6" width="158" height="140" rx="18" fill="#fff" stroke="#3E9B57" stroke-width="4"/>'
+   + '<path d="M26,40 L70,40 L70,56 L56,56 L56,70" stroke="#8A94A0" stroke-width="9" fill="none" stroke-linejoin="round"/><rect x="50" y="30" width="10" height="12" rx="2" fill="#5F6E7A"/><path d="M56,80 L56,86" stroke="#5BB4E8" stroke-width="4" stroke-linecap="round" opacity=".5"/>'
+   + '<g transform="translate(116,70)"><path d="M-16,-8 Q-18,-30 0,-32 Q18,-30 16,-8 Q10,0 8,8 L-8,8 Q-10,0 -16,-8Z" fill="#D8D3C4" stroke="#A8A290" stroke-width="2"/><rect x="-8" y="10" width="16" height="8" rx="2" fill="#8A94A0"/></g>'
+   + '<path d="M96,30 L136,110" stroke="#E8453A" stroke-width="5" stroke-linecap="round"/></svg><div class="cap">節約水電</div></div>'
+   + [[320,90,0],[680,110,.4],[300,300,.8],[700,330,1.2],[500,40,.6]].map(([x,y,d])=>'<div class="abs spark3" style="left:'+x+'px;top:'+y+'px;--dl:'+d+'s">'+SPARK()+'</div>').join('')
+   + '</div>';
+
+  /* ---------- 第四段 ---------- */
+  const vtext=(x,cls,t,size,color)=>'<text class="'+cls+'" x="'+x+'" y="40" font-size="'+size+'" fill="'+(color||'#2B2A24')+'" font-family="LXGW WenKai TC,serif" font-weight="700" style="writing-mode:vertical-rl;letter-spacing:.1em">'+t+'</text>';
+  const sc4='<div class="sc" id="sc4"><div class="sky"></div>'
+   + clouds([[1200,40,.8,-.2],[1650,80,.6,-.6]])
+   + '<div class="full"><svg viewBox="0 0 1000 560"><circle cx="120" cy="90" r="46" fill="#FFE7A0" opacity=".8"/><path d="M0,560 L0,500 Q300,480 600,500 Q800,512 1000,492 L1000,560Z" fill="#F2C98A"/></svg></div>'
+   + '<div class="abs" id="letter4"><svg viewBox="0 0 330 400" style="width:100%;height:100%"><rect x="6" y="6" width="318" height="388" rx="8" fill="#FFFEF8" stroke="#E3D3B0" stroke-width="3"/>'
+   + '<g stroke="#EFE3C8" stroke-width="2">'+[290,240,190,140,90,40].map(x=>'<path d="M'+x+',20 L'+x+',380"/>').join('')+'</g>'
+   + vtext(282,'w0','親愛的地球：',26)
+   + '<text class="w1" x="232" y="150" font-size="40" fill="#C8622A" font-family="LXGW WenKai TC,serif" font-weight="700" style="writing-mode:vertical-rl;letter-spacing:.15em">祝</text>'
+   + vtext(182,'w2','早日康復',40,'#C8622A')
+   + vtext(112,'w3','王小星敬上',30)
+   + vtext(52,'w4','四月二十二日',26)
+   + '</svg></div>'
+   + '<div class="abs" id="pen4"><svg viewBox="0 0 40 150" style="width:100%;height:100%"><g transform="rotate(20 20 75)"><rect x="14" y="10" width="12" height="110" rx="5" fill="#E8A33A"/><path d="M14,120 L20,140 L26,120Z" fill="#3E2C22"/><rect x="14" y="10" width="12" height="14" rx="4" fill="#E86A8A"/></g></svg></div>'
+   + '<div class="abs" id="fold4"><svg viewBox="0 0 330 400" style="width:100%;height:100%"><rect x="6" y="6" width="318" height="388" rx="8" fill="#FFFEF8" stroke="#E3D3B0" stroke-width="3"/><path d="M6,136 L324,136 M6,266 L324,266" stroke="#E3D3B0" stroke-width="2" stroke-dasharray="8 6"/></svg></div>'
+   + '<div class="abs" id="env4"><svg viewBox="0 0 300 200" style="width:100%;height:100%"><rect x="4" y="4" width="292" height="192" rx="10" fill="#FFF6E6" stroke="#D9C49A" stroke-width="3"/><path d="M6,194 L120,100 M294,194 L180,100" stroke="#E3D3B0" stroke-width="3"/><path d="M6,8 L150,112 L294,8" fill="#FBEBCB" stroke="#D9C49A" stroke-width="3" stroke-linejoin="round"/>'
+   + '<g transform="translate(150,112)"><g class="stamp"><circle r="26" fill="#E8453A"/><g transform="scale(1.5)"><path d="M0,8 C-9,1 -10,-6 -5,-8 C-2,-9 0,-6 0,-5 C0,-6 2,-9 5,-8 C10,-6 9,1 0,8Z" fill="#fff"/></g></g></g></svg></div>'
+   + '<div class="abs" id="plane4" style="z-index:5"><svg viewBox="0 0 130 90" style="width:100%;height:100%"><path d="M4,50 L126,6 L84,84 L62,56Z" fill="#FFFDF6" stroke="#C9BFA6" stroke-width="3" stroke-linejoin="round"/><path d="M126,6 L62,56 L70,40Z" fill="#EFE6D2" stroke="#C9BFA6" stroke-width="2"/><path d="M62,56 L66,80 L84,84" fill="#E3D8C4" stroke="#C9BFA6" stroke-width="2"/></svg></div>'
+   + '<div class="abs dove" id="dove4" style="z-index:5"><svg viewBox="0 0 110 80" style="width:100%;height:100%"><path d="M30,50 Q10,44 2,30 Q16,36 30,40Z" fill="#fff" stroke="#C9D3DC" stroke-width="2"/><ellipse cx="52" cy="48" rx="26" ry="16" fill="#fff" stroke="#C9D3DC" stroke-width="2"/><circle cx="78" cy="34" r="12" fill="#fff" stroke="#C9D3DC" stroke-width="2"/><path d="M89,33 L102,37 L89,40Z" fill="#F2B544"/><circle cx="81" cy="31" r="2" fill="#22301F"/><g class="wing" style="transform-box:fill-box"><path d="M44,44 Q30,14 58,8 Q70,10 66,24 Q58,36 50,46Z" fill="#F4F7FA" stroke="#C9D3DC" stroke-width="2"/></g><g transform="translate(66,66) scale(.6)"><path d="M0,8 C-9,1 -10,-6 -5,-8 C-2,-9 0,-6 0,-5 C0,-6 2,-9 5,-8 C10,-6 9,1 0,8Z" fill="#FF7A9A"/></g></svg></div>'
+   + earth('earth4',250,{arms:true})
+   + kid('kid4',{shirt:'#F2B544',cls:'small'})
+   + [[640,330,0],[900,360,.7],[620,200,1.3]].map(([x,y,d])=>'<div class="abs heart4" style="left:'+x+'px;top:'+y+'px;--dl:'+d+'s;--hx:20px">'+HEART()+'</div>').join('')
+   + '</div>';
+  $('#W').innerHTML=sc1+sc2+sc3+sc4;
+}
+buildWorld();
+fitTo($('#Wfit'),1000,560);
+</script>
+
+<script>
+/* ---------- vocabulary ---------- */
+const VOC={
+ "世界地球日":"每年四月二十二日，大家一起關心地球、保護環境的日子。",
+ "重要":"很要緊、很有關係，不能缺少。",
+ "因此":"因為這樣，所以……。",
+ "寶貴":"很珍貴、很有價值，值得好好珍惜。",
+ "禮物":"送給別人，表達心意的東西。",
+ "分享":"把自己的東西或快樂，分給大家一起享受。",
+ "了不起":"很棒、很厲害，值得稱讚。",
+ "大量":"數量非常多。",
+ "汙染":"空氣、水或土地被弄髒，變得不乾淨。",
+ "餐具":"吃飯時用的碗、筷子、湯匙等用具。",
+ "資源回收":"把用過還能再利用的東西分類收集，再做成新的東西。",
+ "浪費":"不好好利用，白白用掉或丟掉。",
+ "早日康復":"祝福生病的人快快好起來。「早日」是早一點的意思，「康復」是病好了。",
+ "康復":"生病後恢復健康。"
+};
+function showVocab(w){const p=$('#pop');p.innerHTML='<h3>'+w+'</h3><div>'+(VOC[w]||'')+'</div><div class="row"><button id="pSay">🔊 念</button><button id="pClose">關閉</button></div>';p.classList.add('on');P('pop');$('#pSay').onclick=()=>speak(w+'。'+VOC[w]);$('#pClose').onclick=()=>p.classList.remove('on');}
+
+/* ---------- text（課文一字不改） ---------- */
+const ST=[
+ {lines:['親愛的地球：','　　你好！','今天是「[[世界地球日]]」，','老師要我們想一想你對我們有多[[重要]]，','[[因此]]我寫了這封信給你。'],
+  fx:[()=>{say1('親愛的地球：✉️');P('page')},
+      ()=>{say1('你好！地球跟你打招呼 👋','green');P('hello')},
+      ()=>{say1('今天是「世界地球日」📅 4/22','green');P('calendar')},
+      ()=>{say1('想一想：地球對我們有多重要呢？🤔','gold');P('think')},
+      ()=>{say1('因此我寫了這封信給你 💌','gold');P('whoosh');later(()=>P('chime',{v:.6}),1800)}]},
+ {lines:['　　我要謝謝你，送給我們許多[[寶貴]]的禮物。','因為有海洋，所以有可愛的魚蝦；','因為有大地，所以有漂亮的花草；','因為有高山，所以有美麗的森林。','你把自己[[分享]]給大家，讓所有動植物都可以快樂生活，真是[[了不起]]！'],
+  fx:[()=>{say1('謝謝你，寶貴的禮物 🎁','gold');P('gift')},
+      ()=>{say1('因為有海洋，所以有可愛的魚蝦 🐟','blue');P('unwrap');later(()=>P('bubbles'),700)},
+      ()=>{say1('因為有大地，所以有漂亮的花草 🌸','green');P('unwrap');later(()=>P('bloom'),700)},
+      ()=>{say1('因為有高山，所以有美麗的森林 🌲','green');P('unwrap');later(()=>P('birds'),800)},
+      ()=>{say1('你把自己分享給大家，真是了不起！💖','gold');P('twinkle');later(()=>P('celebrate',{v:.7}),700)}]},
+ {lines:['　　書上說，因為[[大量]]的垃圾和[[汙染]]，使你生病了。','為了讓你趕快好起來，','我決定以後要自己帶[[餐具]]，','做好[[資源回收]]，','不[[浪費]]水和電。'],
+  fx:[()=>{say1('因為大量的垃圾和汙染，地球生病了 🤒','red');P('sick');later(()=>P('trash'),900)},
+      ()=>{say1('為了讓你趕快好起來，我決定……💪','gold');P('think')},
+      ()=>{say1('自己帶餐具 🥢','green');P('chime')},
+      ()=>{say1('做好資源回收 ♻️','green');P('chime',{delay:.05});later(()=>P('pick'),300)},
+      ()=>{say1('不浪費水和電 💧💡 地球慢慢好起來了！','blue');P('chime');later(()=>P('heal'),600)}]},
+ {lines:['祝','早日[[康復|早日康復]]','王小星敬上','四月二十二日'],
+  fx:[()=>{say1('祝','gold');P('write')},
+      ()=>{say1('早日康復 💗','gold');P('write')},
+      ()=>{say1('王小星敬上 ✍️');P('write')},
+      ()=>{say1('四月二十二日 ✉️🕊️ 把信送給地球！','gold');P('fold');later(()=>P('whoosh'),2800);later(()=>P('celebrate',{v:.7}),5600)}]}
+];
+let lineIdx=-1;
+function stateTo(sn,k){$('#W').setAttribute('class',['p'+(sn+1),...Array.from({length:k+1},(_,i)=>'a'+i)].join(' '));}
+function playLine(k,{onend}={}){
+  const st=S[cur];if(st.st===undefined)return;const S_=ST[st.st];
+  timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}
+  SFX.stopAll();
+  lineIdx=k;$('#ov').innerHTML='';stateTo(st.st,k);S_.fx[k]();
+  $$('#txt .ln').forEach((l,i)=>{l.classList.toggle('on',i===k);l.classList.toggle('done',i<k)});
+  const ln=$('#lineNo');if(ln)ln.textContent='第 '+(k+1)+' 句／共 '+S_.lines.length+' 句';
+  let done=false;const fin=()=>{if(done)return;done=true;onend&&onend()};
+  speak(S_.lines[k],()=>later(fin,700));later(fin,Math.max(3200,clean(S_.lines[k]).length*520+1500));
+}
+function nextLine(){const st=S[cur];if(st.st===undefined)return;const n=ST[st.st].lines.length;if(lineIdx<n-1)playLine(lineIdx+1);else temp('這一段念完了！按「下一頁」繼續',{left:'50%',top:'45%',transform:'translateX(-50%)'},'badge',2000)}
+function autoPlay(){const st=S[cur];stopAll();lineIdx=-1;stateTo(st.st,-1);autoOn=true;const n=ST[st.st].lines.length;const step=i=>{if(!autoOn||i>=n){autoOn=false;return}playLine(i,{onend:()=>{if(autoOn)step(i+1)}})};later(()=>step(0),300);}
+function restart(){const st=S[cur];stopAll();SFX.stopAll();lineIdx=-1;stateTo(st.st,-1);$$('#txt .ln').forEach(l=>l.classList.remove('on','done'));const ln=$('#lineNo');if(ln)ln.textContent='點右邊的句子，也可以一句一句看'}
+
+/* ---------- 書信小達人 ---------- */
+const LP=[
+ {k:'稱呼',c:'#D8452F',d:'開頭對收信人的稱呼，後面加冒號「：」。'},
+ {k:'問候語',c:'#E8762A',d:'向對方問好的話，例如「你好！」。'},
+ {k:'正文',c:'#2E6FB3',d:'信裡主要想說的內容。'},
+ {k:'祝福語',c:'#C98A22',d:'最後祝福對方的話。'},
+ {k:'署名',c:'#2E8B57',d:'寫信的人的名字，加上「敬上」。'},
+ {k:'日期',c:'#7A5AD6',d:'寫信的日子。'}
+];
+let ltSel=null,ltDone=new Set();
+function buildLT(reset){
+  if(reset){ltSel=null;ltDone=new Set();}
+  const part=(k,html)=>'<span class="lp'+(ltDone.has(k)?' ok':'')+(ltSel===k?' sel':'')+'" data-k="'+k+'" role="button" tabindex="0" style="--c:'+LP.find(x=>x.k===k).c+'">'+html+(ltDone.has(k)?'<span class="tag">'+k+'</span>':'')+'</span>';
+  $('#sc-lt .lt').innerHTML='<div class="ltl"><h4>✉️ 書信小達人：認識信的格式</h4>'
+   +'<div class="letter" id="letter">'
+   + '<div class="lrow">'+part('稱呼','親愛的地球：')+'</div>'
+   + '<div class="lrow ind">'+part('問候語','你好！')+'今天是「世界地球日」，老師要我們想一想你對我們有多重要，因此我寫了這封信給你。</div>'
+   + '<div class="lrow ind">'+part('正文','我要謝謝你，送給我們許多寶貴的禮物。因為有海洋，所以有可愛的魚蝦；……做好資源回收，不浪費水和電。')+'</div>'
+   + '<div class="lrow bl">'+part('祝福語','祝<br>早日康復')+'</div>'
+   + '<div class="lrow rt">'+part('署名','王小星敬上')+'</div>'
+   + '<div class="lrow rt">'+part('日期','四月二十二日')+'</div>'
+   +'</div></div>'
+   +'<div class="ltr"><h4>🏷️ 這是信的哪一部分？</h4>'
+   +'<div class="note">先點右邊的<b>名稱</b>，再點左邊信裡對應的<b>部分</b>。也可以先點信裡的部分，再點名稱。</div>'
+   +'<div class="lparts" id="lparts">'+LP.map(p=>'<button class="lpart'+(ltDone.has(p.k)?' ok':'')+(ltSel===p.k?' sel':'')+'" data-k="'+p.k+'" style="--c:'+p.c+'"><b>'+p.k+'</b><small>'+p.d+'</small></button>').join('')+'</div>'
+   +'<div class="ltfb" id="ltFb">'+(ltDone.size===6?'全部找到了！你是書信小達人！🎉':'準備好了嗎？選一個名稱吧！')+'</div></div>';
+  $$('#letter .lp').forEach(e=>{e.onclick=()=>ltClick('part',e.dataset.k);e.onkeydown=ev=>{if(ev.key==='Enter')ltClick('part',e.dataset.k)}});
+  $$('#lparts .lpart').forEach(e=>e.onclick=()=>ltClick('name',e.dataset.k));
+}
+function ltShake(sel){const e=$(sel);if(!e)return;e.classList.remove('bad');void e.offsetWidth;e.classList.add('bad')}
+function ltClick(side,k){
+  if(ltDone.has(k)){speak(k);return}
+  if(ltSel===null||ltSelSide===side){ltSel=k;ltSelSide=side;P('pick');
+    $$('#letter .lp').forEach(e=>e.classList.toggle('sel',side==='part'&&e.dataset.k===k));
+    $$('#lparts .lpart').forEach(e=>e.classList.toggle('sel',side==='name'&&e.dataset.k===k));
+    $('#ltFb').textContent=side==='name'?'「'+k+'」在信裡的哪裡呢？':'這一部分叫做什麼呢？';speak(side==='name'?k:'這一部分叫做什麼呢？');return}
+  if(ltSel===k){
+    ltDone.add(k);const p=LP.find(x=>x.k===k);ltSel=null;P('ok');buildLT(false);
+    $('#ltFb').textContent='答對了！「'+k+'」：'+p.d+'（'+ltDone.size+'／6）';speak(k+'。'+p.d);
+    if(ltDone.size===6)later(()=>{P('celebrate');$('#ltFb').textContent='全部找到了！你是書信小達人！🎉';speak('全部找到了！你是書信小達人！')},4200);
+  }else{
+    P('no');ltShake(side==='part'?'#letter .lp[data-k="'+k+'"]':'#lparts .lpart[data-k="'+k+'"]');
+    $('#ltFb').textContent='再想想看：「'+ltSel+'」應該配哪一個呢？';speak('再想想看');
+  }
+}
+let ltSelSide=null;
+function ltAgain(){ltSelSide=null;buildLT(true);P('page')}
+
+/* ---------- 「因為……所以……」造句 ---------- */
+const SB_A=[
+ {t:'海洋',c:'#2E6FB3',bg:'sea'},
+ {t:'大地',c:'#2E8B57',bg:'land'},
+ {t:'高山',c:'#6B4FA0',bg:'mtn'},
+ {t:'太陽',c:'#D8842A',bg:'sun'},
+ {t:'雨水',c:'#3E8FC4',bg:'rain'},
+ {t:'大量的垃圾和汙染',c:'#7A6A55',bg:'trash',sick:1}];
+const SB_B=[
+ {t:'可愛的魚蝦',c:'#2E6FB3',pic:'fish'},
+ {t:'漂亮的花草',c:'#D8618C',pic:'flower'},
+ {t:'美麗的森林',c:'#2E8B57',pic:'forest'},
+ {t:'溫暖的陽光',c:'#D8842A',pic:'sun'},
+ {t:'清涼的小溪',c:'#3E8FC4',pic:'stream'},
+ {t:'地球生病了',c:'#7A6A55',pic:'sick'}];
+let sb={a:'',b:''};
+function sbReady(){return !!(sb.a&&sb.b)}
+function sbSentence(){if(!sbReady())return '';return '因為'+(sb.a.startsWith('大量')?'':'有')+sb.a+'，所以'+(sb.b==='地球生病了'?'':'有')+sb.b+'。'}
+function sbPicture(){
+  const a=SB_A.find(x=>x.t===sb.a),b=SB_B.find(x=>x.t===sb.b);
+  let bg='';
+  const cloud=(x,y,sc)=>'<g transform="translate('+x+','+y+') scale('+sc+')" fill="#fff" opacity=".95"><ellipse cx="40" cy="22" rx="36" ry="12"/><circle cx="28" cy="16" r="12"/><circle cx="48" cy="12" r="15"/></g>';
+  const sun=(x,y,r)=>'<g transform="translate('+x+','+y+')"><g stroke="#FFB84A" stroke-width="4" stroke-linecap="round">'+Array.from({length:10},(_,i)=>'<path d="M0,'+(-r-5)+' L0,'+(-r-13)+'" transform="rotate('+(i*36)+')"/>').join('')+'</g><circle r="'+r+'" fill="#FFD23F"/></g>';
+  if(a.bg==='sea')bg='<rect width="320" height="200" fill="#BFE8F7"/>'+cloud(50,16,.7)+sun(286,30,14)+'<rect y="78" width="320" height="122" fill="#2E86C8"/><path d="M0,78 Q16,70 32,78 T64,78 T96,78 T128,78 T160,78 T192,78 T224,78 T256,78 T288,78 T320,78" stroke="#8ED0F2" stroke-width="5" fill="none"/><path d="M0,200 L0,184 Q160,176 320,186 L320,200Z" fill="#E9D9A8"/>';
+  if(a.bg==='land')bg='<rect width="320" height="200" fill="#CDEEFA"/>'+cloud(230,16,.7)+sun(40,32,15)+'<path d="M0,200 L0,120 Q80,96 160,116 Q240,134 320,106 L320,200Z" fill="#8ED36A"/><path d="M0,200 L0,156 Q100,140 200,156 Q270,164 320,150 L320,200Z" fill="#6FC257"/>';
+  if(a.bg==='mtn')bg='<rect width="320" height="200" fill="#CFEAFA"/>'+cloud(40,18,.6)+'<path d="M0,170 L90,40 L150,120 L220,30 L320,170Z" fill="#7E9BC4"/><path d="M90,40 L112,76 L98,70 L80,80Z M220,30 L244,70 L228,64 L206,72Z" fill="#fff"/><path d="M0,200 L0,160 Q160,146 320,160 L320,200Z" fill="#5FB35A"/>';
+  if(a.bg==='sun')bg='<rect width="320" height="200" fill="#FFE7BE"/>'+sun(160,62,34)+cloud(40,30,.6)+'<path d="M0,200 L0,150 Q160,136 320,150 L320,200Z" fill="#9BD37A"/>';
+  if(a.bg==='rain')bg='<rect width="320" height="200" fill="#C9DCEA"/>'+'<g transform="translate(110,10)" fill="#9AA9B8"><ellipse cx="50" cy="26" rx="60" ry="18"/><circle cx="30" cy="18" r="18"/><circle cx="64" cy="12" r="22"/></g>'+Array.from({length:14},(_,i)=>'<path d="M'+(20+i*22)+','+(52+(i%3)*8)+' l-4,12" stroke="#5BA8DC" stroke-width="3" stroke-linecap="round"/>').join('')+'<path d="M0,200 L0,150 Q160,140 320,150 L320,200Z" fill="#8CCB7A"/>';
+  if(a.bg==='trash')bg='<rect width="320" height="200" fill="#BDB6A6"/>'+'<g fill="#7D776A" opacity=".7"><ellipse cx="80" cy="40" rx="60" ry="18"/><ellipse cx="240" cy="34" rx="64" ry="18"/></g><path d="M0,200 L0,140 Q160,130 320,140 L320,200Z" fill="#A39A82"/>'
+    +'<path d="M40,170 l6,-26 l10,2 l-4,26Z" fill="#BFE3F2" stroke="#7FB8D6"/><rect x="80" y="156" width="16" height="26" rx="3" fill="#C9CED6"/><path d="M250,184 l-4,-24 l20,-2 l2,26Z" fill="#E8E4DA" stroke="#B8B2A4"/><path d="M200,186 l2,-20 l26,2 l-2,20Z" fill="#D2A66E" stroke="#A87A46"/>';
+  let fg='';
+  const fl=(x,y,c,s)=>'<g transform="translate('+x+','+y+') scale('+s+')"><path d="M0,0 L0,-20" stroke="#3E8B3A" stroke-width="2.5"/><g fill="'+c+'"><circle cx="0" cy="-26" r="5"/><circle cx="-5.5" cy="-21" r="5"/><circle cx="5.5" cy="-21" r="5"/><circle cx="-3.5" cy="-15.5" r="5"/><circle cx="3.5" cy="-15.5" r="5"/></g><circle cx="0" cy="-21" r="3" fill="#FFE27A"/></g>';
+  const fs=(x,y,c,s,f)=>'<g transform="translate('+x+','+y+') scale('+(f?-s:s)+','+s+')"><ellipse rx="22" ry="12" fill="'+c+'"/><path d="M19,0 L36,-12 L32,0 L36,12Z" fill="'+c+'"/><circle cx="-12" cy="-3" r="3.2" fill="#fff"/><circle cx="-12.5" cy="-3" r="1.7" fill="#22301F"/><path d="M-20,4 Q-15,7 -11,4" stroke="#22301F" stroke-width="1.3" fill="none"/></g>';
+  const tr=(x,y,s,c)=>'<g transform="translate('+x+','+y+') scale('+s+')"><rect x="-4" y="-16" width="8" height="18" fill="#7A4E2A"/><path d="M0,-70 L20,-36 L11,-38 L26,-12 L-26,-12 L-11,-38 L-20,-36Z" fill="'+c+'"/></g>';
+  if(b.pic==='fish')fg=(a.bg==='sea'?'':'<ellipse cx="160" cy="150" rx="130" ry="40" fill="#4FA3DC" opacity=".9"/>')+fs(110,130,'#FFB347',1.2)+fs(210,160,'#FF7A9A',1,true)
+    +'<g transform="translate(160,176)"><path d="M-16,4 Q-14,-12 4,-12 Q20,-12 20,2 Q10,-2 8,4 Q4,12 -8,8Z" fill="#FF8A6B"/><path d="M-16,4 L-26,0 L-24,10 L-18,9Z" fill="#FF8A6B"/><circle cx="13" cy="-6" r="2" fill="#22301F"/></g>'
+    +'<circle cx="250" cy="110" r="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="262" cy="96" r="3.5" fill="none" stroke="#fff" stroke-width="2"/>';
+  if(b.pic==='flower')fg=fl(60,180,'#F28CB1',1.5)+fl(110,190,'#FFD95A',1.7)+fl(160,178,'#C79BE8',1.5)+fl(210,190,'#FF8A6B',1.7)+fl(260,180,'#FFFFFF',1.4)+'<g transform="translate(280,120)"><ellipse cx="-7" cy="-3" rx="7" ry="5" fill="#F6A6C1"/><ellipse cx="7" cy="-3" rx="7" ry="5" fill="#F6A6C1"/><rect x="-1.2" y="-7" width="2.4" height="14" rx="1" fill="#4A3A30"/></g>';
+  if(b.pic==='forest')fg=tr(60,186,1.1,'#2F7D4A')+tr(110,192,1.3,'#276B40')+tr(165,188,1.2,'#3E9B57')+tr(215,192,1.35,'#2F7D4A')+tr(265,186,1.05,'#276B40')+'<g stroke="#3E4A5A" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M130,70 Q136,64 142,70 Q148,64 154,70"/><path d="M180,56 Q186,50 192,56 Q198,50 204,56"/></g>';
+  if(b.pic==='sun')fg=(a.bg==='sun'?'':'<g transform="translate(160,70)">'+sun(0,0,36).replace(/^<g transform="translate\(160,70\)">|<\/g>$/g,'')+'</g>')+'<g fill="#FFF1A8" opacity=".55"><path d="M130,100 L80,200 L120,200Z"/><path d="M190,100 L240,200 L200,200Z"/></g>';
+  if(b.pic==='stream')fg='<path d="M120,120 Q100,150 130,170 Q160,186 140,200 L200,200 Q210,180 180,166 Q150,150 176,120Z" fill="#6FC3EE" stroke="#4FA3DC" stroke-width="2"/><path d="M146,140 Q140,156 156,166" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><ellipse cx="70" cy="176" rx="16" ry="8" fill="#8C8C8C"/><ellipse cx="250" cy="180" rx="18" ry="9" fill="#9A9A9A"/>';
+  if(b.pic==='sick')fg='<g transform="translate(160,112) scale(.62)"><circle r="100" fill="#8C8A78" stroke="#6E6A5A" stroke-width="4"/><g fill="#8A7A4A">'+LAND+'</g><path d="M-22,24 Q-11,16 0,24 T22,24" stroke="#3A4A3A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-40,-24 L-20,-20 M40,-24 L20,-20" stroke="#3A4A3A" stroke-width="4" stroke-linecap="round"/><ellipse cx="-28" cy="-8" rx="7" ry="9" fill="#1E2F3A"/><ellipse cx="28" cy="-8" rx="7" ry="9" fill="#1E2F3A"/><g transform="translate(58,-62) rotate(18)"><rect x="-34" y="-13" width="68" height="26" rx="7" fill="#F6D7A8" stroke="#D9AE78" stroke-width="2"/></g><g transform="translate(80,30) rotate(10)"><rect x="-6" y="-58" width="12" height="70" rx="6" fill="#fff" stroke="#B9C2CC" stroke-width="2"/><circle cx="0" cy="14" r="12" fill="#E8453A"/><rect x="-3" y="-40" width="6" height="52" rx="3" fill="#E8453A"/></g></g>';
+  return '<svg class="full" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">'+bg+fg+'</svg>';
+}
+function buildSB(){
+  $('#sbl').innerHTML='<h4>✏️ 因為……所以……</h4>'
+   +'<div class="note">課文例子：<b>因為有海洋</b>，<b>所以有可愛的魚蝦</b>。</div>'
+   +'<div class="slot"><h5>① 因為……</h5><div class="chips" data-k="a">'+SB_A.map(x=>'<button data-v="'+x.t+'" style="--c:'+x.c+'">'+x.t+'</button>').join('')+'</div></div>'
+   +'<div class="slot"><h5>② 所以……</h5><div class="chips" data-k="b">'+SB_B.map(x=>'<button data-v="'+x.t+'" style="--c:'+x.c+'">'+x.t+'</button>').join('')+'</div></div>'
+   +'<div class="sentout" id="sbOut"></div>';
+  $('#sbl').querySelectorAll('.chips').forEach(ch=>{const k=ch.dataset.k;ch.querySelectorAll('button').forEach(b=>b.onclick=()=>{sb[k]=b.dataset.v;P('pick');renderSB()})});
+  $('#sbr').innerHTML='<h4>🖼️ 我的句子圖</h4><div class="sbart" id="sbArt"></div>';
+  renderSB();
+}
+function renderSB(){
+  $$('#sbl .chips').forEach(ch=>{const k=ch.dataset.k;ch.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===sb[k]))});
+  const a=SB_A.find(x=>x.t===sb.a),b=SB_B.find(x=>x.t===sb.b);
+  $('#sbOut').innerHTML='<span>因為</span>'+(a&&!a.sick?'<span>有</span>':'')+'<span class="blk" style="--c:'+(a?a.c:'#999')+'">'+(sb.a||'？')+'</span><span>，所以</span>'+(b&&b.pic!=='sick'?'<span>有</span>':'')+'<span class="blk" style="--c:'+(b?b.c:'#999')+'">'+(sb.b||'？')+'</span><span>。</span>';
+  const art=$('#sbArt');const key=sbReady()?sbSentence():'demo';
+  if(art.dataset.key===key)return;art.dataset.key=key;
+  if(sbReady()){art.innerHTML='<div class="pic pop">'+sbPicture()+'<div class="cap">'+sbSentence()+'</div></div>';P(b.pic==='sick'?'sick':'ok',{v:.6});}
+  else art.innerHTML='<div class="pic" style="display:grid;place-items:center;font-size:2.6vh;color:#5F6E5A;text-align:center;padding:1vh">選好「因為……」和「所以……」，<br>這裡就會出現你的句子圖喔！🌍</div>';
+}
+function resetSB(){sb={a:'',b:''};renderSB()}
+function saySB(){if(sbReady())speak(sbSentence());else speak('先選好因為和所以，再念句子喔');}
+
+/* ---------- pages ---------- */
+const S=[
+ {st:0,sc:'poem',tag:'開頭與問候',no:'親愛的地球'},
+ {st:1,sc:'poem',tag:'感謝地球的禮物',no:'海洋・大地・高山'},
+ {st:2,sc:'poem',tag:'地球生病了',no:'我的約定'},
+ {st:3,sc:'poem',tag:'祝福與署名',no:'祝早日康復'},
+ {sc:'lt',tag:'書信小達人',no:'認識信的格式',guide:['親愛的地球：','你好！','祝','早日康復','王小星敬上','四月二十二日'],enter(){buildLT(false)},acts:[['🔄 重新開始',ltAgain]]},
+ {sc:'sb',tag:'句子練習',no:'因為……所以……',guide:['因為有海洋，','所以有可愛的魚蝦。','換一個原因，','你想怎麼說？'],enter(){buildSB()},acts:[['🔊 念我的句子',saySB],['🧹 清空重寫',resetSB]]}
+];
+const TABS=[['開頭與問候',0,1],['感謝禮物',1,2],['生病與約定',2,3],['祝福與署名',3,4],['書信小達人',4],['因為……所以……',5]];
+TABS.forEach(([n,i,num],k)=>{if(k===4)$('#tabs').insertAdjacentHTML('beforeend','<span class="sep">｜</span>');else if(k>0&&k<4)$('#tabs').insertAdjacentHTML('beforeend','<span class="sep">›</span>');
+  const b=document.createElement('button');b.innerHTML=(num?'<i>'+num+'</i>':'')+n;b.onclick=()=>go(i);b.dataset.i=i;$('#tabs').appendChild(b)});
+let cur=0,firstGo=true;
+function lineHTML(t){return t.replace(/\[\[(.+?)\]\]/g,(m,w)=>{const [show,key]=w.includes('|')?w.split('|'):[w,w];return '<span class="v" role="button" tabindex="0" data-w="'+key+'">'+show+'</span>'})}
+const sfxBtn=document.createElement('button');sfxBtn.id='sfxBtn';sfxBtn.type='button';sfxBtn.title='音效開關（預設開）';
+sfxBtn.onclick=()=>{SFX.set(!SFX.on);if(SFX.on)SFX.play('pop')};
+function go(i){
+  stopAll();SFX.stopAll();const prev=cur;cur=Math.max(0,Math.min(S.length-1,i));const st=S[cur];
+  if(!firstGo&&prev!==cur)P('page',{v:.6});firstGo=false;
+  $$('.scene').forEach(s=>s.classList.toggle('on',s.id==='sc-'+st.sc));
+  $('#ptag').textContent=st.tag;$('#pno').textContent=st.no;
+  const isT=st.st!==undefined;const lines=isT?ST[st.st].lines:st.guide;
+  const t=$('#txt');t.classList.toggle('guide',!isT);
+  t.innerHTML=lines.map((l,k)=>'<span class="ln" data-k="'+k+'" '+(isT?'tabindex="0"':'')+'>'+lineHTML(l)+'</span>').join('');
+  t.querySelectorAll('.v').forEach(v=>{v.onclick=e=>{e.stopPropagation();showVocab(v.dataset.w)};v.onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();showVocab(v.dataset.w)}}});
+  if(isT){t.querySelectorAll('.ln').forEach(l=>{l.onclick=()=>{autoOn=false;playLine(+l.dataset.k)};l.onkeydown=e=>{if(e.key==='Enter')l.onclick()}});lineIdx=-1;stateTo(st.st,-1);}
+  t.scrollTop=0;t.scrollLeft=0;
+  const A=$('#acts');A.innerHTML='';
+  const acts=isT?[['▶ 下一句',nextLine,1],['🎬 整段自動播',autoPlay],['🔁 從頭來',restart]]:(st.acts||[]);
+  acts.forEach(([l,f,m])=>{const b=document.createElement('button');b.textContent=l;if(m)b.className='main';b.onclick=f;A.appendChild(b)});
+  if(isT)A.insertAdjacentHTML('beforeend','<span class="hint" id="lineNo">點右邊的句子，也可以一句一句看</span>');
+  A.appendChild(sfxBtn);SFX.set(SFX.on);
+  let active=0;TABS.forEach(([n,ti])=>{if(cur>=ti)active=ti});
+  $$('#tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.i===active));
+  $('#prev').disabled=cur===0;$('#next').disabled=cur===S.length-1;
+  st.enter&&st.enter();
+}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#say').onclick=()=>{const st=S[cur];const lines=st.st!==undefined?ST[st.st].lines:st.guide;speak(lines.map(clean).join(''))};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,.v,.ln'))return;if(e.key===' '&&S[cur].st!==undefined){e.preventDefault();nextLine()}if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);});
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+go(0);
+</script>
+</body>
+</html>

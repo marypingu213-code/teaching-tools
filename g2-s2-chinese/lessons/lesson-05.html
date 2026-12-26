@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>二下第五課 生日快樂｜課文動起來</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kai:"LXGW WenKai TC","BiauKai","DFKai-SB","標楷體","Kaiti TC","Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;
+  --bg:#F3EEE3; --panel:#FFFFFF; --ink:#2B2A24; --soft:#6E6A5C;
+  --orange:#E8762A; --gold:#E8A33A; --pink:#E86A8A;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#1E1D1A; --panel:#2A2925; --ink:#F3EEE3; --soft:#C2BCAE; color-scheme:dark; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--kai);background:var(--bg);color:var(--ink);display:grid;grid-template-rows:auto 1fr;overflow:hidden;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{display:flex;align-items:center;gap:.8vw;padding:1vh clamp(210px,19vw,270px) .8vh 1.6vw;flex-wrap:wrap}
+h1{margin:0;font-size:4.2vh;color:var(--orange);letter-spacing:.1em;white-space:nowrap}
+h1 small{font-size:.5em;color:var(--soft);letter-spacing:.05em;margin-right:.4em}
+nav{display:flex;gap:.2vw;flex-wrap:wrap;align-items:center}
+nav button{font:inherit;font-size:2.15vh;padding:.45vh .6vw;border-radius:10px;border:2px solid transparent;background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:.28em}
+nav button i{font-style:normal;display:inline-grid;place-items:center;width:2.5vh;height:2.5vh;border-radius:50%;background:var(--orange);color:#fff;font-size:1.5vh}
+nav button.on{background:var(--panel);border-color:var(--orange);color:var(--orange);font-weight:700}
+nav .sep{color:var(--soft)}
+main{display:grid;grid-template-columns:1fr 46vh;gap:1.2vw;padding:0 1.6vw 1.4vh;min-height:0}
+.stagewrap{display:grid;grid-template-rows:1fr auto;gap:1vh;min-height:0}
+.stage{position:relative;border-radius:20px;overflow:hidden;background:#DCEAF4;min-height:0}
+#ov{position:absolute;inset:0;pointer-events:none;z-index:7}
+.acts{display:flex;flex-wrap:wrap;gap:.7vw;min-height:6vh;align-items:center}
+.acts button{font:inherit;font-size:2.6vh;padding:.9vh 1.2vw;border-radius:999px;border:3px solid var(--orange);background:var(--panel);color:var(--ink);cursor:pointer}
+.acts button:hover{background:var(--orange);color:#fff}
+.acts button.main{background:var(--orange);color:#fff;font-weight:700}
+.acts .hint{font-size:2.3vh;color:var(--soft)}
+#sfxBtn{font-size:2.2vh;border-color:var(--gold);padding:.6vh 1vw;margin-left:auto}
+#sfxBtn[aria-pressed="false"]{border-color:#9AA6B5;color:var(--soft);text-decoration:line-through}
+button:focus-visible,.v:focus-visible,.ln:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+aside{background:var(--panel);border-radius:20px;padding:1.6vh 1.4vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);gap:1vh;min-height:0}
+.ptitle{display:flex;justify-content:space-between;align-items:center;font-size:2.6vh;color:var(--soft)}
+.ptitle b{color:var(--orange);font-size:1.15em}
+.txt{writing-mode:vertical-rl;font-size:4.4vh;line-height:1.72;letter-spacing:.08em;width:100%;height:100%;min-height:0;overflow:auto;display:block}
+.txt.long{font-size:3.85vh;line-height:1.62}
+.ln{cursor:pointer;border-radius:8px;transition:background .3s;padding:.1em 0}
+.ln:hover{background:rgba(0,0,0,.05)}
+.ln.on{background:#FFE7A8;color:#22301F}
+.ln.done{color:var(--soft)}
+.guide .ln{cursor:default;display:block;font-size:.85em}
+.v{border:2px solid var(--gold);border-radius:6px;cursor:pointer;color:#1F6FA0;padding:.1em 0}
+@media (prefers-color-scheme: dark){ .v{color:#86C9F0} .ln.on .v{color:#1F6FA0} }
+.pnav{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:.8vh}
+.pnav button{font:inherit;font-size:2.6vh;padding:1vh 0;border-radius:12px;border:2px solid var(--soft);background:transparent;color:var(--ink);cursor:pointer}
+.pnav .say{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.pnav button:disabled{opacity:.35}
+#pop{position:fixed;left:3vw;bottom:13vh;max-width:48vw;background:#fff;color:#22301F;border:4px solid var(--gold);border-radius:16px;padding:1.4vh 1.6vw;font-size:3.2vh;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;z-index:20}
+#pop.on{display:block;animation:pop .3s}
+#pop h3{margin:0 0 .4vh;color:#C8622A;font-size:1.3em}
+#pop .row{display:flex;gap:1vw;margin-top:.8vh}
+#pop button{font:inherit;font-size:.85em;border-radius:10px;border:2px solid #C8622A;background:#fff;color:#C8622A;padding:.3vh 1vw;cursor:pointer}
+
+.badge{position:absolute;background:#fff;color:#22301F;border:4px solid var(--orange);border-radius:14px;padding:.6vh 1.2vw;font-size:3vh;font-weight:700;animation:pop .45s cubic-bezier(.3,1.6,.6,1);white-space:nowrap;z-index:8}
+.badge.gold{border-color:var(--gold)}.badge.green{border-color:#2E8B57}.badge.blue{border-color:#2E6FB3}.badge.red{border-color:#D8452F}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ===== 繪本場景：只動 transform / opacity，交給 GPU 合成 ===== */
+.scene{position:absolute;inset:0;display:block!important;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s .55s}
+.scene.on{opacity:1;visibility:visible;transition:opacity .55s ease,visibility 0s}
+.scene:not(.on) *{animation-play-state:paused!important}
+.fit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--k,1));transform-origin:50% 50%}
+#Wfit{width:1000px;height:560px}
+#W{position:relative;width:1000px;height:560px;overflow:visible;pointer-events:none;contain:layout style}
+#W svg{overflow:visible;display:block}
+.abs{position:absolute}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .85s ease,visibility 0s .85s}
+#W.p1 #sc1,#W.p2 #sc2,#W.p3 #sc3,#W.p4 #sc4,#W.p5 #sc5,#W.p6 #sc6{opacity:1;visibility:visible;transition:opacity .85s ease,visibility 0s}
+#W:not(.p1) #sc1 *,#W:not(.p2) #sc2 *,#W:not(.p3) #sc3 *,#W:not(.p4) #sc4 *,#W:not(.p5) #sc5 *,#W:not(.p6) #sc6 *{animation-play-state:paused!important}
+.sky{position:absolute;inset:-600px -900px}
+.sc::after{content:"";position:absolute;left:-900px;right:-900px;top:100%;height:600px;background:var(--bot,#DCEAF4)}
+#sc1{--bot:#1D2438}#sc2{--bot:#9FB2C0}#sc3{--bot:#639A5C}#sc4{--bot:#C8A882}#sc5{--bot:#E8CF9C}#sc6{--bot:#EED59D}
+
+.bob{animation:bob 2.6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+.tw{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.95;transform:scale(1)}50%{opacity:.2;transform:scale(.55)}}
+.spin{animation:spin 28s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- 第一段：看不見 ---------- */
+#sc1 .sky{background:linear-gradient(#FFF4E4 0%,#F7E8D8 100%)}
+#darkVeil{position:absolute;inset:-600px -900px;background:radial-gradient(circle at 50% 48%,#252E4A 0%,#141A2C 68%,#0D111E 100%);opacity:0;transition:opacity 1.8s ease}
+#W.p1.a1 #darkVeil{opacity:1}
+.cOrb{position:absolute;transition:opacity 1.5s ease,transform 1.6s ease}
+#W.p1.a0 .cOrb{animation:orbFloat 3.4s ease-in-out infinite alternate}
+#W.p1.a1 .cOrb{opacity:0;transform:scale(.45) translateY(-28px)}
+@keyframes orbFloat{from{transform:translateY(-8px) scale(1)}to{transform:translateY(10px) scale(1.05)}}
+#p1-stars{opacity:0;transition:opacity 1.6s .4s ease}
+#W.p1.a1 #p1-stars{opacity:1}
+#p1-child{left:410px;top:240px;width:180px;height:250px;transition:transform 1.2s ease}
+#W.p1.a1 #p1-child{transform:scale(1.03)}
+
+/* ---------- 第二段：毛毛雨 ---------- */
+#sc2 .sky{background:linear-gradient(#AEC4D6 0%,#CFDDE8 60%,#E3EBF0 100%)}
+#momBub{left:70px;top:76px;width:300px;height:145px;opacity:0;transform:scale(.5) translateY(16px);transition:opacity .7s,transform .85s cubic-bezier(.3,1.4,.5,1)}
+#W.p2.a0 #momBub{opacity:1;transform:none}
+#walkPair{left:220px;top:210px;width:310px;height:280px;transition:transform 2s cubic-bezier(.4,0,.2,1)}
+#W.p2.a1 #walkPair{transform:translateX(210px)}
+#W.p2.a2 #walkPair{transform:translateX(285px)}
+#W.p2.a1 #walkPair .step,#W.p2.a2 #walkPair .step{animation:walkStep .75s ease-in-out infinite alternate}
+@keyframes walkStep{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-8px) rotate(1.5deg)}}
+.mist{position:absolute;width:3px;height:26px;background:linear-gradient(rgba(255,255,255,0),rgba(235,248,255,.85));border-radius:3px;opacity:0}
+#W.p2.a2 .mist{animation:mistFall var(--d,1.2s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes mistFall{0%{opacity:0;transform:translate(10px,-30px) rotate(12deg)}20%{opacity:.85}90%{opacity:.75}100%{opacity:0;transform:translate(-34px,520px) rotate(12deg)}}
+
+/* ---------- 第三段：搭火車 ---------- */
+#sc3 .sky{background:linear-gradient(#99D4EE 0%,#CDEBF7 60%,#E7F5E6 100%)}
+#trainWrap{left:145px;top:205px;width:710px;height:245px;transform-origin:50% 85%}
+#W.p3.a0 #trainWrap,#W.p3.a1 #trainWrap,#W.p3.a2 #trainWrap{animation:trainRock 2.2s ease-in-out infinite alternate}
+@keyframes trainRock{from{transform:rotate(-2.2deg) translateY(0)}50%{transform:rotate(0deg) translateY(-5px)}to{transform:rotate(2.2deg) translateY(0)}}
+.puff{position:absolute;opacity:0}
+#W.p3.a0 .puff,#W.p3.a1 .puff,#W.p3.a2 .puff{animation:puffGo 2.2s ease-out infinite;animation-delay:var(--dl,0s)}
+@keyframes puffGo{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:.8}100%{opacity:0;transform:translate(-130px,-80px) scale(1.4)}}
+.sign{position:absolute;top:52px;width:210px;height:105px;opacity:0;transform:translateX(260px);transition:opacity .7s,transform 1.3s cubic-bezier(.2,.8,.3,1)}
+#sign1{left:195px}#sign2{left:565px}
+#W.p3.a1 #sign1,#W.p3.a2 #sign1{opacity:1;transform:translateX(0)}
+#W.p3.a1 #sign2,#W.p3.a2 #sign2{opacity:1;transform:translateX(0);transition-delay:.45s}
+#cradleHint{left:360px;top:450px;width:280px;height:75px;opacity:0;transform:translateY(12px);transition:opacity .7s,transform .8s}
+#W.p3.a0 #cradleHint{opacity:1;transform:none}
+#qTrain{left:450px;top:128px;font-size:56px;font-weight:700;color:#E8762A;-webkit-text-stroke:3px #fff;paint-order:stroke fill;opacity:0;transform:scale(.4);transition:opacity .6s,transform .7s cubic-bezier(.3,1.5,.5,1)}
+#W.p3.a2 #qTrain{opacity:1;transform:none}
+
+/* ---------- 第四段：神祕禮物 ---------- */
+#sc4 .sky{background:linear-gradient(#F8DFB8 0%,#F2CCA0 65%,#DFB285 100%)}
+#p4-askBub{left:110px;top:65px;width:330px;height:130px;opacity:0;transform:scale(.5);transition:opacity .7s,transform .85s cubic-bezier(.3,1.45,.5,1)}
+#W.p4.a0 #p4-askBub{opacity:1;transform:none}
+#p4-dad{left:490px;top:165px;width:230px;height:330px;transition:transform 1.1s cubic-bezier(.3,1.2,.4,1)}
+#W.p4.a1 #p4-dad{transform:translateX(-58px) rotate(-6deg)}
+#p4-ansBub{left:565px;top:62px;width:335px;height:135px;opacity:0;transform:scale(.5);transition:opacity .7s .2s,transform .85s .2s cubic-bezier(.3,1.45,.5,1)}
+#W.p4.a1 #p4-ansBub{opacity:1;transform:none}
+.mStar{position:absolute;opacity:0;transition:opacity .8s}
+#W.p4.a1 .mStar{opacity:1}
+
+/* ---------- 第五段：海的聲音 ---------- */
+#sc5 .sky{background:linear-gradient(#7ED0F5 0%,#BFE9FB 55%,#FFF2C6 100%)}
+#goldAura{left:110px;top:140px;width:340px;height:340px;opacity:0;transform:scale(.6);transition:opacity 1.2s,transform 1.4s ease}
+#W.p5.a0 #goldAura{opacity:1;transform:scale(1)}
+#W.p5.a0 #goldAura .pulse{animation:auraPulse 2.6s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes auraPulse{from{transform:scale(.95);opacity:.72}to{transform:scale(1.08);opacity:1}}
+.breeze{position:absolute;opacity:0;transition:opacity .8s}
+#W.p5.a0 .breeze{opacity:.9;animation:breezeGo 3.2s ease-in-out infinite alternate}
+@keyframes breezeGo{from{transform:translateX(-24px)}to{transform:translateX(28px)}}
+.soundArc{position:absolute;opacity:0}
+#W.p5.a1 .soundArc{animation:arcWave 2.1s ease-out infinite;animation-delay:var(--dl,0s)}
+@keyframes arcWave{0%{opacity:0;transform:translateX(40px) scale(.65)}30%{opacity:.95}100%{opacity:0;transform:translateX(-110px) scale(1.25)}}
+.seaBand{animation:waveSlide 4.5s ease-in-out infinite alternate}
+@keyframes waveSlide{from{transform:translateX(-28px)}to{transform:translateX(28px)}}
+
+/* ---------- 第六段：生日快樂 ---------- */
+#sc6 .sky{background:linear-gradient(#74CCF2 0%,#B9E8FA 55%,#FFF1C8 100%)}
+#bdayBanner{left:220px;top:24px;width:560px;height:110px;opacity:0;transform:translateY(-24px) scale(.75);transition:opacity .8s,transform .95s cubic-bezier(.3,1.5,.5,1)}
+#W.p6.a0 #bdayBanner{opacity:1;transform:none}
+#shoreWave{left:-40px;top:388px;width:1080px;height:140px;transition:transform 1.3s cubic-bezier(.3,.05,.4,1)}
+#W.p6.a1 #shoreWave,#W.p6.a2 #shoreWave{animation:shoreLap 2.8s ease-in-out infinite alternate}
+@keyframes shoreLap{from{transform:translateY(22px)}to{transform:translateY(-14px)}}
+.splashDrop{position:absolute;opacity:0}
+#W.p6.a1 .splashDrop,#W.p6.a2 .splashDrop{animation:splashPop 1.6s ease-out infinite;animation-delay:var(--dl,0s)}
+@keyframes splashPop{0%{opacity:0;transform:translate(0,12px) scale(.5)}35%{opacity:1;transform:translate(var(--sx,0px),-26px) scale(1.05)}100%{opacity:0;transform:translate(var(--sx,0px),8px) scale(.7)}}
+#p6-smile{opacity:0;transition:opacity .5s}
+#p6-calm{transition:opacity .5s}
+#W.p6.a1 #p6-smile,#W.p6.a2 #p6-smile{opacity:1}
+#W.p6.a1 #p6-calm,#W.p6.a2 #p6-calm{opacity:0}
+.conf6{position:absolute;width:14px;height:10px;border-radius:3px;opacity:0}
+#W.p6.a2 .conf6{animation:confFall var(--d,3.2s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes confFall{0%{opacity:0;transform:translate(0,-30px) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--cx,20px),580px) rotate(var(--cr,320deg))}}
+
+/* ---------- 互動分頁 ---------- */
+.html{background:linear-gradient(#FFF8EE,#FBFDF8)}
+.pal{position:absolute;inset:3%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:1.1vh;color:#22301F}
+.pal h4,.sb h4{margin:0;font-size:3.1vh;color:#C8622A}
+.pal .q{font-size:2.6vh;background:#FFF2D6;border-radius:12px;padding:.55vh 1vw}
+.detgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:1.4vw;min-height:0}
+.cluecol{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:.9vh;min-height:0}
+.sensecol{display:grid;grid-template-rows:repeat(3,1fr);gap:1vh;min-height:0}
+.clue{font:inherit;display:flex;align-items:center;justify-content:center;gap:.4em;padding:.6vh .8vw;border-radius:16px;border:4px solid #D9D2C0;background:#fff;color:#22301F;cursor:pointer;font-size:2.7vh;font-weight:700;text-align:center}
+.clue.sel{border-color:var(--orange);background:#FFF1E4;transform:scale(1.03)}
+.clue.ok{border-color:#3E9B57;background:#E8F6EA;color:#2B6E3E}
+.clue.bad{animation:shakeX .45s}
+.sense{font:inherit;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1vw;padding:.6vh 1vw;border-radius:18px;border:4px solid var(--c);background:#fff;color:#22301F;cursor:pointer;text-align:left}
+.sense .ico{width:7vh;height:7vh;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--c) 15%,#fff);font-size:3.8vh}
+.sense b{font-size:3vh;color:var(--c);display:block}
+.sense small{font-size:2vh;color:#5F6E5A;display:block}
+.sense .tags{display:flex;flex-wrap:wrap;gap:.35vw;margin-top:.3vh}
+.sense .tag{font-size:1.8vh;background:color-mix(in srgb,var(--c) 18%,#fff);color:var(--c);padding:.1vh .5vw;border-radius:999px;font-weight:700}
+.sense.bad{animation:shakeX .45s}
+@keyframes shakeX{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.palfb{min-height:4.4vh;font-size:2.7vh;font-weight:700;color:#C8622A}
+
+.sb{position:absolute;inset:3%;display:grid;grid-template-columns:1.05fr 1fr;gap:1.4vw;color:#22301F}
+.sbl,.sbr{background:#fff;border-radius:18px;padding:1.4vh 1.2vw;display:flex;flex-direction:column;gap:.8vh;min-height:0;overflow:hidden}
+.slot h5{margin:.3vh 0;font-size:2.35vh;color:#5F6E5A}
+.chips{display:flex;flex-wrap:wrap;gap:.55vh}
+.chips button{font:inherit;font-size:2.4vh;padding:.3vh .85vw;border-radius:999px;border:3px solid var(--c);background:#fff;color:#22301F;cursor:pointer}
+.chips button.on{background:var(--c);color:#fff}
+.sentout{display:flex;flex-wrap:wrap;align-items:center;gap:.35vw;font-size:2.8vh;font-weight:700;margin-top:auto;background:#FFF8EE;border-radius:12px;padding:.6vh .6vw}
+.sentout .blk{border:3px solid var(--c);border-radius:10px;padding:.1vh .45vw;min-width:2em;text-align:center;color:var(--c)}
+.sbart{flex:1;min-height:0;position:relative;border-radius:14px;overflow:hidden;background:#EEF6EC}
+.sbart .pic{position:absolute;inset:0;transition:opacity .5s}
+.sbart svg.full{width:100%;height:100%;display:block}
+.sbart .cap{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:2.45vh;font-weight:700;color:#C8622A;background:rgba(255,255,255,.88);padding:.45vh .4vw}
+.sbart .pic.pop{animation:lkpop .65s cubic-bezier(.3,1.45,.5,1) both}
+@keyframes lkpop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+
+@media (max-height:800px) and (min-aspect-ratio:1/1){ .sbl{overflow:auto} }
+@media (max-width:820px), (max-aspect-ratio:1/1){
+  body{overflow:auto;display:block}
+  main{grid-template-columns:1fr}
+  .stage{height:60vh}
+  .txt,.txt.long{writing-mode:horizontal-tb;height:auto;font-size:22px}
+  .acts button,.pnav button,nav button{font-size:16px}
+  h1{font-size:24px}
+  .detgrid{grid-template-columns:1fr;overflow:auto}
+  .clue{font-size:17px}.sense b{font-size:18px}
+  .sb{display:flex;flex-direction:column;overflow:auto}
+  .sbl,.sbr{flex:0 0 auto}
+  .sbl{overflow:visible;height:auto;min-height:min-content}
+  .sbr{min-height:46vh}
+  .sbart{min-height:38vh}
+  .sentout{margin-top:.4vh}
+}
+@media (prefers-reduced-motion: reduce){
+  #W *,.badge,#pop.on,.sbart .pic.pop,.clue.bad,.sense.bad{animation:none!important}
+  #W *{transition-duration:.35s!important;transition-delay:0s!important}
+}
+
+a.hall-back{position:fixed;z-index:40;top:0;right:0;font-family:var(--kai);font-size:1.7vh;line-height:1.2;padding:.45vh .8vw;white-space:nowrap;background:var(--panel);color:var(--soft);text-decoration:none;border:1px solid var(--soft);border-top:0;border-right:0;border-bottom-left-radius:12px}a.hall-back:hover,a.hall-back:focus-visible{color:var(--ink)}
+</style>
+<script src="../../js/zh-tw-voice.js"></script>
+</head>
+<body>
+<a class="hall-back" href="../">← 回課文大廳</a>
+<header>
+  <h1><small>二下第五課</small>生日快樂</h1>
+  <nav id="tabs"></nav>
+</header>
+
+<main>
+  <div class="stagewrap">
+    <div class="stage" id="stage">
+      <div class="scene" id="sc-poem"><div class="fit" id="Wfit"><div id="W"></div></div></div>
+      <div class="scene html" id="sc-pal"><div class="pal" id="pal"></div></div>
+      <div class="scene html" id="sc-sb"><div class="sb"><div class="sbl" id="sbl"></div><div class="sbr" id="sbr"></div></div></div>
+      <div id="ov"></div>
+    </div>
+    <div class="acts" id="acts"></div>
+  </div>
+
+  <aside>
+    <div class="ptitle"><span id="ptag"></span><b id="pno"></b></div>
+    <div class="txt" id="txt"></div>
+    <div class="pnav">
+      <button id="prev">◀ 上一頁</button>
+      <button id="say" class="say">🔊 念給我聽</button>
+      <button id="next">下一頁 ▶</button>
+    </div>
+  </aside>
+</main>
+
+<div id="pop"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+let timers=[];let autoOn=false;
+function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t;}
+function stopAll(){timers.forEach(clearTimeout);timers=[];autoOn=false;try{speechSynthesis.cancel()}catch(e){};$('#ov').innerHTML='';$('#pop').classList.remove('on');}
+function ov(html,style,cls='badge'){const d=document.createElement('div');d.className=cls;d.innerHTML=html;Object.assign(d.style,style||{});$('#ov').appendChild(d);return d;}
+function temp(html,style,cls,ms=2000){const d=ov(html,style,cls);setTimeout(()=>d.remove(),ms);return d;}
+function say1(html,cls=''){$('#ov').querySelectorAll('.badge').forEach(b=>b.remove());return ov(html,{left:'3%',top:'4%'},'badge '+cls)}
+const clean=t=>t.replace(/\[\[([^|\]]+)(?:\|[^\]]+)?\]\]/g,'$1');
+
+function speak(text,onend){
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(clean(text));u.lang='zh-TW';u.rate=.78;u.pitch=1.05;
+    if(onend){u.onend=onend;u.onerror=onend;}
+    if(typeof window.zhTwSpeak==='function')window.zhTwSpeak(u);
+    else{const v=(speechSynthesis.getVoices()||[]).find(v=>/zh[-_]TW/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u);}
+  }catch(e){onend&&setTimeout(onend,1500)}
+}
+function fitTo(elm,w,h){const p=elm.parentElement;const f=()=>{const r=p.getBoundingClientRect();if(!r.width||!r.height)return;const k=Math.min(r.width/w,r.height/h);elm.style.setProperty('--k',k.toFixed(4))};new ResizeObserver(f).observe(p);f();}
+
+/* ===== 音效（Web Audio 合成，不需外部檔案，離線可用） ===== */
+const SFX=(()=>{
+  const KEY='teaching-tools-g2-s2-05-sfx';
+  let ctx=null,master=null,on=true,duckUntil=0;
+  try{on=localStorage.getItem(KEY)!=='0'}catch(e){}
+  const log=[],live=new Set();
+  const NB=c=>{if(c._nb)return c._nb;const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return c._nb=b};
+  function env(c,o,t,{a=.005,d=.2,g=.5,hold=0}){const n=c.createGain();n.gain.setValueAtTime(.0001,t);n.gain.exponentialRampToValueAtTime(Math.max(.0002,g),t+a);if(hold)n.gain.setValueAtTime(Math.max(.0002,g),t+a+hold);n.gain.exponentialRampToValueAtTime(.0001,t+a+hold+d);n.connect(o);return n}
+  function tone(c,o,t,{f=440,f2,type='sine',a=.005,d=.2,g=.4,hold=0}){
+    const os=c.createOscillator();os.type=type;os.frequency.setValueAtTime(f,t);if(f2)os.frequency.exponentialRampToValueAtTime(f2,t+a+hold+d);
+    os.connect(env(c,o,t,{a,d,g,hold}));os.start(t);os.stop(t+a+hold+d+.05)}
+  function noise(c,o,t,{type='bandpass',f=1000,f2,q=1,a=.01,d=.2,g=.3,hold=0}){
+    const s=c.createBufferSource();s.buffer=NB(c);s.loop=true;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+a+hold+d);fl.Q.value=q;
+    s.connect(fl);fl.connect(env(c,o,t,{a,d,g,hold}));s.start(t);s.stop(t+a+hold+d+.05)}
+  const bell=(c,o,t,f,g=.26,d=.85)=>{tone(c,o,t,{f,d,g});tone(c,o,t,{f:f*2,d:d*.45,g:g*.2})};
+  const xylo=(c,o,t,f,g=.28)=>{tone(c,o,t,{f,type:'sine',a:.003,d:.32,g});tone(c,o,t,{f:f*3.9,d:.07,g:g*.15})};
+  const D={
+    pop:(c,o,t)=>tone(c,o,t,{f:480,f2:900,d:.1,g:.32}),
+    page:(c,o,t)=>noise(c,o,t,{f:520,f2:1600,q:.8,a:.05,d:.22,g:.26}),
+    softFade:(c,o,t)=>{[659,587,523,392].forEach((f,i)=>bell(c,o,t+i*.22,f,.2,1.2))},
+    warmBell:(c,o,t)=>{[523,659,784].forEach((f,i)=>bell(c,o,t+i*.14,f,.24,.9))},
+    footsteps:(c,o,t)=>{[0,.3,.6,.9].forEach(dx=>noise(c,o,t+dx,{type:'lowpass',f:320,q:.8,a:.01,d:.09,g:.28}))},
+    drizzle:(c,o,t)=>{noise(c,o,t,{f:2600,f2:1800,q:.7,a:.2,hold:.6,d:.6,g:.18});[0,.25,.5,.75,1.0].forEach((dx,i)=>tone(c,o,t+dx,{f:1200+i*120,f2:1500+i*100,a:.005,d:.08,g:.12}))},
+    train:(c,o,t)=>{[0,.26,.52,.78,1.04,1.3].forEach((dx,i)=>noise(c,o,t+dx,{type:'bandpass',f:i%2?420:280,q:1.4,a:.01,d:.14,g:i%2?.24:.32}))},
+    station:(c,o,t)=>{bell(c,o,t,880,.26,.55);bell(c,o,t+.28,698,.26,.75);bell(c,o,t+.6,587,.24,.95)},
+    whisper:(c,o,t)=>{[1047,1175,1319].forEach((f,i)=>bell(c,o,t+i*.14,f,.16,.7))},
+    sunlight:(c,o,t)=>{[523,659,784,1047,1319].forEach((f,i)=>bell(c,o,t+i*.11,f,.2,1.1))},
+    ocean:(c,o,t)=>{noise(c,o,t,{type:'lowpass',f:540,f2:190,q:.7,a:.65,hold:.6,d:1.15,g:.52});noise(c,o,t+.25,{f:1050,f2:420,q:.6,a:.5,hold:.4,d:.9,g:.14})},
+    splash:(c,o,t)=>{noise(c,o,t,{f:1600,f2:620,q:.8,a:.02,d:.38,g:.36});[880,1175,1480].forEach((f,i)=>tone(c,o,t+i*.06,{f,d:.16,g:.16}))},
+    birthday:(c,o,t)=>{const notes=[[523,0],[523,.22],[587,.42],[523,.74],[698,1.06],[659,1.38]];notes.forEach(([f,dx])=>bell(c,o,t+dx,f,.26,.75))},
+    ok:(c,o,t)=>{bell(c,o,t,1047,.26,.55);bell(c,o,t+.12,1568,.26,.75)},
+    no:(c,o,t)=>{tone(c,o,t,{f:330,f2:300,type:'triangle',d:.18,g:.22});tone(c,o,t+.18,{f:262,f2:240,type:'triangle',d:.24,g:.22})},
+    pick:(c,o,t)=>xylo(c,o,t,880,.22)
+  };
+  function mk(){
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+    ctx=new AC();const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=6;
+    master=ctx.createGain();master.gain.value=.5;master.connect(comp);comp.connect(ctx.destination);
+    setInterval(()=>{const sp=(window.speechSynthesis&&speechSynthesis.speaking)||performance.now()<duckUntil;master.gain.setTargetAtTime(sp?.12:.5,ctx.currentTime,.06)},100);
+    return ctx}
+  function unlock(){try{if(!ctx)mk();if(ctx&&ctx.state==='suspended')ctx.resume()}catch(e){}}
+  ['pointerdown','keydown','touchend'].forEach(e=>addEventListener(e,unlock,{capture:true,passive:true}));
+  function play(n,p){p=p||{};const rec={n,t:Math.round(performance.now()),played:false};log.push(rec);if(log.length>500)log.shift();
+    if(!on||!ctx||ctx.state==='closed'||!D[n])return;
+    if(ctx.state==='suspended')ctx.resume();
+    const vg=ctx.createGain();vg.gain.value=p.v==null?1:p.v;vg.connect(master);
+    try{D[n](ctx,vg,ctx.currentTime+.01+(p.delay||0),p);rec.played=true}catch(e){console.error(e)}
+    live.add(vg);setTimeout(()=>{live.delete(vg);try{vg.disconnect()}catch(e){}},((p.dur||2)+2+(p.delay||0))*1000)}
+  function stopAll(){if(!ctx)return;const now=ctx.currentTime;live.forEach(v=>{try{v.gain.cancelScheduledValues(now);v.gain.setTargetAtTime(0,now,.03)}catch(e){}});live.clear()}
+  return {play,stopAll,log,unlock,
+    duck(ms){duckUntil=performance.now()+ms;if(master&&ctx)master.gain.setTargetAtTime(.12,ctx.currentTime,.03)},
+    get on(){return on},
+    set(v){on=!!v;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}if(!on)stopAll();const b=document.getElementById('sfxBtn');if(b){b.setAttribute('aria-pressed',on);b.textContent=on?'🔊 音效 開':'🔇 音效 關'}},
+    get state(){return ctx?ctx.state:'none'}};
+})();
+const P=(n,p)=>SFX.play(n,p);
+</script>
+
+<script>
+const STAR=(c='#FFF8C8')=>'<svg viewBox="-10 -10 20 20" style="width:100%;height:100%"><path d="M0,-9 L2.4,-2.4 L9,0 L2.4,2.4 L0,9 L-2.4,2.4 L-9,0 L-2.4,-2.4Z" fill="'+c+'"/></svg>';
+
+function buildWorld(){
+  /* ===== 第一段：看不見 ===== */
+  const stars1=[[110,95,22,0],[240,150,16,.6],[760,105,24,.3],[860,185,18,.9],[320,82,15,1.2],[660,155,14,.5],[175,320,16,1.5],[825,310,18,.8]].map(([x,y,s,d])=>'<div class="abs tw" style="left:'+x+'px;top:'+y+'px;width:'+s+'px;height:'+s+'px;animation-delay:'+d+'s">'+STAR('#E8EFFF')+'</div>').join('');
+  const sc1='<div class="sc" id="sc1">'
+    +'<div class="sky"></div><div id="darkVeil"></div>'
+    +'<div class="cOrb" style="left:165px;top:110px;width:155px;height:155px"><svg viewBox="0 0 155 155"><circle cx="77" cy="77" r="68" fill="#F26A6A" opacity=".88"/><text x="77" y="86" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">紅</text></svg></div>'
+    +'<div class="cOrb" style="left:422px;top:72px;width:155px;height:155px;animation-delay:.5s"><svg viewBox="0 0 155 155"><circle cx="77" cy="77" r="68" fill="#FFFFFF" stroke="#E0D5C5" stroke-width="5"/><text x="77" y="86" text-anchor="middle" font-size="30" font-weight="700" fill="#7D766B">白</text></svg></div>'
+    +'<div class="cOrb" style="left:680px;top:118px;width:155px;height:155px;animation-delay:1s"><svg viewBox="0 0 155 155"><circle cx="77" cy="77" r="68" fill="#5A9CE6" opacity=".88"/><text x="77" y="86" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">藍</text></svg></div>'
+    +'<div class="abs" id="p1-stars" style="inset:0">'+stars1+'</div>'
+    +'<div class="abs" id="p1-child"><svg viewBox="0 0 180 250" style="width:100%;height:100%">'
+      +'<ellipse cx="90" cy="236" rx="56" ry="12" fill="rgba(0,0,0,.18)"/>'
+      +'<path d="M52,145 Q90,130 128,145 L138,225 Q90,234 42,225Z" fill="#F0B56E"/>'
+      +'<circle cx="90" cy="86" r="52" fill="#FDE0C6"/>'
+      +'<path d="M38,84 Q42,32 90,30 Q138,32 142,84 Q124,58 90,60 Q56,58 38,84Z" fill="#4A3528"/>'
+      /* 閉眼溫柔表情 */
+      +'<path d="M64,90 Q72,97 80,90 M100,90 Q108,97 116,90" stroke="#4A3528" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+      +'<path d="M80,112 Q90,118 100,112" stroke="#8C5A44" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      +'<circle cx="58" cy="102" r="7" fill="#F59A93" opacity=".45"/><circle cx="122" cy="102" r="7" fill="#F59A93" opacity=".45"/>'
+    +'</svg></div>'
+  +'</div>';
+
+  /* ===== 第二段：毛毛雨 ===== */
+  const mists=Array.from({length:24},(_,i)=>'<div class="mist" style="left:'+(40+i*42)+'px;top:0;--dl:'+((i*0.17)%1.4).toFixed(2)+'s;--d:'+(0.95+(i%4)*0.18).toFixed(2)+'s"></div>').join('');
+  const sc2='<div class="sc" id="sc2">'
+    +'<div class="sky"></div>'
+    +'<div class="abs" style="inset:0"><svg viewBox="0 0 1000 560" style="width:100%;height:100%">'
+      +'<path d="M-40,560 L-40,425 L1040,425 L1040,560Z" fill="#9FB2C0"/>'
+      +'<path d="M0,455 L1000,455" stroke="#BCCAD4" stroke-width="4" stroke-dasharray="28 18"/>'
+      /* 遠方樹與房子剪影 */
+      +'<rect x="65" y="295" width="110" height="130" rx="8" fill="#C4D3DE"/><path d="M50,300 L120,245 L190,300Z" fill="#A4B8C7"/>'
+      +'<circle cx="845" cy="340" r="56" fill="#8FB5A2"/><rect x="838" y="380" width="14" height="45" fill="#7C695A"/>'
+      /* 小水窪 */
+      +'<ellipse cx="700" cy="495" rx="68" ry="12" fill="#83A5BD" opacity=".6"/>'
+    +'</svg></div>'
+    /* 媽媽溫暖氣泡 */
+    +'<div class="abs" id="momBub"><svg viewBox="0 0 300 145" style="width:100%;height:100%">'
+      +'<rect x="8" y="8" width="284" height="106" rx="26" fill="#FFFFFF" stroke="#E8A33A" stroke-width="4"/>'
+      +'<path d="M120,114 L138,136 L154,114Z" fill="#FFFFFF" stroke="#E8A33A" stroke-width="4"/>'
+      +'<rect x="30" y="34" width="44" height="40" rx="6" fill="#FF8AA1"/><rect x="48" y="34" width="8" height="40" fill="#FFE066"/><rect x="30" y="50" width="44" height="8" fill="#FFE066"/>'
+      +'<text x="178" y="54" text-anchor="middle" font-size="22" font-weight="700" fill="#C8622A">媽媽說：</text>'
+      +'<text x="178" y="88" text-anchor="middle" font-size="23" font-weight="700" fill="#2B2A24">要送你一份禮物</text>'
+    +'</svg></div>'
+    /* 爸爸牽著孩子一步一步走 */
+    +'<div class="abs" id="walkPair"><div class="step" style="width:100%;height:100%"><svg viewBox="0 0 310 280" style="width:100%;height:100%">'
+      /* 爸爸 */
+      +'<path d="M74,115 Q110,104 146,115 L154,218 L66,218Z" fill="#4E6E91"/>'
+      +'<rect x="82" y="218" width="20" height="48" rx="8" fill="#3B4F66"/><rect x="118" y="218" width="20" height="48" rx="8" fill="#3B4F66"/>'
+      +'<circle cx="110" cy="70" r="36" fill="#F9D6B8"/>'
+      +'<path d="M74,66 Q80,32 110,32 Q140,32 146,66 Q128,48 110,50 Q92,48 74,66Z" fill="#3E2E24"/>'
+      +'<circle cx="99" cy="72" r="3" fill="#2B2A24"/><circle cx="122" cy="72" r="3" fill="#2B2A24"/>'
+      +'<path d="M100,88 Q110,95 120,88" stroke="#6E4433" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+      /* 牽著的手 */
+      +'<path d="M142,146 Q165,174 186,184" stroke="#F9D6B8" stroke-width="13" fill="none" stroke-linecap="round"/>'
+      +'<circle cx="185" cy="184" r="9" fill="#FDE0C6"/>'
+      /* 孩子 */
+      +'<path d="M198,176 Q226,166 254,176 L260,236 L192,236Z" fill="#F2B466"/>'
+      +'<rect x="204" y="236" width="16" height="32" rx="7" fill="#5A6C7D"/><rect x="232" y="236" width="16" height="32" rx="7" fill="#5A6C7D"/>'
+      +'<circle cx="226" cy="138" r="30" fill="#FDE0C6"/>'
+      +'<path d="M196,136 Q200,106 226,106 Q252,106 256,136 Q240,120 226,122 Q212,120 196,136Z" fill="#4A3528"/>'
+      +'<path d="M212,140 Q217,145 222,140 M230,140 Q235,145 240,140" stroke="#4A3528" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+      +'<path d="M220,152 Q226,157 232,152" stroke="#8C5A44" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+    +'</svg></div></div>'
+    +mists
+  +'</div>';
+
+  /* ===== 第三段：搭火車 ===== */
+  const puffs=[[190,190,0],[150,165,.7],[110,140,1.4]].map(([x,y,dl])=>'<div class="puff" style="left:'+x+'px;top:'+y+'px;width:54px;height:40px;--dl:'+dl+'s"><svg viewBox="0 0 54 40"><circle cx="20" cy="22" r="14" fill="#fff" opacity=".85"/><circle cx="34" cy="18" r="16" fill="#fff" opacity=".85"/></svg></div>').join('');
+  const sc3='<div class="sc" id="sc3">'
+    +'<div class="sky"></div>'
+    +'<div class="abs" style="inset:0"><svg viewBox="0 0 1000 560" style="width:100%;height:100%">'
+      +'<path d="M-40,560 L-40,390 Q260,335 560,385 Q820,425 1040,365 L1040,560Z" fill="#7AC26B"/>'
+      +'<path d="M-40,560 L-40,450 L1040,450 L1040,560Z" fill="#639A5C"/>'
+      /* 鐵軌 */
+      +'<rect x="0" y="446" width="1000" height="10" fill="#6B747C"/>'
+      +'<rect x="0" y="460" width="1000" height="6" fill="#8C6B50"/>'
+      +Array.from({length:22},(_,i)=>'<rect x="'+(i*48)+'" y="454" width="16" height="16" rx="2" fill="#70533C"/>').join('')
+    +'</svg></div>'
+    /* 暖暖 / 四腳亭 站牌 */
+    +'<div class="sign" id="sign1"><svg viewBox="0 0 210 105"><rect x="98" y="68" width="14" height="37" fill="#5B7083"/><rect x="10" y="10" width="190" height="62" rx="12" fill="#FFFFFF" stroke="#2463A8" stroke-width="5"/><rect x="10" y="10" width="190" height="16" rx="8" fill="#2463A8"/><text x="105" y="56" text-anchor="middle" font-size="30" font-weight="700" fill="#1D3A5C">暖　暖</text></svg></div>'
+    +'<div class="sign" id="sign2"><svg viewBox="0 0 210 105"><rect x="98" y="68" width="14" height="37" fill="#5B7083"/><rect x="10" y="10" width="190" height="62" rx="12" fill="#FFFFFF" stroke="#2463A8" stroke-width="5"/><rect x="10" y="10" width="190" height="16" rx="8" fill="#2463A8"/><text x="105" y="56" text-anchor="middle" font-size="28" font-weight="700" fill="#1D3A5C">四腳亭</text></svg></div>'
+    +puffs
+    /* 搖搖晃晃的區間火車 */
+    +'<div class="abs" id="trainWrap"><svg viewBox="0 0 710 245" style="width:100%;height:100%">'
+      /* 車體 */
+      +'<rect x="40" y="34" width="630" height="168" rx="28" fill="#F8F4EA" stroke="#366E9E" stroke-width="5"/>'
+      +'<rect x="40" y="138" width="630" height="34" fill="#3B82B8"/>'
+      +'<rect x="40" y="170" width="630" height="14" fill="#E89A38"/>'
+      /* 車窗與裡面的爸爸和孩子 */
+      +'<rect x="90" y="56" width="130" height="70" rx="12" fill="#D4EEFA" stroke="#366E9E" stroke-width="4"/>'
+      +'<rect x="260" y="56" width="190" height="70" rx="12" fill="#FFF3D6" stroke="#366E9E" stroke-width="4"/>'
+      +'<rect x="490" y="56" width="130" height="70" rx="12" fill="#D4EEFA" stroke="#366E9E" stroke-width="4"/>'
+      /* 窗內爸爸與孩子 */
+      +'<circle cx="320" cy="96" r="20" fill="#F9D6B8"/><path d="M300,94 Q306,74 320,74 Q334,74 340,94Z" fill="#3E2E24"/>'
+      +'<circle cx="386" cy="102" r="17" fill="#FDE0C6"/><path d="M369,100 Q374,83 386,83 Q398,83 403,100Z" fill="#4A3528"/>'
+      +'<path d="M378,106 Q386,112 394,106" stroke="#8C5A44" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+      /* 車輪 */
+      +'<circle cx="150" cy="212" r="24" fill="#4A5560" stroke="#2D353C" stroke-width="4"/><circle cx="150" cy="212" r="9" fill="#C4CED6"/>'
+      +'<circle cx="240" cy="212" r="24" fill="#4A5560" stroke="#2D353C" stroke-width="4"/><circle cx="240" cy="212" r="9" fill="#C4CED6"/>'
+      +'<circle cx="470" cy="212" r="24" fill="#4A5560" stroke="#2D353C" stroke-width="4"/><circle cx="470" cy="212" r="9" fill="#C4CED6"/>'
+      +'<circle cx="560" cy="212" r="24" fill="#4A5560" stroke="#2D353C" stroke-width="4"/><circle cx="560" cy="212" r="9" fill="#C4CED6"/>'
+    +'</svg></div>'
+    +'<div class="abs" id="cradleHint"><svg viewBox="0 0 280 75"><path d="M30,22 Q140,74 250,22" stroke="#E8A33A" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="12 10"/><text x="140" y="34" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">好像坐在搖籃裡～</text></svg></div>'
+    +'<div class="abs" id="qTrain">？</div>'
+  +'</div>';
+
+  /* ===== 第四段：神祕禮物 ===== */
+  const sc4='<div class="sc" id="sc4">'
+    +'<div class="sky"></div>'
+    +'<div class="abs" style="inset:0"><svg viewBox="0 0 1000 560" style="width:100%;height:100%">'
+      /* 車廂內景與明亮窗戶 */
+      +'<rect x="85" y="45" width="830" height="310" rx="26" fill="#C8EAFA" stroke="#B5895A" stroke-width="10"/>'
+      +'<path d="M90,350 L90,260 Q320,210 600,265 Q780,295 910,240 L910,350Z" fill="#89CC76"/>'
+      +'<rect x="0" y="375" width="1000" height="185" fill="#C8A882"/>'
+      +'<rect x="60" y="365" width="880" height="55" rx="18" fill="#5D84A8"/>'
+      /* 孩子坐在左邊 */
+      +'<path d="M235,340 Q295,320 355,340 L372,495 L218,495Z" fill="#F2B466"/>'
+      +'<circle cx="295" cy="260" r="56" fill="#FDE0C6"/>'
+      +'<path d="M239,256 Q244,198 295,198 Q346,198 351,256 Q326,226 295,228 Q264,226 239,256Z" fill="#4A3528"/>'
+      +'<path d="M268,266 Q276,273 284,266 M306,266 Q314,273 322,266" stroke="#4A3528" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+      +'<path d="M286,288 Q295,296 304,288" stroke="#8C5A44" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    +'</svg></div>'
+    /* 爸爸靠近耳邊 */
+    +'<div class="abs" id="p4-dad"><svg viewBox="0 0 230 330" style="width:100%;height:100%">'
+      +'<path d="M44,175 Q115,154 186,175 L200,328 L30,328Z" fill="#4E6E91"/>'
+      +'<circle cx="115" cy="98" r="60" fill="#F9D6B8"/>'
+      +'<path d="M55,92 Q62,32 115,32 Q168,32 175,92 Q146,64 115,66 Q84,64 55,92Z" fill="#3E2E24"/>'
+      +'<circle cx="94" cy="100" r="4.5" fill="#2B2A24"/><circle cx="136" cy="100" r="4.5" fill="#2B2A24"/>'
+      +'<path d="M98,124 Q115,138 132,124" stroke="#6E4433" stroke-width="3.8" fill="none" stroke-linecap="round"/>'
+    +'</svg></div>'
+    +'<div class="abs" id="p4-askBub"><svg viewBox="0 0 330 130"><rect x="8" y="8" width="314" height="94" rx="24" fill="#FFFFFF" stroke="#E8762A" stroke-width="4"/><path d="M150,102 L166,124 L182,102Z" fill="#fff" stroke="#E8762A" stroke-width="4"/><text x="165" y="64" text-anchor="middle" font-size="25" font-weight="700" fill="#2B2A24">禮物在很遠的地方嗎？</text></svg></div>'
+    +'<div class="abs" id="p4-ansBub"><svg viewBox="0 0 335 135"><rect x="8" y="8" width="319" height="98" rx="24" fill="#FFF8E2" stroke="#E8A33A" stroke-width="4"/><path d="M135,106 L118,128 L160,106Z" fill="#FFF8E2" stroke="#E8A33A" stroke-width="4"/><text x="168" y="52" text-anchor="middle" font-size="22" font-weight="700" fill="#C8622A">爸爸神祕的說：</text><text x="168" y="86" text-anchor="middle" font-size="25" font-weight="700" fill="#2B2A24">「是啊！要再等一等。」</text></svg></div>'
+    +'<div class="mStar tw" style="left:415px;top:178px;width:34px;height:34px">'+STAR('#FFE066')+'</div>'
+    +'<div class="mStar tw" style="left:455px;top:145px;width:26px;height:26px;animation-delay:.6s">'+STAR('#FFFFFF')+'</div>'
+  +'</div>';
+
+  /* ===== 第五段：海的聲音 ===== */
+  const sc5='<div class="sc" id="sc5">'
+    +'<div class="sky"></div>'
+    /* 太陽與海面 */
+    +'<div class="abs" style="left:750px;top:24px;width:155px;height:155px"><svg viewBox="0 0 155 155"><g class="spin" style="transform-origin:77px 77px">'+Array.from({length:10},(_,i)=>'<rect x="73" y="4" width="8" height="24" rx="4" fill="#FFD14D" transform="rotate('+(i*36)+' 77 77)"/>').join('')+'</g><circle cx="77" cy="77" r="42" fill="#FFE066"/></svg></div>'
+    +'<div class="abs" style="inset:0"><svg viewBox="0 0 1000 560" style="width:100%;height:100%">'
+      /* 遠海 */
+      +'<rect x="0" y="290" width="1000" height="175" fill="#3FA2D8"/>'
+      +'<g class="seaBand"><path d="M-40,340 Q80,320 200,340 T440,340 T680,340 T920,340 T1160,340" stroke="#A6E3FA" stroke-width="7" fill="none" stroke-linecap="round"/>'
+      +'<path d="M-40,390 Q100,370 240,390 T520,390 T800,390 T1080,390" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/></g>'
+      /* 沙灘步道 */
+      +'<path d="M-40,560 L-40,440 Q320,405 640,445 Q840,468 1040,435 L1040,560Z" fill="#E8CF9C"/>'
+    +'</svg></div>'
+    /* 金色的光包著我 */
+    +'<div class="abs" id="goldAura"><div class="pulse" style="width:100%;height:100%"><svg viewBox="0 0 340 340"><circle cx="170" cy="170" r="158" fill="#FFE57F" opacity=".32"/><circle cx="170" cy="170" r="115" fill="#FFF0A8" opacity=".42"/></svg></div></div>'
+    /* 孩子感受海風與陽光 */
+    +'<div class="abs" style="left:195px;top:220px;width:170px;height:240px"><svg viewBox="0 0 170 240" style="width:100%;height:100%">'
+      +'<path d="M46,142 Q85,128 124,142 L134,225 L36,225Z" fill="#F2B466"/>'
+      +'<circle cx="85" cy="84" r="46" fill="#FDE0C6"/>'
+      +'<path d="M39,82 Q44,34 85,34 Q126,34 131,82 Q112,56 85,58 Q58,56 39,82Z" fill="#4A3528"/>'
+      +'<path d="M62,88 Q69,94 76,88 M94,88 Q101,94 108,88" stroke="#4A3528" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+      +'<path d="M74,106 Q85,116 96,106" stroke="#8C5A44" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      +'<circle cx="56" cy="98" r="7" fill="#F59A93" opacity=".55"/><circle cx="114" cy="98" r="7" fill="#F59A93" opacity=".55"/>'
+    +'</svg></div>'
+    /* 涼風綵帶 */
+    +'<div class="breeze" style="left:60px;top:170px;width:220px;height:65px"><svg viewBox="0 0 220 65"><path d="M10,36 Q70,12 135,34 T210,24" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/></svg></div>'
+    /* 海浪聲波 */
+    +[0,.55,1.1].map((dl,i)=>'<div class="soundArc" style="left:'+(520+i*55)+'px;top:255px;width:90px;height:140px;--dl:'+dl+'s"><svg viewBox="0 0 90 140"><path d="M65,18 Q22,70 65,122" stroke="#FFFFFF" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M44,36 Q14,70 44,104" stroke="#FFF4B8" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>').join('')
+  +'</div>';
+
+  /* ===== 第六段：生日快樂 ===== */
+  const conf6=Array.from({length:16},(_,i)=>{
+    const cols=['#FF7A9A','#FFD14D','#5CC8FF','#7ED968','#B88CFF'];
+    return '<div class="conf6" style="left:'+(70+i*56)+'px;top:0;background:'+cols[i%5]+';--dl:'+((i*0.23)%2.4).toFixed(2)+'s;--d:'+(2.8+(i%3)*0.5)+'s;--cx:'+((i%2?1:-1)*(16+i*2))+'px;--cr:'+(240+i*25)+'deg"></div>';
+  }).join('');
+  const sc6='<div class="sc" id="sc6">'
+    +'<div class="sky"></div>'
+    +'<div class="abs" style="inset:0"><svg viewBox="0 0 1000 560" style="width:100%;height:100%">'
+      +'<rect x="0" y="260" width="1000" height="160" fill="#3BA8DE"/>'
+      +'<path d="M-40,560 L-40,395 Q300,365 660,400 Q860,420 1040,385 L1040,560Z" fill="#EED59D"/>'
+    +'</svg></div>'
+    /* 生日快樂橫幅 */
+    +'<div class="abs" id="bdayBanner"><svg viewBox="0 0 560 110" style="width:100%;height:100%">'
+      +'<rect x="14" y="14" width="532" height="82" rx="28" fill="#FFFFFF" stroke="#E8762A" stroke-width="5"/>'
+      +'<text x="280" y="67" text-anchor="middle" font-size="36" font-weight="700" fill="#E8762A">🎂 寶貝，生日快樂！🎉</text>'
+    +'</svg></div>'
+    /* 爸爸、孩子（光腳丫）、媽媽 */
+    +'<div class="abs" style="left:210px;top:160px;width:580px;height:335px"><svg viewBox="0 0 580 335" style="width:100%;height:100%">'
+      /* 爸爸在左 */
+      +'<rect x="100" y="108" width="24" height="26" rx="10" fill="#F9D6B8"/>'
+      +'<path d="M70,130 Q112,116 154,130 L164,255 L60,255Z" fill="#4E6E91"/>'
+      +'<path d="M148,154 Q188,188 228,196" stroke="#4E6E91" stroke-width="18" fill="none" stroke-linecap="round"/>'
+      +'<rect x="84" y="255" width="22" height="58" rx="9" fill="#3B4F66"/><rect x="122" y="255" width="22" height="58" rx="9" fill="#3B4F66"/>'
+      +'<circle cx="112" cy="78" r="42" fill="#F9D6B8"/><path d="M70,74 Q76,34 112,34 Q148,34 154,74 Q134,54 112,56 Q90,54 70,74Z" fill="#3E2E24"/>'
+      +'<circle cx="98" cy="80" r="3.6" fill="#2B2A24"/><circle cx="126" cy="80" r="3.6" fill="#2B2A24"/>'
+      +'<path d="M98,98 Q112,110 126,98" stroke="#6E4433" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+      /* 媽媽在右 */
+      +'<rect x="456" y="112" width="24" height="28" rx="10" fill="#FDE0C6"/>'
+      +'<path d="M426,136 Q468,122 510,136 L526,268 L410,268Z" fill="#E8859A"/>'
+      +'<path d="M430,158 Q392,190 352,196" stroke="#E8859A" stroke-width="18" fill="none" stroke-linecap="round"/>'
+      +'<rect x="442" y="268" width="20" height="45" rx="8" fill="#F9D6B8"/><rect x="476" y="268" width="20" height="45" rx="8" fill="#F9D6B8"/>'
+      +'<circle cx="468" cy="84" r="40" fill="#FDE0C6"/><path d="M424,94 Q426,38 468,38 Q510,38 512,94 Q492,62 468,64 Q444,62 424,94Z" fill="#523728"/>'
+      +'<circle cx="455" cy="86" r="3.4" fill="#2B2A24"/><circle cx="481" cy="86" r="3.4" fill="#2B2A24"/>'
+      +'<path d="M455,103 Q468,114 481,103" stroke="#8C4A44" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+      /* 中間的孩子（赤腳） */
+      +'<rect x="278" y="164" width="24" height="24" rx="10" fill="#FDE0C6"/>'
+      +'<path d="M244,182 Q290,168 336,182 L346,272 L234,272Z" fill="#F2B466"/>'
+      +'<circle cx="230" cy="196" r="10" fill="#FDE0C6"/><circle cx="350" cy="196" r="10" fill="#FDE0C6"/>'
+      +'<rect x="256" y="272" width="22" height="46" rx="9" fill="#FDE0C6"/><rect x="302" y="272" width="22" height="46" rx="9" fill="#FDE0C6"/>'
+      +'<ellipse cx="267" cy="318" rx="16" ry="8" fill="#FDE0C6"/><ellipse cx="313" cy="318" rx="16" ry="8" fill="#FDE0C6"/>'
+      +'<circle cx="290" cy="134" r="44" fill="#FDE0C6"/>'
+      +'<path d="M246,132 Q250,86 290,86 Q330,86 334,132 Q314,108 290,110 Q266,108 246,132Z" fill="#4A3528"/>'
+      +'<path d="M268,136 Q275,142 282,136 M298,136 Q305,142 312,136" stroke="#4A3528" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+      +'<path id="p6-calm" d="M280,154 Q290,160 300,154" stroke="#8C5A44" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      +'<path id="p6-smile" d="M272,150 Q290,174 308,150 Z" fill="#E86A7A" stroke="#8C4A44" stroke-width="2.5"/>'
+      +'<circle cx="260" cy="148" r="7" fill="#FF8C8C" opacity=".6"/><circle cx="320" cy="148" r="7" fill="#FF8C8C" opacity=".6"/>'
+    +'</svg></div>'
+    /* 清涼海浪打在腳上 */
+    +'<div class="abs" id="shoreWave"><svg viewBox="0 0 1080 140" style="width:100%;height:100%">'
+      +'<path d="M0,140 L0,62 Q135,28 270,58 T540,56 T810,60 T1080,52 L1080,140Z" fill="#68CBEF" opacity=".78"/>'
+      +'<path d="M0,62 Q135,28 270,58 T540,56 T810,60 T1080,52" stroke="#FFFFFF" stroke-width="11" fill="none" stroke-linecap="round"/>'
+    +'</svg></div>'
+    /* 水花 */
+    +[[-36,0],[0,.35],[36,.7],[-20,.95],[24,.5]].map(([sx,dl])=>'<div class="splashDrop" style="left:492px;top:450px;width:18px;height:24px;--sx:'+sx+'px;--dl:'+dl+'s"><svg viewBox="0 0 18 24"><path d="M9,1 Q18,12 9,22 Q0,12 9,1Z" fill="#BCEEFF" stroke="#fff" stroke-width="1.6"/></svg></div>').join('')
+    +conf6
+  +'</div>';
+
+  $('#W').innerHTML=sc1+sc2+sc3+sc4+sc5+sc6;
+}
+buildWorld();
+fitTo($('#Wfit'),1000,560);
+</script>
+
+<script>
+/* ---------- 語詞解釋 ---------- */
+const VOC={
+  "消失":"不見了、看不到了。",
+  "眼前":"眼睛前面，看得到的地方。",
+  "牽著":"用手拉著、握著一起走。",
+  "毛毛雨":"非常細小、輕輕飄落的雨。",
+  "搖搖晃晃":"左右輕輕擺動、搖來搖去的樣子。",
+  "搖籃":"讓小寶寶躺在裡面輕輕搖晃睡覺的小床。",
+  "忍不住":"控制不了心裡的想法，很想馬上說或做。",
+  "神祕":"藏著祕密、讓人猜不透又充滿好奇的樣子。",
+  "耳邊":"耳朵旁邊。",
+  "海浪":"海面上一起一伏、拍打岸邊的浪花。",
+  "清涼":"涼爽舒適的感覺。",
+  "味道":"用鼻子聞到的氣味。"
+};
+function showVocab(w){const p=$('#pop');p.innerHTML='<h3>'+w+'</h3><div>'+(VOC[w]||'')+'</div><div class="row"><button id="pSay">🔊 念</button><button id="pClose">關閉</button></div>';p.classList.add('on');P('pop');$('#pSay').onclick=()=>speak(w+'。'+VOC[w]);$('#pClose').onclick=()=>p.classList.remove('on');}
+
+/* ---------- 課文（一字不改） ---------- */
+const ST=[
+  {lines:['小時候，我生了一場病，眼睛就看不見了。','紅色、白色、藍色……都[[消失]]了，[[眼前]]是一片黑。'],
+   fx:[()=>{say1('眼睛看不見了……','blue');P('softFade',{v:.75})},
+       ()=>{say1('顏色都消失了，眼前一片黑 🌌','blue');P('softFade')}]},
+  {long:1,lines:['有一天，媽媽說：「我們要送你一份禮物。」','爸爸[[牽著]]我的手，一步一步走，走了好長一段路，','空氣冷冷的，好像還下著[[毛毛雨]]。'],
+   fx:[()=>{say1('媽媽說要送一份禮物 🎁','gold');P('warmBell')},
+       ()=>{say1('爸爸牽著手一步一步走 🚶','green');P('footsteps')},
+       ()=>{say1('空氣冷冷的，下著毛毛雨 🌧️','blue');P('drizzle')}]},
+  {long:1,lines:['「上車了！」火車[[搖搖晃晃]]的，好像坐在[[搖籃]]裡。','「下一站暖暖。」「下一站四腳亭。」','火車一站又一站，停停走走，不知道我們會在哪裡下車？'],
+   fx:[()=>{say1('火車搖搖晃晃，像搖籃 🚆','gold');P('train')},
+       ()=>{say1('下一站暖暖、四腳亭 🚉','blue');P('station')},
+       ()=>{say1('火車停停走走，要去哪裡呢？❓','gold');P('train',{v:.75})}]},
+  {lines:['我[[忍不住]]問：「禮物放在很遠的地方嗎？」','爸爸[[神祕]]的在我[[耳邊]]說：「是啊！要再等一等。」'],
+   fx:[()=>{say1('禮物在很遠的地方嗎？🎁','gold');P('pick')},
+       ()=>{say1('爸爸神祕的在耳邊說……🤫','gold');P('whisper')}]},
+  {long:1,lines:['下車後，再走一段路，風涼涼的，陽光暖暖的，感覺有金色的光包著我。','空氣不一樣了，我聞到海的[[味道]]：「那是[[海浪]]的聲音嗎？」'],
+   fx:[()=>{say1('暖暖的金色陽光包著我 ☀️','gold');P('sunlight')},
+       ()=>{say1('聞到海的味道、聽到海浪聲 🌊','blue');P('ocean')}]},
+  {lines:['「寶貝，生日快樂！這是送你的禮物。」','[[清涼]]的海水打在我的腳上，我笑了。','這份禮物，我好喜歡！'],
+   fx:[()=>{say1('寶貝，生日快樂！🎂','gold');P('birthday')},
+       ()=>{say1('清涼的海水打在腳上 🌊','blue');P('splash')},
+       ()=>{say1('這份禮物，我好喜歡！💖','red');P('birthday',{v:.85})}]}
+];
+
+let lineIdx=-1;
+function stateTo(sn,k){$('#W').setAttribute('class',['p'+(sn+1),...Array.from({length:k+1},(_,i)=>'a'+i)].join(' '));}
+function playLine(k,{onend}={}){
+  const st=S[cur];if(st.st===undefined)return;const S_=ST[st.st];
+  timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}
+  SFX.stopAll();
+  lineIdx=k;$('#ov').innerHTML='';stateTo(st.st,k);S_.fx[k]();
+  $$('#txt .ln').forEach((l,i)=>{l.classList.toggle('on',i===k);l.classList.toggle('done',i<k)});
+  const ln=$('#lineNo');if(ln)ln.textContent='第 '+(k+1)+' 句／共 '+S_.lines.length+' 句';
+  let done=false;const fin=()=>{if(done)return;done=true;onend&&onend()};
+  speak(S_.lines[k],()=>later(fin,700));later(fin,Math.max(3200,clean(S_.lines[k]).length*520+1500));
+}
+function nextLine(){const st=S[cur];if(st.st===undefined)return;const n=ST[st.st].lines.length;if(lineIdx<n-1)playLine(lineIdx+1);else temp('這一段念完了！按「下一頁」繼續',{left:'50%',top:'45%',transform:'translateX(-50%)'},'badge',2000)}
+function autoPlay(){const st=S[cur];stopAll();lineIdx=-1;stateTo(st.st,-1);autoOn=true;const n=ST[st.st].lines.length;const step=i=>{if(!autoOn||i>=n){autoOn=false;return}playLine(i,{onend:()=>{if(autoOn)step(i+1)}})};later(()=>step(0),300);}
+function restart(){const st=S[cur];stopAll();SFX.stopAll();lineIdx=-1;stateTo(st.st,-1);$$('#txt .ln').forEach(l=>l.classList.remove('on','done'));const ln=$('#lineNo');if(ln)ln.textContent='點右邊的句子，也可以一句一句看'}
+
+/* ---------- 互動一：五官感受小偵探 ---------- */
+const CLUES=[
+  {t:'空氣冷冷的',s:'touch',icon:'❄️'},
+  {t:'火車搖搖晃晃',s:'touch',icon:'🚆'},
+  {t:'陽光暖暖的',s:'touch',icon:'☀️'},
+  {t:'海的味道',s:'smell',icon:'🌊'},
+  {t:'海浪的聲音',s:'hear',icon:'🔊'},
+  {t:'清涼的海水',s:'touch',icon:'💧'}
+];
+const SENSES=[
+  {k:'touch',name:'觸覺',sub:'身體感覺到、摸到',ico:'✋',c:'#E8762A'},
+  {k:'hear',name:'聽覺',sub:'用耳朵聽到',ico:'👂',c:'#2580C4'},
+  {k:'smell',name:'嗅覺',sub:'用鼻子聞到',ico:'👃',c:'#2E9B50'}
+];
+let detSel=null,detDone=new Set(),detOrder=[0,3,1,4,2,5];
+function buildPal(shuf){
+  detSel=null;detDone=new Set();
+  if(shuf)detOrder=[0,1,2,3,4,5].sort(()=>Math.random()-.5);
+  $('#pal').innerHTML='<h4>🔎 五官感受小偵探</h4>'
+    +'<div class="q">先點左邊的<b>旅行線索</b>，再點右邊是用哪一種感覺（<b>觸覺、聽覺、嗅覺</b>）感受到的！</div>'
+    +'<div class="detgrid"><div class="cluecol" id="clueCol"></div><div class="sensecol" id="senseCol"></div></div>'
+    +'<div class="palfb" id="palFb">點左邊一個線索，幫主角一起感受這趟旅行吧！</div>';
+  detOrder.forEach(i=>{
+    const c=CLUES[i],b=document.createElement('button');b.className='clue';b.dataset.i=i;
+    b.innerHTML='<span>'+c.icon+'</span><span>'+c.t+'</span>';
+    b.onclick=()=>pickClue(i,b);$('#clueCol').appendChild(b);
+  });
+  SENSES.forEach(s=>{
+    const b=document.createElement('button');b.className='sense';b.dataset.s=s.k;b.style.setProperty('--c',s.c);
+    b.innerHTML='<span class="ico">'+s.ico+'</span><span><b>'+s.name+'</b><small>'+s.sub+'</small><div class="tags" id="tags-'+s.k+'"></div></span>';
+    b.onclick=()=>pickSense(s.k,b);$('#senseCol').appendChild(b);
+  });
+}
+function pickClue(i,b){
+  if(detDone.has(i))return;
+  $$('#clueCol .clue').forEach(x=>x.classList.remove('sel'));
+  detSel=i;b.classList.add('sel');P('pick');
+  $('#palFb').textContent='選好了「'+CLUES[i].t+'」，這是哪一種感覺呢？';
+}
+function pickSense(sk,b){
+  if(detSel===null){$('#palFb').textContent='先點左邊的旅行線索喔！';P('no',{v:.6});return;}
+  const c=CLUES[detSel],cb=$('#clueCol .clue[data-i="'+detSel+'"]');
+  if(c.s===sk){
+    detDone.add(detSel);cb.classList.remove('sel');cb.classList.add('ok');cb.disabled=true;detSel=null;
+    const tag=document.createElement('span');tag.className='tag';tag.textContent=c.t;$('#tags-'+sk).appendChild(tag);
+    P('ok');
+    const sn=SENSES.find(x=>x.k===sk).name;
+    if(detDone.size===CLUES.length){$('#palFb').textContent='🎉 太厲害了！就算看不見，也能用觸覺、聽覺和嗅覺感受到大海的美好！';P('birthday');speak('太厲害了！你找到全部的五官線索了！');}
+    else{$('#palFb').textContent='答對了！「'+c.t+'」是'+sn+'！';speak(c.t+'，是'+sn);}
+  }else{
+    P('no');b.classList.add('bad');cb.classList.add('bad');setTimeout(()=>{b.classList.remove('bad');cb.classList.remove('bad')},480);
+    $('#palFb').textContent='再想想看喔！「'+c.t+'」是用耳朵聽、鼻子聞，還是身體感覺到的呢？';
+  }
+}
+function palAgain(){buildPal(true);P('pop');}
+
+/* ---------- 互動二：「……好像……」比喻造句練習 ---------- */
+const SB_A=[
+  {t:'火車',c:'#2580C4'},{t:'白雲',c:'#7D8CC4'},{t:'陽光',c:'#E8961E'},{t:'海浪',c:'#2E9B88'}
+];
+const SB_D=[
+  {t:'搖搖晃晃的',c:'#E8762A'},{t:'白白軟軟的',c:'#E8762A'},{t:'金黃暖暖的',c:'#E8762A'},{t:'嘩啦嘩啦的',c:'#E8762A'}
+];
+const SB_M=[
+  {t:'坐在搖籃裡',c:'#8E5AB8'},{t:'蓬鬆的棉花糖',c:'#8E5AB8'},{t:'金色的被子',c:'#8E5AB8'},{t:'在輕輕唱歌',c:'#8E5AB8'}
+];
+let sb={a:'',d:'',m:''};
+const sbReady=()=>sb.a&&sb.d&&sb.m;
+const sbSentence=()=>sb.a+sb.d+'，好像'+sb.m+'。';
+
+function leftArt(a){
+  if(a==='火車') return '<rect x="18" y="88" width="144" height="58" rx="14" fill="#3B82B8"/><rect x="30" y="98" width="44" height="24" rx="5" fill="#FFF3D6"/><rect x="86" y="98" width="44" height="24" rx="5" fill="#FFF3D6"/><circle cx="48" cy="152" r="11" fill="#444"/><circle cx="132" cy="152" r="11" fill="#444"/>';
+  if(a==='白雲') return '<g fill="#FFFFFF" stroke="#B6CBE0" stroke-width="3"><ellipse cx="90" cy="128" rx="58" ry="22"/><circle cx="66" cy="112" r="24"/><circle cx="100" cy="104" r="28"/><circle cx="128" cy="118" r="20"/></g>';
+  if(a==='陽光') return '<circle cx="90" cy="118" r="38" fill="#FFD14D" stroke="#F59E2D" stroke-width="4"/>'+Array.from({length:8},(_,i)=>'<line x1="90" y1="64" x2="90" y2="48" stroke="#F59E2D" stroke-width="5" stroke-linecap="round" transform="rotate('+(i*45)+' 90 118)"/>').join('');
+  return '<path d="M18,142 Q50,104 88,132 T162,126 L162,164 L18,164Z" fill="#3BA8DE"/><path d="M18,142 Q50,104 88,132 T162,126" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round"/>';
+}
+function rightArt(m){
+  if(m==='坐在搖籃裡') return '<path d="M262,130 Q332,188 402,130" stroke="#C98744" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M280,104 L384,104 L370,148 L294,148Z" fill="#F8D9A8" stroke="#C98744" stroke-width="4"/><circle cx="332" cy="96" r="18" fill="#FDE0C6"/>';
+  if(m==='蓬鬆的棉花糖') return '<line x1="332" y1="138" x2="332" y2="184" stroke="#B5895A" stroke-width="6" stroke-linecap="round"/><circle cx="332" cy="106" r="36" fill="#FFD6E5" stroke="#F29DBB" stroke-width="3"/><circle cx="312" cy="96" r="22" fill="#FFE8F0"/><circle cx="350" cy="100" r="20" fill="#FFE8F0"/>';
+  if(m==='金色的被子') return '<rect x="272" y="96" width="120" height="68" rx="14" fill="#FFD966" stroke="#E8A33A" stroke-width="4"/><path d="M282,120 L382,120 M282,142 L382,142" stroke="#FFF4C2" stroke-width="4" stroke-linecap="round"/>';
+  return '<text x="332" y="136" text-anchor="middle" font-size="68" fill="#E8762A">🎵</text><text x="292" y="96" text-anchor="middle" font-size="38" fill="#2580C4">🎶</text>';
+}
+function sbPicture(){
+  return '<svg class="full" viewBox="0 0 440 260">'
+    +'<rect width="440" height="260" fill="#EEF7FC"/>'
+    +'<rect x="12" y="28" width="166" height="175" rx="18" fill="#FFFFFF" opacity=".88"/>'
+    +'<rect x="262" y="28" width="166" height="175" rx="18" fill="#FFF8E8" opacity=".92"/>'
+    +leftArt(sb.a)
+    +'<circle cx="220" cy="116" r="32" fill="#E8762A"/><text x="220" y="125" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">好像</text>'
+    +rightArt(sb.m)
+  +'</svg>';
+}
+function buildSB(){
+  $('#sbl').innerHTML='<h4>✏️ 造句練習：……好像……</h4>'
+    +'<div class="slot"><h5>1. 選一個事物</h5><div class="chips" data-k="a">'+SB_A.map(x=>'<button style="--c:'+x.c+'" data-v="'+x.t+'">'+x.t+'</button>').join('')+'</div></div>'
+    +'<div class="slot"><h5>2. 選它的樣子</h5><div class="chips" data-k="d">'+SB_D.map(x=>'<button style="--c:'+x.c+'" data-v="'+x.t+'">'+x.t+'</button>').join('')+'</div></div>'
+    +'<div class="slot"><h5>3. 好像什麼？</h5><div class="chips" data-k="m">'+SB_M.map(x=>'<button style="--c:'+x.c+'" data-v="'+x.t+'">'+x.t+'</button>').join('')+'</div></div>'
+    +'<div class="sentout" id="sbOut"></div>';
+  $$('#sbl .chips button').forEach(b=>b.onclick=()=>{const k=b.parentElement.dataset.k;sb[k]=b.dataset.v;P('pick');renderSB();});
+  $('#sbr').innerHTML='<h4>🖼️ 想像比喻圖</h4><div class="sbart" id="sbArt"></div>';
+  renderSB();
+}
+function renderSB(){
+  $$('#sbl .chips').forEach(ch=>{const k=ch.dataset.k;ch.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===sb[k]))});
+  const B=(x,ph,c)=>'<span class="blk" style="--c:'+c+'">'+(x||ph)+'</span>';
+  const ac=(SB_A.find(x=>x.t===sb.a)||{}).c||'#2580C4';
+  $('#sbOut').innerHTML=B(sb.a,'事物',ac)+B(sb.d,'樣子','#E8762A')+'<span>，好像</span>'+B(sb.m,'什麼','#8E5AB8')+'<span>。</span>';
+  const art=$('#sbArt');const key=sbReady()?sbSentence():'demo';
+  if(art.dataset.key===key)return;art.dataset.key=key;
+  if(sbReady()){art.innerHTML='<div class="pic pop">'+sbPicture()+'<div class="cap">'+sbSentence()+'</div></div>';P('ok',{v:.6});}
+  else art.innerHTML='<div class="pic" style="display:grid;place-items:center;font-size:2.5vh;color:#5F6E5A;text-align:center;padding:1vh">選好「事物」、「樣子」和「好像什麼」，<br>就能看到你的比喻圖喔！✨</div>';
+}
+function resetSB(){sb={a:'',d:'',m:''};renderSB();}
+function saySB(){if(sbReady())speak(sbSentence());else speak('先選好事物、樣子和比喻，再念句子喔');}
+
+/* ---------- 頁面與分頁 ---------- */
+const S=[
+  {st:0,sc:'poem',tag:'第一段',no:'眼前一片黑'},
+  {st:1,sc:'poem',tag:'第二段',no:'毛毛雨出發'},
+  {st:2,sc:'poem',tag:'第三段',no:'搭火車像搖籃'},
+  {st:3,sc:'poem',tag:'第四段',no:'神祕的禮物'},
+  {st:4,sc:'poem',tag:'第五段',no:'聞到海的味道'},
+  {st:5,sc:'poem',tag:'第六段',no:'寶貝生日快樂'},
+  {sc:'pal',tag:'五官小偵探',no:'感官分類',guide:['眼睛看不見，','還是能感覺冷暖、','聞到海的味道、','聽到海浪的聲音！','幫線索找家吧！'],enter(){buildPal(false)},acts:[['🔄 重新開始',palAgain]]},
+  {sc:'sb',tag:'句子練習',no:'……好像……',guide:['火車搖搖晃晃的，','好像坐在搖籃裡。','用「好像」來','寫一個可愛的比喻吧！'],enter(){buildSB()},acts:[['🔊 念我的句子',saySB],['🧹 清空重寫',resetSB]]}
+];
+const TABS=[['看不見',0,1],['毛毛雨',1,2],['搭火車',2,3],['神祕禮物',3,4],['海的聲音',4,5],['生日快樂',5,6],['五官小偵探',6],['……好像……',7]];
+TABS.forEach(([n,i,num],k)=>{if(k===6)$('#tabs').insertAdjacentHTML('beforeend','<span class="sep">｜</span>');else if(k>0&&k<6)$('#tabs').insertAdjacentHTML('beforeend','<span class="sep">›</span>');
+  const b=document.createElement('button');b.innerHTML=(num?'<i>'+num+'</i>':'')+n;b.onclick=()=>go(i);b.dataset.i=i;$('#tabs').appendChild(b)});
+
+let cur=0,firstGo=true;
+function lineHTML(t){return t.replace(/\[\[(.+?)\]\]/g,(m,w)=>{const [show,key]=w.includes('|')?w.split('|'):[w,w];return '<span class="v" role="button" tabindex="0" data-w="'+key+'">'+show+'</span>'})}
+const sfxBtn=document.createElement('button');sfxBtn.id='sfxBtn';sfxBtn.type='button';sfxBtn.title='音效開關（預設開）';
+sfxBtn.onclick=()=>{SFX.set(!SFX.on);if(SFX.on)SFX.play('pop')};
+
+function go(i){
+  stopAll();SFX.stopAll();const prev=cur;cur=Math.max(0,Math.min(S.length-1,i));const st=S[cur];
+  if(!firstGo&&prev!==cur)P('page',{v:.6});firstGo=false;
+  $$('.scene').forEach(s=>s.classList.toggle('on',s.id==='sc-'+st.sc));
+  $('#ptag').textContent=st.tag;$('#pno').textContent=st.no;
+  const isT=st.st!==undefined;const lines=isT?ST[st.st].lines:st.guide;
+  const t=$('#txt');t.classList.toggle('guide',!isT);t.classList.toggle('long',isT&&!!ST[st.st].long);
+  t.innerHTML=lines.map((l,k)=>'<span class="ln" data-k="'+k+'" '+(isT?'tabindex="0"':'')+'>'+lineHTML(l)+'</span>').join('');
+  t.querySelectorAll('.v').forEach(v=>{v.onclick=e=>{e.stopPropagation();showVocab(v.dataset.w)};v.onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();showVocab(v.dataset.w)}}});
+  if(isT){t.querySelectorAll('.ln').forEach(l=>{l.onclick=()=>{autoOn=false;playLine(+l.dataset.k)};l.onkeydown=e=>{if(e.key==='Enter')l.onclick()}});lineIdx=-1;stateTo(st.st,-1);}
+  t.scrollTop=0;t.scrollLeft=0;
+  const A=$('#acts');A.innerHTML='';
+  const acts=isT?[['▶ 下一句',nextLine,1],['🎬 整段自動播',autoPlay],['🔁 從頭來',restart]]:(st.acts||[]);
+  acts.forEach(([l,f,m])=>{const b=document.createElement('button');b.textContent=l;if(m)b.className='main';b.onclick=f;A.appendChild(b)});
+  if(isT)A.insertAdjacentHTML('beforeend','<span class="hint" id="lineNo">點右邊的句子，也可以一句一句看</span>');
+  A.appendChild(sfxBtn);SFX.set(SFX.on);
+  let active=0;TABS.forEach(([n,ti])=>{if(cur>=ti)active=ti});
+  $$('#tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.i===active));
+  $('#prev').disabled=cur===0;$('#next').disabled=cur===S.length-1;
+  st.enter&&st.enter();
+}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#say').onclick=()=>{const st=S[cur];const lines=st.st!==undefined?ST[st.st].lines:st.guide;speak(lines.map(clean).join(''))};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,.v,.ln'))return;if(e.key===' '&&S[cur].st!==undefined){e.preventDefault();nextLine()}if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);});
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+go(0);
+</script>
+</body>
+</html>

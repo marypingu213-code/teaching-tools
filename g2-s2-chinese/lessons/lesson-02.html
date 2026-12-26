@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>二下第二課 勇敢超人｜課文動起來</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kai:"LXGW WenKai TC","BiauKai","DFKai-SB","標楷體","Kaiti TC","Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;
+  --bg:#F3EEE3; --panel:#FFFFFF; --ink:#2B2A24; --soft:#6E6A5C;
+  --orange:#E8762A; --gold:#E8A33A; --pink:#E86A8A;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#1E1D1A; --panel:#2A2925; --ink:#F3EEE3; --soft:#C2BCAE; color-scheme:dark; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--kai);background:var(--bg);color:var(--ink);display:grid;grid-template-rows:auto 1fr;overflow:hidden;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{display:flex;align-items:center;gap:1.2vw;padding:1vh 1.6vw .8vh;flex-wrap:wrap}
+h1{margin:0;font-size:4.4vh;color:var(--orange);letter-spacing:.12em;white-space:nowrap}
+h1 small{font-size:.5em;color:var(--soft);letter-spacing:.05em;margin-right:.4em}
+nav{display:flex;gap:.25vw;flex-wrap:wrap;align-items:center}
+nav button{font:inherit;font-size:2.4vh;padding:.5vh .7vw;border-radius:10px;border:2px solid transparent;background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:.3em}
+nav button i{font-style:normal;display:inline-grid;place-items:center;width:2.7vh;height:2.7vh;border-radius:50%;background:var(--orange);color:#fff;font-size:1.7vh}
+nav button.on{background:var(--panel);border-color:var(--orange);color:var(--orange);font-weight:700}
+nav .sep{color:var(--soft)}
+main{display:grid;grid-template-columns:1fr 46vh;gap:1.2vw;padding:0 1.6vw 1.4vh;min-height:0}
+.stagewrap{display:grid;grid-template-rows:1fr auto;gap:1vh;min-height:0}
+.stage{position:relative;border-radius:20px;overflow:hidden;background:#CFE9F7;min-height:0}
+#ov{position:absolute;inset:0;pointer-events:none;z-index:7}
+.acts{display:flex;flex-wrap:wrap;gap:.7vw;min-height:6vh;align-items:center}
+.acts button{font:inherit;font-size:2.6vh;padding:.9vh 1.2vw;border-radius:999px;border:3px solid var(--orange);background:var(--panel);color:var(--ink);cursor:pointer}
+.acts button:hover{background:var(--orange);color:#fff}
+.acts button.main{background:var(--orange);color:#fff;font-weight:700}
+.acts .hint{font-size:2.3vh;color:var(--soft)}
+#sfxBtn{font-size:2.2vh;border-color:var(--gold);padding:.6vh 1vw;margin-left:auto}
+#sfxBtn[aria-pressed="false"]{border-color:#9AA6B5;color:var(--soft);text-decoration:line-through}
+button:focus-visible,.v:focus-visible,.ln:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+aside{background:var(--panel);border-radius:20px;padding:1.6vh 1.4vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);gap:1vh;min-height:0}
+.ptitle{display:flex;justify-content:space-between;align-items:center;font-size:2.6vh;color:var(--soft)}
+.ptitle b{color:var(--orange);font-size:1.15em}
+.txt{writing-mode:vertical-rl;font-size:4.2vh;line-height:1.72;letter-spacing:.06em;width:100%;height:100%;min-height:0;overflow:auto;display:block}
+.ln{cursor:pointer;border-radius:8px;transition:background .3s;padding:.1em 0}
+.ln:hover{background:rgba(0,0,0,.05)}
+.ln.on{background:#FFE7A8;color:#22301F}
+.ln.done{color:var(--soft)}
+.guide .ln{cursor:default;display:block;font-size:.88em}
+.v{border:2px solid var(--gold);border-radius:6px;cursor:pointer;color:#1F6FA0;padding:.06em 0}
+@media (prefers-color-scheme: dark){ .v{color:#86C9F0} .ln.on .v{color:#1F6FA0} }
+.pnav{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:.8vh}
+.pnav button{font:inherit;font-size:2.6vh;padding:1vh 0;border-radius:12px;border:2px solid var(--soft);background:transparent;color:var(--ink);cursor:pointer}
+.pnav .say{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.pnav button:disabled{opacity:.35}
+#pop{position:fixed;left:3vw;bottom:13vh;max-width:48vw;background:#fff;color:#22301F;border:4px solid var(--gold);border-radius:16px;padding:1.4vh 1.6vw;font-size:3.2vh;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;z-index:20}
+#pop.on{display:block;animation:pop .3s}
+#pop h3{margin:0 0 .4vh;color:#C8622A;font-size:1.3em}
+#pop .row{display:flex;gap:1vw;margin-top:.8vh}
+#pop button{font:inherit;font-size:.85em;border-radius:10px;border:2px solid #C8622A;background:#fff;color:#C8622A;padding:.3vh 1vw;cursor:pointer}
+
+.badge{position:absolute;background:#fff;color:#22301F;border:4px solid var(--orange);border-radius:14px;padding:.6vh 1.2vw;font-size:3.1vh;font-weight:700;animation:pop .45s cubic-bezier(.3,1.6,.6,1);white-space:nowrap;z-index:8}
+.badge.gold{border-color:var(--gold)}.badge.green{border-color:#2E8B57}.badge.blue{border-color:#2E6FB3}.badge.red{border-color:#D8452F}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ===== 繪本場景：只動 transform / opacity，交給 GPU 合成 ===== */
+.scene{position:absolute;inset:0;display:block!important;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s .55s}
+.scene.on{opacity:1;visibility:visible;transition:opacity .55s ease,visibility 0s}
+.scene:not(.on) *{animation-play-state:paused!important}
+.fit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--k,1));transform-origin:50% 50%}
+#Wfit{width:1000px;height:560px}
+#W{position:relative;width:1000px;height:560px;overflow:visible;pointer-events:none;contain:layout style}
+#W svg{overflow:visible;display:block}
+.abs{position:absolute}
+.pt{position:absolute;inset:0}
+.pt>svg{position:absolute;inset:0;width:100%;height:100%}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .85s ease,visibility 0s .85s}
+#W.p1 #sc1,#W.p2 #sc2,#W.p3 #sc3,#W.p4 #sc4{opacity:1;visibility:visible;transition:opacity .85s ease,visibility 0s}
+#W:not(.p1) #sc1 *,#W:not(.p2) #sc2 *,#W:not(.p3) #sc3 *,#W:not(.p4) #sc4 *{animation-play-state:paused!important}
+.sky{position:absolute;inset:-600px -900px}
+.sc::after{content:"";position:absolute;left:-900px;right:-900px;top:100%;height:600px;background:var(--bot,#8ED36A)}
+#sc1{--bot:#86CC65}#sc2{--bot:#E3C79E}#sc3{--bot:#E7D4B5}#sc4{--bot:#86CC65}
+
+/* idle loops */
+.cloud{animation:cloudGo linear infinite}
+@keyframes cloudGo{from{transform:translateX(0)}to{transform:translateX(-1750px)}}
+.blink{animation:blink 4.4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.breathe{animation:breathe 3.2s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1,1)}to{transform:scale(1.015,1.03)}}
+.bob{animation:bob 2.4s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+.sway{transform-origin:50% 100%;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.tw{animation:twinkle 2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.55)}}
+.spin{animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 角色共用 */
+.ch{position:absolute}
+.ch .armL,.ch .armR,.ch .head,.ch .body{transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.ch .face-alt{opacity:0;transition:opacity .4s}
+
+/* ---------- 第一段：院子玩球與花盆破了 ---------- */
+#sc1 .sky{background:linear-gradient(#85CAF0 0%,#C8ECFA 55%,#E6F7DF 100%)}
+#s1-qiqi{left:220px;top:270px;width:128px;height:200px;transition:transform .7s cubic-bezier(.3,1.2,.4,1)}
+#s1-bro{left:540px;top:308px;width:106px;height:166px;transition:transform .7s cubic-bezier(.3,1.2,.4,1)}
+#s1-ball{left:360px;top:305px;width:54px;height:54px;opacity:0;transition:opacity .4s}
+#W.p1.a0 #s1-ball{opacity:1;animation:ballToss 1.7s ease-in-out infinite}
+@keyframes ballToss{
+  0%,100%{transform:translate(0,10px) rotate(0)}
+  25%{transform:translate(85px,-68px) rotate(120deg)}
+  50%{transform:translate(168px,24px) rotate(240deg)}
+  75%{transform:translate(85px,-64px) rotate(360deg)}
+}
+#W.p1.a1 #s1-ball{opacity:1;animation:none;transform:translate(-55px,-38px) scale(1.06)}
+#W.p1.a1 #s1-qiqi{transform:translateY(-12px)}
+#W.p1.a1 #s1-qiqi .armL{transform:rotate(-125deg)}
+#W.p1.a1 #s1-qiqi .armR{transform:rotate(125deg)}
+#s1-proud{left:175px;top:210px;opacity:0;transform:scale(.6);transition:opacity .5s,transform .6s cubic-bezier(.3,1.5,.5,1)}
+#W.p1.a1:not(.a2) #s1-proud{opacity:1;transform:scale(1)}
+
+#W.p1.a2 #s1-ball{opacity:1;animation:ballOver 1.35s cubic-bezier(.28,.65,.45,1) forwards}
+@keyframes ballOver{
+  0%{transform:translate(168px,24px) rotate(0)}
+  35%{transform:translate(-30px,-155px) rotate(200deg)}
+  68%{transform:translate(180px,-175px) rotate(420deg)}
+  100%{transform:translate(422px,-42px) rotate(620deg)}
+}
+#W.p1.a2 #s1-qiqi .armL{transform:rotate(-155deg)}
+#W.p1.a2 #s1-qiqi .armR{transform:rotate(155deg)}
+#W.p1.a2 #s1-qiqi{transform:translateY(-18px)}
+#W.p1.a2 #s1-qiqi .m-happy{opacity:0}
+#W.p1.a2 #s1-qiqi .m-oh{opacity:1}
+
+#s1-pot-ok{left:748px;top:258px;width:130px;height:180px;transition:opacity .25s}
+#s1-pot-brk{left:705px;top:250px;width:220px;height:210px;opacity:0;transition:opacity .25s}
+#W.p1.a3 #s1-pot-ok{opacity:0}
+#W.p1.a3 #s1-pot-brk{opacity:1}
+#W.p1.a3 #s1-ball{opacity:1;animation:none;transform:translate(445px,88px) rotate(720deg)}
+#W.p1.a3 .shard1{animation:sh1 .75s cubic-bezier(.2,.8,.3,1) both}
+#W.p1.a3 .shard2{animation:sh2 .75s cubic-bezier(.2,.8,.3,1) both}
+#W.p1.a3 .shard3{animation:sh3 .75s cubic-bezier(.2,.8,.3,1) both}
+#W.p1.a3 .flower-fall{animation:flFall .8s ease-out both}
+#W.p1.a3 .boom{animation:boomPop .75s ease-out both}
+@keyframes sh1{from{transform:translate(0,0) rotate(0)}to{transform:translate(-52px,62px) rotate(-42deg)}}
+@keyframes sh2{from{transform:translate(0,0) rotate(0)}to{transform:translate(56px,68px) rotate(48deg)}}
+@keyframes sh3{from{transform:translate(0,0) rotate(0)}to{transform:translate(-8px,76px) rotate(22deg)}}
+@keyframes flFall{from{transform:translate(0,0) rotate(0)}to{transform:translate(22px,60px) rotate(72deg)}}
+@keyframes boomPop{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.18)}100%{opacity:0;transform:scale(1.5)}}
+#W.p1.a3 #s1-qiqi{transform:translateY(0)}
+#W.p1.a3 #s1-qiqi .armL{transform:rotate(-25deg)}
+#W.p1.a3 #s1-qiqi .armR{transform:rotate(25deg)}
+#W.p1.a3 #s1-bro .m-happy{opacity:0}
+#W.p1.a3 #s1-bro .m-oh{opacity:1}
+
+/* ---------- 第二段：悄悄回房間與心裡的石頭 ---------- */
+#sc2 .sky{background:linear-gradient(#F8EFE0 0%,#EFE2CA 100%)}
+#s2-boys{left:0;top:0;width:1000px;height:560px;opacity:0;transform:translateX(-140px);transition:opacity .7s,transform 1.1s cubic-bezier(.3,.8,.3,1)}
+#W.p2.a0 #s2-boys{opacity:1;transform:translateX(0)}
+#s2-qiqi{left:375px;top:290px;width:130px;height:190px;transition:transform .6s}
+#s2-bro{left:545px;top:320px;width:110px;height:160px;transition:transform .6s}
+#W.p2.a0:not(.a1) #s2-qiqi{animation:tiptoe .7s ease-in-out infinite alternate}
+#W.p2.a0:not(.a1) #s2-bro{animation:tiptoe .7s ease-in-out .25s infinite alternate}
+@keyframes tiptoe{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+#W.p2.a1 #s2-qiqi{transform:translateY(14px)}
+#W.p2.a1 #s2-bro{transform:translateY(14px)}
+#s2-tb1,#s2-tb2{position:absolute;opacity:0;transform:scale(.6);transition:opacity .6s,transform .7s cubic-bezier(.3,1.4,.5,1)}
+#s2-tb1{left:80px;top:76px;width:290px;height:175px;transform-origin:240px 170px}
+#s2-tb2{left:595px;top:76px;width:305px;height:175px;transform-origin:40px 170px}
+#W.p2.a1 #s2-tb1{opacity:1;transform:scale(1)}
+#W.p2.a2 #s2-tb2{opacity:1;transform:scale(1)}
+#s2-rock{left:382px;top:338px;width:118px;height:96px;opacity:0;transform:translateY(-95px) scale(.7);transition:opacity .5s,transform .85s cubic-bezier(.25,1.25,.4,1)}
+#W.p2.a3 #s2-rock{opacity:1;transform:translateY(0) scale(1)}
+#W.p2.a3 #s2-qiqi{transform:translateY(22px)}
+#s2-gloom{left:335px;top:255px;width:210px;height:120px;opacity:0;transition:opacity .7s}
+#W.p2.a3 #s2-gloom{opacity:.85}
+
+/* ---------- 第三段：媽媽回家、鼓起勇氣道歉、石頭消失 ---------- */
+#sc3 .sky{background:linear-gradient(#FDE5C6 0%,#F5D7B2 60%,#EAD0AD 100%)}
+#s3-mom{left:635px;top:210px;width:146px;height:255px;opacity:0;transform:translateX(120px);transition:opacity .8s,transform 1.1s cubic-bezier(.3,.8,.3,1)}
+#W.p3.a0 #s3-mom{opacity:1;transform:translateX(0)}
+#s3-boys{left:120px;top:270px;width:260px;height:210px;transition:transform 1.1s cubic-bezier(.35,.8,.3,1)}
+#W.p3.a1 #s3-boys{transform:translateX(210px)}
+#s3-heart{left:185px;top:215px;width:72px;height:72px;opacity:0;transition:opacity .4s}
+#W.p3.a1:not(.a3) #s3-heart{opacity:1;animation:hbeat .65s ease-in-out infinite}
+@keyframes hbeat{0%,100%{transform:scale(1)}28%{transform:scale(1.28)}50%{transform:scale(.95)}72%{transform:scale(1.18)}}
+#s3-breath{left:450px;top:250px;width:150px;height:110px;opacity:0;transition:opacity .4s}
+#W.p3.a2:not(.a3) #s3-breath{opacity:1;animation:pop .5s}
+#s3-sorry{left:365px;top:142px;width:235px;height:96px;opacity:0;transform:scale(.6);transition:opacity .5s,transform .6s cubic-bezier(.3,1.5,.5,1)}
+#W.p3.a2 #s3-sorry{opacity:1;transform:scale(1)}
+#W.p3.a2 #s3-mom .m-calm{opacity:0}
+#W.p3.a2 #s3-mom .m-smile{opacity:1}
+#s3-rock{left:388px;top:350px;width:94px;height:76px;opacity:.92;transition:opacity .7s,transform .8s ease-out}
+#W.p3.a3 #s3-rock{opacity:0;transform:translateY(-65px) scale(1.45)}
+#s3-glow{left:315px;top:215px;width:250px;height:220px;opacity:0;transform:scale(.5);transition:opacity .7s,transform .9s cubic-bezier(.2,.9,.3,1)}
+#W.p3.a3 #s3-glow{opacity:1;transform:scale(1)}
+#W.p3.a3 #s3-boys .m-sad{opacity:0}
+#W.p3.a3 #s3-boys .m-happy{opacity:1}
+
+/* ---------- 第四段：合力整理與勇敢超人 ---------- */
+#sc4 .sky{background:linear-gradient(#91D2F5 0%,#D5F1FC 55%,#EDF9DF 100%)}
+#s4-clean{left:690px;top:268px;width:185px;height:190px}
+#s4-mess{opacity:1;transition:opacity .9s .4s}
+#s4-neat{opacity:0;transform:scale(.8);transition:opacity .8s .6s,transform .8s .6s cubic-bezier(.3,1.4,.5,1)}
+#W.p4.a0 #s4-mess{opacity:0}
+#W.p4.a0 #s4-neat{opacity:1;transform:scale(1)}
+#s4-qiqi{left:330px;top:255px;width:165px;height:220px;transition:transform .7s}
+#s4-bro{left:545px;top:300px;width:120px;height:175px;transition:transform .7s}
+#s4-broom{transform-origin:42px 12px;transition:opacity .5s}
+#W.p4.a0:not(.a1) #s4-broom{animation:sweep .75s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-16deg)}to{transform:rotate(18deg)}}
+#W.p4.a1 #s4-broom{opacity:0}
+#s4-cape{opacity:0;transform:scale(.3) rotate(-14deg);transform-origin:78px 72px;transition:opacity .6s,transform .8s cubic-bezier(.25,1.4,.4,1)}
+#W.p4.a1 #s4-cape{opacity:1;animation:capeWave 1.4s ease-in-out infinite alternate}
+@keyframes capeWave{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.04) rotate(6deg)}}
+#W.p4.a1 #s4-qiqi{transform:translateY(-14px)}
+#W.p4.a1 #s4-qiqi .armL{transform:rotate(-135deg)}
+#W.p4.a1 #s4-qiqi .armR{transform:rotate(135deg)}
+#W.p4.a1 #s4-bro{animation:cheerHop .9s ease-in-out infinite}
+@keyframes cheerHop{0%,100%{transform:translateY(0)}45%{transform:translateY(-16px)}}
+#s4-rays{left:235px;top:110px;width:360px;height:360px;opacity:0;transform:scale(.5);transition:opacity .8s,transform .9s}
+#W.p4.a1 #s4-rays{opacity:.7;transform:scale(1)}
+#s4-cheer{left:505px;top:145px;width:290px;height:110px;opacity:0;transform:scale(.5);transition:opacity .5s,transform .65s cubic-bezier(.3,1.5,.5,1)}
+#W.p4.a1 #s4-cheer{opacity:1;transform:scale(1)}
+
+/* ---------- 互動一：心情變變變 ---------- */
+.pal{position:absolute;inset:3%;background:#fff;border-radius:18px;padding:1.8vh 1.8vw;display:flex;flex-direction:column;gap:1.1vh;color:#22301F;overflow:hidden}
+.pal h4{margin:0;font-size:3.2vh;color:var(--orange)}
+.pal .q{font-size:2.4vh;color:#5F6E5A}
+.palgrid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.35fr;gap:1.6vw}
+.pcol{display:grid;grid-template-rows:repeat(4,1fr);gap:1vh;min-height:0}
+.emo{font:inherit;display:flex;align-items:center;gap:1vw;padding:.4vh 1vw;border-radius:16px;border:4px solid #D9D2C0;background:#fff;color:#22301F;cursor:pointer;font-size:3.2vh;font-weight:700;text-align:left}
+.emo .face{width:6vh;height:6vh;flex:none}
+.emo.sel{border-color:var(--orange);background:#FFF1E4;transform:scale(1.02)}
+.emo.ok{border-color:#3E9B57;background:#E8F6EA}
+.emo.bad{animation:shakeX .45s}
+.card{font:inherit;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.9vw;padding:.4vh 1vw;border-radius:16px;border:4px solid var(--c);background:#fff;color:#22301F;cursor:pointer;text-align:left}
+.card .pic{width:10.5vh;height:7vh;border-radius:10px;overflow:hidden;background:#eef}
+.card .pic svg{width:100%;height:100%;display:block}
+.card b{font-size:2.7vh;color:var(--c);display:block}
+.card small{font-size:2.1vh;color:#5F6E5A}
+.card.ok{background:color-mix(in srgb,var(--c) 16%,#fff)}
+.card.bad{animation:shakeX .45s}
+.card:disabled,.emo:disabled{cursor:default}
+@keyframes shakeX{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.palfb{min-height:4.4vh;font-size:2.8vh;font-weight:700;color:#C8622A}
+
+/* ---------- 互動二：假如……就…… 造句練習 ---------- */
+.sb{position:absolute;inset:3%;display:grid;grid-template-columns:1.08fr 1fr;gap:1.4vw;color:#22301F}
+.sbl,.sbr{background:#fff;border-radius:18px;padding:1.4vh 1.2vw;display:flex;flex-direction:column;gap:.8vh;min-height:0;overflow:hidden}
+.slot h5{margin:.25vh 0;font-size:2.3vh;color:#5F6E5A}
+.chips{display:flex;flex-wrap:wrap;gap:.55vh}
+.chips button{font:inherit;font-size:2.35vh;padding:.3vh .8vw;border-radius:999px;border:3px solid var(--c);background:#fff;color:#22301F;cursor:pointer}
+.chips button.on{background:var(--c);color:#fff}
+.sentout{display:flex;flex-wrap:wrap;align-items:center;gap:.35vw;font-size:2.6vh;font-weight:700;margin-top:auto;background:#FFF8EE;border-radius:12px;padding:.65vh .7vw;line-height:1.45}
+.sentout .blk{border:3px solid var(--c);border-radius:10px;padding:.08vh .45vw;min-width:2em;text-align:center;color:var(--c)}
+.sbart{flex:1;min-height:0;position:relative;border-radius:14px;overflow:hidden;background:#EEF6EC}
+.sbart .pic{position:absolute;inset:0;transition:opacity .5s}
+.sbart svg.full{width:100%;height:100%;display:block}
+.sbart .cap{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:2.3vh;font-weight:700;color:#C8622A;background:rgba(255,255,255,.86);padding:.45vh .5vw}
+.sbart .pic.pop{animation:lkpop .65s cubic-bezier(.3,1.45,.5,1) both}
+@keyframes lkpop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+.note{font-size:2.3vh;background:#FFF2D6;border-radius:12px;padding:.55vh .8vw;line-height:1.5}
+
+@media (max-width:820px), (max-aspect-ratio:1/1){
+  body{overflow:auto;display:block}
+  main{grid-template-columns:1fr}
+  .stage{height:58vh}
+  .txt{writing-mode:horizontal-tb;height:auto;font-size:22px}
+  .acts button,.pnav button,nav button{font-size:16px}
+  h1{font-size:26px}
+  .palgrid{grid-template-columns:1fr 1.25fr}
+  .emo{font-size:18px}.card b{font-size:17px}.card small{font-size:14px}
+  .sb{display:flex;flex-direction:column;overflow:auto}
+  .sbl,.sbr{flex:0 0 auto}
+  .sbl{overflow:visible;height:auto;min-height:min-content}
+  .sbr{min-height:46vh}
+  .sbart{min-height:36vh}
+  .sentout{margin-top:.4vh;font-size:18px}
+  .chips button{font-size:16px}
+}
+@media (prefers-reduced-motion: reduce){
+  #W *,.badge,#pop.on,.sbart .pic.pop,.emo.bad,.card.bad{animation:none!important}
+  #W *{transition-duration:.35s!important;transition-delay:0s!important}
+}
+
+a.hall-back{position:fixed;z-index:40;top:0;right:0;font-family:var(--kai);font-size:1.7vh;line-height:1.2;padding:.45vh .8vw;white-space:nowrap;background:var(--panel);color:var(--soft);text-decoration:none;border:1px solid var(--soft);border-top:0;border-right:0;border-bottom-left-radius:12px}
+a.hall-back:hover,a.hall-back:focus-visible{color:var(--ink)}
+</style>
+<script src="../../js/zh-tw-voice.js"></script>
+</head>
+<body>
+<a class="hall-back" href="../">← 回課文大廳</a>
+<header>
+  <h1><small>二下第二課</small>勇敢超人</h1>
+  <nav id="tabs"></nav>
+</header>
+
+<main>
+  <div class="stagewrap">
+    <div class="stage" id="stage">
+      <div class="scene" id="sc-story"><div class="fit" id="Wfit"><div id="W"></div></div></div>
+      <div class="scene html" id="sc-emo"><div class="pal" id="pal"></div></div>
+      <div class="scene html" id="sc-sb"><div class="sb"><div class="sbl" id="sbl"></div><div class="sbr" id="sbr"></div></div></div>
+      <div id="ov"></div>
+    </div>
+    <div class="acts" id="acts"></div>
+  </div>
+
+  <aside>
+    <div class="ptitle"><span id="ptag"></span><b id="pno"></b></div>
+    <div class="txt" id="txt"></div>
+    <div class="pnav">
+      <button id="prev">◀ 上一頁</button>
+      <button id="say" class="say">🔊 念給我聽</button>
+      <button id="next">下一頁 ▶</button>
+    </div>
+  </aside>
+</main>
+
+<div id="pop"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+let timers=[];let autoOn=false;
+function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t;}
+function stopAll(){timers.forEach(clearTimeout);timers=[];autoOn=false;try{speechSynthesis.cancel()}catch(e){};$('#ov').innerHTML='';$('#pop').classList.remove('on');}
+function ov(html,style,cls='badge'){const d=document.createElement('div');d.className=cls;d.innerHTML=html;Object.assign(d.style,style||{});$('#ov').appendChild(d);return d;}
+function say1(html,cls=''){$('#ov').querySelectorAll('.badge').forEach(b=>b.remove());return ov(html,{left:'3%',top:'4%'},'badge '+cls)}
+const clean=t=>t.replace(/\[\[([^|\]]+)(?:\|[^\]]+)?\]\]/g,'$1');
+
+/* 語音：優先用網站共用的台灣國語語音；單獨開啟時改用瀏覽器內建 zh-TW 語音 */
+function speak(text,onend){
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(clean(text));u.lang='zh-TW';u.rate=.78;u.pitch=1.05;
+    if(onend){u.onend=onend;u.onerror=onend;}
+    if(typeof window.zhTwSpeak==='function')window.zhTwSpeak(u);
+    else{const v=(speechSynthesis.getVoices()||[]).find(v=>/zh[-_]TW/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u);}
+  }catch(e){onend&&setTimeout(onend,1500)}
+}
+function fitTo(elm,w,h){const p=elm.parentElement;const f=()=>{const r=p.getBoundingClientRect();if(!r.width||!r.height)return;const k=Math.min(r.width/w,r.height/h);elm.style.setProperty('--k',k.toFixed(4))};new ResizeObserver(f).observe(p);f();}
+
+/* ===== 音效（Web Audio 合成，不需外部檔案，離線可用） ===== */
+const SFX=(()=>{
+  const KEY='teaching-tools-g2-s2-02-sfx';
+  let ctx=null,master=null,on=true,duckUntil=0;
+  try{on=localStorage.getItem(KEY)!=='0'}catch(e){}
+  const log=[],live=new Set();
+  const NB=c=>{if(c._nb)return c._nb;const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return c._nb=b};
+  function env(c,o,t,{a=.005,d=.2,g=.5,hold=0}){const n=c.createGain();n.gain.setValueAtTime(.0001,t);n.gain.exponentialRampToValueAtTime(Math.max(.0002,g),t+a);if(hold)n.gain.setValueAtTime(Math.max(.0002,g),t+a+hold);n.gain.exponentialRampToValueAtTime(.0001,t+a+hold+d);n.connect(o);return n}
+  function tone(c,o,t,{f=440,f2,type='sine',a=.005,d=.2,g=.4,hold=0}){
+    const os=c.createOscillator();os.type=type;os.frequency.setValueAtTime(f,t);if(f2)os.frequency.exponentialRampToValueAtTime(f2,t+a+hold+d);
+    os.connect(env(c,o,t,{a,d,g,hold}));os.start(t);os.stop(t+a+hold+d+.05)}
+  function noise(c,o,t,{type='bandpass',f=1000,f2,q=1,a=.01,d=.2,g=.3,hold=0}){
+    const s=c.createBufferSource();s.buffer=NB(c);s.loop=true;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+a+hold+d);fl.Q.value=q;
+    s.connect(fl);fl.connect(env(c,o,t,{a,d,g,hold}));s.start(t);s.stop(t+a+hold+d+.05)}
+  const bell=(c,o,t,f,g=.28,d=.8)=>{tone(c,o,t,{f,d,g});tone(c,o,t,{f:f*2.01,d:d*.5,g:g*.25})};
+  const xylo=(c,o,t,f,g=.3)=>{tone(c,o,t,{f,type:'sine',a:.003,d:.32,g});tone(c,o,t,{f:f*3.9,d:.08,g:g*.16})};
+  const D={
+    pop:(c,o,t)=>tone(c,o,t,{f:480,f2:900,d:.1,g:.32}),
+    page:(c,o,t)=>noise(c,o,t,{f:520,f2:1650,q:.8,a:.05,d:.22,g:.24}),
+    bounce:(c,o,t)=>{[0,.36,.72].forEach(x=>tone(c,o,t+x,{f:260,f2:520,d:.16,g:.34}))},
+    proud:(c,o,t)=>{[523,659,784,1047].forEach((f,i)=>xylo(c,o,t+i*.09,f,.28))},
+    whoosh:(c,o,t)=>noise(c,o,t,{f:380,f2:2400,q:1.1,a:.12,d:.42,g:.48}),
+    crash:(c,o,t)=>{
+      tone(c,o,t,{f:180,f2:55,type:'triangle',d:.25,g:.6});
+      noise(c,o,t,{type:'bandpass',f:2200,f2:700,q:.9,a:.004,d:.35,g:.65});
+      [1480,1920,1150,2400].forEach((f,i)=>tone(c,o,t+.03+i*.045,{f,f2:f*.7,type:'square',d:.09,g:.12}));
+    },
+    tiptoe:(c,o,t)=>{[0,.22,.44,.66].forEach((x,i)=>xylo(c,o,t+x,i%2?740:622,.2))},
+    sigh:(c,o,t)=>noise(c,o,t,{type:'lowpass',f:900,f2:320,q:.7,a:.18,d:.55,g:.22}),
+    heavy:(c,o,t)=>{tone(c,o,t,{f:135,f2:48,type:'sine',d:.45,g:.7});noise(c,o,t,{type:'lowpass',f:350,f2:100,d:.22,g:.28})},
+    door:(c,o,t)=>{tone(c,o,t,{f:320,f2:240,type:'triangle',d:.14,g:.25});tone(c,o,t+.24,{f:160,f2:90,d:.14,g:.28})},
+    heartbeat:(c,o,t)=>{[0,.52,1.04].forEach(x=>{tone(c,o,t+x,{f:95,f2:55,d:.13,g:.55});tone(c,o,t+x+.17,{f:110,f2:60,d:.12,g:.42})})},
+    breath:(c,o,t)=>noise(c,o,t,{type:'bandpass',f:650,f2:1350,q:.8,a:.35,hold:.25,d:.35,g:.24}),
+    dissolve:(c,o,t)=>{[784,988,1175,1568,2093].forEach((f,i)=>bell(c,o,t+i*.11,f,.24,.85))},
+    sweep:(c,o,t)=>{[0,.36,.72].forEach(x=>noise(c,o,t+x,{type:'bandpass',f:2100,f2:1050,q:.7,a:.05,d:.24,g:.24}))},
+    fanfare:(c,o,t)=>{[[523,0],[659,.14],[784,.28],[1047,.44],[1319,.62]].forEach(([f,x])=>bell(c,o,t+x,f,.26,.9));[523,784,1047].forEach(f=>tone(c,o,t+.44,{f,type:'triangle',d:.9,g:.18}))},
+    chime:(c,o,t)=>{[784,988,1175,1568].forEach((f,i)=>bell(c,o,t+i*.11,f,.22,.8))},
+    ok:(c,o,t)=>{bell(c,o,t,1047,.26,.55);bell(c,o,t+.12,1568,.26,.75)},
+    no:(c,o,t)=>{tone(c,o,t,{f:330,f2:295,type:'triangle',d:.18,g:.22});tone(c,o,t+.18,{f:262,f2:238,type:'triangle',d:.24,g:.22})},
+    pick:(c,o,t)=>xylo(c,o,t,880,.22)
+  };
+  function mk(){
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+    ctx=new AC();const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=6;
+    master=ctx.createGain();master.gain.value=.5;master.connect(comp);comp.connect(ctx.destination);
+    setInterval(()=>{const sp=(window.speechSynthesis&&speechSynthesis.speaking)||performance.now()<duckUntil;master.gain.setTargetAtTime(sp?.12:.5,ctx.currentTime,.06)},100);
+    return ctx;
+  }
+  function unlock(){try{if(!ctx)mk();if(ctx&&ctx.state==='suspended')ctx.resume()}catch(e){}}
+  ['pointerdown','keydown','touchend'].forEach(e=>addEventListener(e,unlock,{capture:true,passive:true}));
+  function play(n,p){p=p||{};const rec={n,t:Math.round(performance.now()),played:false};log.push(rec);if(log.length>500)log.shift();
+    if(!on||!ctx||ctx.state==='closed'||!D[n])return;
+    if(ctx.state==='suspended')ctx.resume();
+    const vg=ctx.createGain();vg.gain.value=p.v==null?1:p.v;vg.connect(master);
+    try{D[n](ctx,vg,ctx.currentTime+.01+(p.delay||0),p);rec.played=true}catch(e){console.error(e)}
+    live.add(vg);setTimeout(()=>{live.delete(vg);try{vg.disconnect()}catch(e){}},((p.dur||2)+2+(p.delay||0))*1000)}
+  function stopAll(){if(!ctx)return;const now=ctx.currentTime;live.forEach(v=>{try{v.gain.cancelScheduledValues(now);v.gain.setTargetAtTime(0,now,.03)}catch(e){}});live.clear()}
+  return {play,stopAll,log,unlock,
+    duck(ms){duckUntil=performance.now()+ms;if(master&&ctx)master.gain.setTargetAtTime(.12,ctx.currentTime,.03)},
+    get on(){return on},
+    set(v){on=!!v;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}if(!on)stopAll();const b=document.getElementById('sfxBtn');if(b){b.setAttribute('aria-pressed',on);b.textContent=on?'🔊 音效 開':'🔇 音效 關'}},
+    get state(){return ctx?ctx.state:'none'}};
+})();
+const P=(n,p)=>SFX.play(n,p);
+</script>
+
+<script>
+/* ===== 繪本場景建置 ===== */
+(()=>{
+  const cloud=(x,y,s,d)=>'<div class="abs cloud" style="left:'+x+'px;top:'+y+'px;animation-duration:'+d+'s"><svg width="'+(160*s)+'" height="'+(66*s)+'" viewBox="0 0 160 66"><g fill="#fff" opacity=".92"><ellipse cx="80" cy="46" rx="64" ry="18"/><circle cx="52" cy="34" r="22"/><circle cx="88" cy="26" r="27"/><circle cx="118" cy="38" r="19"/></g></svg></div>';
+
+  /* 奇奇 SVG（獨立頭、手、臉部表情） */
+  function qiqiSVG({mood='happy',cape=false,broom=false}={}){
+    return '<svg viewBox="0 0 140 210">'
+      +(cape?'<g id="s4-cape"><path d="M52,96 Q14,132 10,186 Q48,176 74,188 Q82,146 86,96Z" fill="#E63946" stroke="#B82532" stroke-width="3"/><polygon points="44,138 48,148 59,148 50,154 53,164 44,158 35,164 38,154 29,148 40,148" fill="#FFD166"/></g>':'')
+      +'<g class="breathe" style="transform-origin:70px 185px">'
+      +'<rect x="48" y="152" width="16" height="36" rx="8" fill="#3B6EA5"/><rect x="74" y="152" width="16" height="36" rx="8" fill="#3B6EA5"/>'
+      +'<ellipse cx="56" cy="191" rx="13" ry="7" fill="#5C4033"/><ellipse cx="82" cy="191" rx="13" ry="7" fill="#5C4033"/>'
+      +'<rect x="44" y="96" width="52" height="60" rx="18" fill="#E8762A"/>'
+      +'<path d="M44,116 H96 M44,134 H96" stroke="#FFD6A5" stroke-width="5"/>'
+      +'<g class="armL" style="transform-origin:46px 108px"><path d="M46,108 Q24,126 26,148" stroke="#E8762A" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="26" cy="150" r="8" fill="#FAD2B4"/></g>'
+      +'<g class="armR" style="transform-origin:94px 108px"><path d="M94,108 Q116,126 114,148" stroke="#E8762A" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="114" cy="150" r="8" fill="#FAD2B4"/>'
+      +(broom?'<g id="s4-broom" transform="translate(114,148)"><line x1="0" y1="-44" x2="22" y2="48" stroke="#A66E38" stroke-width="7" stroke-linecap="round"/><path d="M12,38 L38,34 L46,66 L8,68Z" fill="#E8B954" stroke="#B6832A" stroke-width="2.5"/></g>':'')
+      +'</g>'
+      +'<g class="head" style="transform-origin:70px 88px">'
+      +'<circle cx="70" cy="58" r="36" fill="#FAD2B4"/>'
+      +'<path d="M34,54 Q34,18 70,18 Q106,18 106,54 Q96,36 82,42 Q72,26 56,42 Q44,36 34,54Z" fill="#5A3928"/>'
+      +'<path d="M62,20 L70,8 L76,20" fill="#5A3928"/>'
+      +'<ellipse cx="48" cy="68" rx="7" ry="4" fill="#F4978E" opacity=".6"/><ellipse cx="92" cy="68" rx="7" ry="4" fill="#F4978E" opacity=".6"/>'
+      +'<g class="blink" style="transform-origin:70px 58px"><circle cx="56" cy="58" r="4.5" fill="#2B2A24"/><circle cx="84" cy="58" r="4.5" fill="#2B2A24"/><circle cx="57.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="85.5" cy="56.5" r="1.6" fill="#fff"/></g>'
+      +(mood==='sad'
+        ?'<path d="M48,49 L62,52 M92,49 L78,52" stroke="#5A3928" stroke-width="3" stroke-linecap="round"/><path class="m-sad" d="M60,78 Q70,70 80,78" stroke="#8A4B38" stroke-width="3.2" fill="none" stroke-linecap="round"/><path class="face-alt m-happy" d="M58,73 Q70,86 82,73" stroke="#8A4B38" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+        :'<path class="m-happy" d="M58,73 Q70,86 82,73" stroke="#8A4B38" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle class="face-alt m-oh" cx="70" cy="76" r="7" fill="#D86C58"/>')
+      +'</g></g></svg>';
+  }
+
+  /* 弟弟 SVG */
+  function broSVG({mood='happy',dustpan=false}={}){
+    return '<svg viewBox="0 0 120 185">'
+      +'<g class="breathe" style="transform-origin:60px 165px">'
+      +'<rect x="42" y="132" width="14" height="32" rx="7" fill="#E8B954"/><rect x="64" y="132" width="14" height="32" rx="7" fill="#E8B954"/>'
+      +'<ellipse cx="49" cy="166" rx="11" ry="6" fill="#5C4033"/><ellipse cx="71" cy="166" rx="11" ry="6" fill="#5C4033"/>'
+      +'<rect x="38" y="84" width="44" height="52" rx="16" fill="#3E9B8C"/>'
+      +'<circle cx="60" cy="108" r="8" fill="#FFE082"/>'
+      +'<path d="M40,96 Q22,110 24,130" stroke="#3E9B8C" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="24" cy="132" r="7" fill="#FAD2B4"/>'
+      +'<path d="M80,96 Q98,110 96,130" stroke="#3E9B8C" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="96" cy="132" r="7" fill="#FAD2B4"/>'
+      +(dustpan?'<path d="M92,130 L118,142 L106,158 L84,146Z" fill="#5B9BD5" stroke="#2D6A9F" stroke-width="2.5"/>':'')
+      +'<circle cx="60" cy="52" r="31" fill="#FAD2B4"/>'
+      +'<path d="M29,50 Q29,18 60,18 Q91,18 91,50 Q78,38 60,40 Q42,38 29,50Z" fill="#4A3224"/>'
+      +'<ellipse cx="42" cy="61" rx="6" ry="3.5" fill="#F4978E" opacity=".6"/><ellipse cx="78" cy="61" rx="6" ry="3.5" fill="#F4978E" opacity=".6"/>'
+      +'<g class="blink" style="transform-origin:60px 53px"><circle cx="49" cy="53" r="4" fill="#2B2A24"/><circle cx="71" cy="53" r="4" fill="#2B2A24"/><circle cx="50.2" cy="51.8" r="1.4" fill="#fff"/><circle cx="72.2" cy="51.8" r="1.4" fill="#fff"/></g>'
+      +(mood==='sad'
+        ?'<path class="m-sad" d="M52,69 Q60,63 68,69" stroke="#8A4B38" stroke-width="3" fill="none" stroke-linecap="round"/><path class="face-alt m-happy" d="M50,65 Q60,76 70,65" stroke="#8A4B38" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+        :'<path class="m-happy" d="M50,65 Q60,76 70,65" stroke="#8A4B38" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle class="face-alt m-oh" cx="60" cy="68" r="6" fill="#D86C58"/>')
+      +'</g></svg>';
+  }
+
+  /* 媽媽 SVG */
+  const momSVG='<svg viewBox="0 0 150 260"><g class="breathe" style="transform-origin:75px 240px">'
+    +'<rect x="52" y="198" width="16" height="44" rx="8" fill="#5E6B78"/><rect x="82" y="198" width="16" height="44" rx="8" fill="#5E6B78"/>'
+    +'<ellipse cx="60" cy="244" rx="14" ry="7" fill="#4A3A32"/><ellipse cx="90" cy="244" rx="14" ry="7" fill="#4A3A32"/>'
+    +'<path d="M40,114 Q75,102 110,114 L120,206 Q75,214 30,206Z" fill="#77A87B"/>'
+    +'<path d="M62,112 L75,146 L88,112" fill="#FFF7EB"/>'
+    +'<path d="M44,122 Q24,148 32,174" stroke="#77A87B" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="32" cy="176" r="8" fill="#FAD2B4"/>'
+    +'<path d="M106,122 Q124,148 118,174" stroke="#77A87B" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="118" cy="176" r="8" fill="#FAD2B4"/>'
+    +'<rect x="108" y="172" width="32" height="36" rx="7" fill="#D89A58" stroke="#A66E38" stroke-width="2.5"/>'
+    +'<circle cx="106" cy="54" r="15" fill="#4A3224"/>'
+    +'<circle cx="75" cy="64" r="36" fill="#FAD2B4"/>'
+    +'<path d="M39,62 Q39,24 75,24 Q111,24 111,62 Q96,42 75,44 Q54,42 39,62Z" fill="#4A3224"/>'
+    +'<ellipse cx="52" cy="74" rx="7" ry="4" fill="#F4978E" opacity=".55"/><ellipse cx="98" cy="74" rx="7" ry="4" fill="#F4978E" opacity=".55"/>'
+    +'<g class="blink" style="transform-origin:75px 65px"><circle cx="62" cy="65" r="4" fill="#2B2A24"/><circle cx="88" cy="65" r="4" fill="#2B2A24"/></g>'
+    +'<path class="m-calm" d="M66,81 H84" stroke="#8A4B38" stroke-width="3" stroke-linecap="round"/>'
+    +'<path class="face-alt m-smile" d="M62,78 Q75,90 88,78" stroke="#8A4B38" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+    +'</g></svg>';
+
+  /* 場景 1：院子玩球 */
+  const sc1='<div class="sc" id="sc1"><div class="sky"></div>'
+    +cloud(120,38,1.0,55)+cloud(680,26,.85,68)
+    +'<svg class="abs" style="left:0;top:0" width="1000" height="560" viewBox="0 0 1000 560">'
+    +'<circle cx="885" cy="78" r="42" fill="#FFE07D"/><circle cx="885" cy="78" r="56" fill="#FFE07D" opacity=".28"/>'
+    +'<rect x="0" y="135" width="185" height="240" fill="#F6E5CC" stroke="#D5B992" stroke-width="3"/>'
+    +'<polygon points="-10,140 95,75 200,140" fill="#D9724B"/>'
+    +'<rect x="42" y="185" width="66" height="68" rx="8" fill="#BFE8F7" stroke="#A66E38" stroke-width="5"/><line x1="75" y1="185" x2="75" y2="253" stroke="#A66E38" stroke-width="4"/><line x1="42" y1="219" x2="108" y2="219" stroke="#A66E38" stroke-width="4"/>'
+    +'<g fill="#E2BA86" stroke="#B68A56" stroke-width="2">'
+    +Array.from({length:14},(_,i)=>'<rect x="'+(195+i*58)+'" y="280" width="44" height="105" rx="8"/>').join('')
+    +'<rect x="185" y="310" width="815" height="14"/><rect x="185" y="352" width="815" height="14"/>'
+    +'</g>'
+    +'<path d="M0,375 Q300,355 620,372 Q830,382 1000,368 L1000,560 L0,560Z" fill="#86CC65"/>'
+    +'<ellipse cx="430" cy="470" rx="280" ry="38" fill="#77BE57" opacity=".45"/>'
+    +'<rect x="735" y="424" width="155" height="22" rx="8" fill="#B97A45"/>'
+    +'</svg>'
+    +'<div class="abs" id="s1-pot-ok"><svg width="130" height="180" viewBox="0 0 130 180">'
+    +'<g class="sway"><path d="M65,98 Q58,64 46,48" stroke="#3E8E41" stroke-width="5" fill="none"/><path d="M65,98 Q74,60 88,44" stroke="#3E8E41" stroke-width="5" fill="none"/><path d="M65,98 V38" stroke="#3E8E41" stroke-width="5"/>'
+    +'<circle cx="46" cy="46" r="14" fill="#FF8FA3"/><circle cx="46" cy="46" r="6" fill="#FFD166"/>'
+    +'<circle cx="88" cy="42" r="14" fill="#FFD166"/><circle cx="88" cy="42" r="6" fill="#E8762A"/>'
+    +'<circle cx="65" cy="30" r="16" fill="#fff" stroke="#F4C430" stroke-width="2"/><circle cx="65" cy="30" r="7" fill="#F4A261"/></g>'
+    +'<polygon points="28,96 102,96 90,168 40,168" fill="#C9643B" stroke="#9B4624" stroke-width="3"/>'
+    +'<rect x="22" y="88" width="86" height="16" rx="6" fill="#DA744A" stroke="#9B4624" stroke-width="3"/>'
+    +'</svg></div>'
+    +'<div class="abs" id="s1-pot-brk"><svg width="220" height="210" viewBox="0 0 220 210">'
+    +'<ellipse cx="110" cy="176" rx="76" ry="18" fill="#6E4B32" opacity=".82"/>'
+    +'<g class="flower-fall"><path d="M110,115 Q128,84 148,74" stroke="#3E8E41" stroke-width="5" fill="none"/><circle cx="148" cy="74" r="14" fill="#FF8FA3"/><circle cx="148" cy="74" r="6" fill="#FFD166"/></g>'
+    +'<polygon class="shard1" points="64,102 106,102 96,158 72,150" fill="#C9643B" stroke="#9B4624" stroke-width="3"/>'
+    +'<polygon class="shard2" points="112,102 152,102 142,154 118,144" fill="#DA744A" stroke="#9B4624" stroke-width="3"/>'
+    +'<polygon class="shard3" points="92,126 126,130 116,166 86,162" fill="#B85630" stroke="#9B4624" stroke-width="3"/>'
+    +'<g class="boom"><polygon points="110,36 124,72 162,62 134,92 166,118 124,114 112,150 96,114 54,118 86,90 58,62 96,72" fill="#FFE066" stroke="#E85D04" stroke-width="4"/></g>'
+    +'</svg></div>'
+    +'<div class="ch" id="s1-qiqi">'+qiqiSVG()+'</div>'
+    +'<div class="ch" id="s1-bro">'+broSVG()+'</div>'
+    +'<div class="abs" id="s1-ball"><svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="#FF6B6B" stroke="#C93B3B" stroke-width="3"/><path d="M8,16 Q27,28 46,16 M8,38 Q27,26 46,38" stroke="#FFE66D" stroke-width="5" fill="none"/><circle cx="19" cy="17" r="5" fill="#fff" opacity=".55"/></svg></div>'
+    +'<div class="abs" id="s1-proud"><svg width="160" height="72" viewBox="0 0 160 72"><rect x="6" y="8" width="144" height="46" rx="20" fill="#FFF7D6" stroke="#E8A33A" stroke-width="3.5"/><text x="78" y="39" text-anchor="middle" font-size="24" font-weight="700" fill="#C8622A">接得好準！✨</text></svg></div>'
+    +'</div>';
+
+  /* 場景 2：悄悄回房間 */
+  const sc2='<div class="sc" id="sc2"><div class="sky"></div>'
+    +'<svg class="abs" style="left:0;top:0" width="1000" height="560" viewBox="0 0 1000 560">'
+    +'<rect x="0" y="392" width="1000" height="168" fill="#E3C79E"/>'
+    +'<line x1="0" y1="392" x2="1000" y2="392" stroke="#C9A678" stroke-width="4"/>'
+    +'<rect x="38" y="130" width="110" height="262" rx="6" fill="#D5A874" stroke="#A67643" stroke-width="4"/><circle cx="128" cy="268" r="7" fill="#FFE082"/>'
+    +'<rect x="410" y="75" width="180" height="135" rx="10" fill="#CFEAF8" stroke="#B68A56" stroke-width="7"/><line x1="500" y1="75" x2="500" y2="210" stroke="#B68A56" stroke-width="5"/><line x1="410" y1="142" x2="590" y2="142" stroke="#B68A56" stroke-width="5"/>'
+    +'<rect x="755" y="295" width="215" height="98" rx="14" fill="#F2B880" stroke="#C98A4E" stroke-width="4"/><rect x="772" y="265" width="76" height="36" rx="12" fill="#FFF8EB" stroke="#D9C6A5" stroke-width="3"/>'
+    +'<ellipse cx="500" cy="488" rx="225" ry="44" fill="#F2D7B6" stroke="#D9B488" stroke-width="4"/>'
+    +'</svg>'
+    +'<div class="abs" id="s2-boys"><div class="ch" id="s2-qiqi">'+qiqiSVG({mood:'sad'})+'</div><div class="ch" id="s2-bro">'+broSVG({mood:'sad'})+'</div></div>'
+    +'<div class="abs" id="s2-gloom"><svg width="210" height="120" viewBox="0 0 210 120"><ellipse cx="105" cy="60" rx="90" ry="42" fill="#7D8597" opacity=".28"/><path d="M54,48 L48,74 M82,36 L76,66 M136,42 L130,70 M162,52 L156,78" stroke="#6C757D" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></svg></div>'
+    +'<div class="abs" id="s2-rock"><svg width="118" height="96" viewBox="0 0 118 96"><path d="M20,76 Q6,54 22,28 Q46,6 84,18 Q112,32 104,64 Q94,88 54,88 Q28,88 20,76Z" fill="#6D7278" stroke="#454A50" stroke-width="4"/><path d="M36,36 Q54,28 74,40" stroke="#8C929A" stroke-width="4" fill="none" stroke-linecap="round"/><text x="59" y="64" text-anchor="middle" font-size="22" font-weight="700" fill="#F3EEE3">重石頭</text></svg></div>'
+    +'<div id="s2-tb1"><svg width="290" height="175" viewBox="0 0 290 175"><rect x="8" y="8" width="272" height="132" rx="28" fill="#fff" stroke="#8D99AE" stroke-width="4"/><circle cx="238" cy="152" r="10" fill="#fff" stroke="#8D99AE" stroke-width="3"/><circle cx="258" cy="166" r="6" fill="#fff" stroke="#8D99AE" stroke-width="3"/><text x="144" y="54" text-anchor="middle" font-size="22" font-weight="700" fill="#4A5568">是弟弟把球傳太高了，</text><text x="144" y="88" text-anchor="middle" font-size="22" font-weight="700" fill="#4A5568">所以我才沒接到……</text><circle cx="144" cy="118" r="12" fill="#FF6B6B"/><path d="M104,124 Q144,98 184,124" stroke="#E8762A" stroke-width="3" stroke-dasharray="6 5" fill="none"/></svg></div>'
+    +'<div id="s2-tb2"><svg width="305" height="175" viewBox="0 0 305 175"><rect x="8" y="8" width="286" height="132" rx="28" fill="#FFFDF5" stroke="#E8A33A" stroke-width="4"/><circle cx="52" cy="152" r="10" fill="#FFFDF5" stroke="#E8A33A" stroke-width="3"/><circle cx="32" cy="166" r="6" fill="#FFFDF5" stroke="#E8A33A" stroke-width="3"/><text x="151" y="54" text-anchor="middle" font-size="22" font-weight="700" fill="#C8622A">假如我的手伸長一點，</text><text x="151" y="88" text-anchor="middle" font-size="22" font-weight="700" fill="#C8622A">花盆就不會破了！</text><path d="M116,120 H188" stroke="#2E8B57" stroke-width="4" stroke-linecap="round"/><circle cx="188" cy="120" r="9" fill="#FAD2B4" stroke="#C8622A" stroke-width="2.5"/></svg></div>'
+    +'</div>';
+
+  /* 場景 3：媽媽回來、鼓起勇氣道歉、石頭消失 */
+  const sc3='<div class="sc" id="sc3"><div class="sky"></div>'
+    +'<svg class="abs" style="left:0;top:0" width="1000" height="560" viewBox="0 0 1000 560">'
+    +'<rect x="0" y="405" width="1000" height="155" fill="#E7D4B5"/>'
+    +'<rect x="770" y="95" width="195" height="310" rx="10" fill="#C8E8F8" stroke="#B68A56" stroke-width="8"/>'
+    +'<rect x="778" y="330" width="179" height="70" fill="#86CC65"/>'
+    +'<polygon points="840,368 872,368 866,396 846,396" fill="#C9643B"/><polygon points="880,378 906,380 896,398 874,394" fill="#DA744A"/>'
+    +'<rect x="46" y="138" width="180" height="118" rx="10" fill="#FFF7E6" stroke="#C89F72" stroke-width="5"/><circle cx="136" cy="198" r="32" fill="#FFE082" opacity=".65"/>'
+    +'</svg>'
+    +'<div class="ch" id="s3-mom">'+momSVG+'</div>'
+    +'<div class="abs" id="s3-boys"><div class="ch" style="left:0;top:0;width:130px;height:200px">'+qiqiSVG({mood:'sad'})+'</div><div class="ch" style="left:118px;top:32px;width:108px;height:166px">'+broSVG({mood:'sad'})+'</div></div>'
+    +'<div class="abs" id="s3-heart"><svg width="72" height="72" viewBox="0 0 72 72"><path d="M36,62 C10,44 8,20 22,14 C30,10 36,18 36,22 C36,18 42,10 50,14 C64,20 62,44 36,62Z" fill="#E63946"/><text x="36" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">撲通</text></svg></div>'
+    +'<div class="abs" id="s3-breath"><svg width="150" height="110" viewBox="0 0 150 110"><path d="M18,52 Q52,32 82,52 M24,72 Q58,56 88,72" stroke="#5EA9DD" stroke-width="4.5" stroke-linecap="round" fill="none"/><text x="74" y="28" text-anchor="middle" font-size="22" font-weight="700" fill="#2E6FB3">呼～吸一口氣</text></svg></div>'
+    +'<div class="abs" id="s3-sorry"><svg width="235" height="96" viewBox="0 0 235 96"><rect x="6" y="6" width="222" height="68" rx="22" fill="#fff" stroke="#E8762A" stroke-width="4"/><polygon points="72,74 88,92 104,74" fill="#fff" stroke="#E8762A" stroke-width="3"/><text x="117" y="48" text-anchor="middle" font-size="28" font-weight="700" fill="#C8622A">媽媽，對不起！</text></svg></div>'
+    +'<div class="abs" id="s3-rock"><svg width="94" height="76" viewBox="0 0 94 76"><path d="M16,60 Q6,42 18,22 Q38,4 68,14 Q90,26 84,52 Q76,70 44,70 Q24,70 16,60Z" fill="#6D7278" stroke="#454A50" stroke-width="3.5"/></svg></div>'
+    +'<div class="abs" id="s3-glow"><svg width="250" height="220" viewBox="0 0 250 220"><circle cx="125" cy="110" r="82" fill="#FFE082" opacity=".45"/><g class="tw" fill="#FFD166"><polygon points="62,56 67,68 80,70 69,78 72,90 62,83 52,90 55,78 44,70 57,68"/><polygon points="186,48 190,58 202,60 192,67 195,78 186,71 177,78 180,67 170,60 182,58"/><polygon points="126,24 130,36 142,38 132,45 135,56 126,49 117,56 120,45 110,38 122,36"/></g><text x="125" y="122" text-anchor="middle" font-size="26" font-weight="700" fill="#C8622A">心裡好輕鬆 ✨</text></svg></div>'
+    +'</div>';
+
+  /* 場景 4：合力整理、勇敢超人 */
+  const sc4='<div class="sc" id="sc4"><div class="sky"></div>'
+    +cloud(110,36,1.0,52)+cloud(700,30,.85,66)
+    +'<svg class="abs" style="left:0;top:0" width="1000" height="560" viewBox="0 0 1000 560">'
+    +'<circle cx="880" cy="80" r="44" fill="#FFE07D"/>'
+    +'<g fill="#E2BA86" stroke="#B68A56" stroke-width="2">'
+    +Array.from({length:17},(_,i)=>'<rect x="'+(12+i*58)+'" y="280" width="44" height="105" rx="8"/>').join('')
+    +'<rect x="0" y="310" width="1000" height="14"/><rect x="0" y="352" width="1000" height="14"/>'
+    +'</g>'
+    +'<path d="M0,375 Q300,355 620,372 Q830,382 1000,368 L1000,560 L0,560Z" fill="#86CC65"/>'
+    +'</svg>'
+    +'<div class="abs" id="s4-rays"><svg class="spin" width="360" height="360" viewBox="0 0 360 360"><g transform="translate(180,180)" fill="#FFE066" opacity=".55">'
+    +Array.from({length:12},(_,i)=>'<polygon points="0,-16 14,-165 -14,-165" transform="rotate('+(i*30)+')"/>').join('')
+    +'</g></svg></div>'
+    +'<div class="abs" id="s4-clean"><svg width="185" height="190" viewBox="0 0 185 190">'
+    +'<g id="s4-mess"><ellipse cx="92" cy="158" rx="68" ry="16" fill="#6E4B32" opacity=".72"/><polygon points="56,142 84,136 78,164 52,158" fill="#C9643B"/><polygon points="104,138 134,144 126,166 98,160" fill="#DA744A"/></g>'
+    +'<g id="s4-neat"><rect x="36" y="142" width="112" height="18" rx="8" fill="#B97A45"/><polygon points="58,82 126,82 116,142 68,142" fill="#E28454" stroke="#9B4624" stroke-width="3"/><circle cx="92" cy="54" r="16" fill="#FFD166"/><circle cx="92" cy="54" r="7" fill="#E8762A"/><g class="tw" fill="#FFE066"><polygon points="34,54 38,64 48,66 40,72 42,82 34,76 26,82 28,72 20,66 30,64"/><polygon points="152,48 156,58 166,60 158,66 160,76 152,70 144,76 146,66 138,60 148,58"/></g></g>'
+    +'</svg></div>'
+    +'<div class="ch" id="s4-qiqi">'+qiqiSVG({cape:true,broom:true})+'</div>'
+    +'<div class="ch" id="s4-bro">'+broSVG({dustpan:true})+'</div>'
+    +'<div class="abs" id="s4-cheer"><svg width="290" height="110" viewBox="0 0 290 110"><rect x="8" y="8" width="274" height="74" rx="24" fill="#FFFDF4" stroke="#E63946" stroke-width="4.5"/><polygon points="88,82 104,102 122,82" fill="#FFFDF4" stroke="#E63946" stroke-width="3.5"/><text x="145" y="54" text-anchor="middle" font-size="27" font-weight="700" fill="#D62828">哥哥，你是勇敢超人！</text></svg></div>'
+    +'</div>';
+
+  $('#W').innerHTML=sc1+sc2+sc3+sc4;
+  fitTo($('#Wfit'),1000,560);
+})();
+</script>
+
+<script>
+/* ---------- 語詞解釋 ---------- */
+const VOC={
+  "假日":"不用上學或上班、可以休息玩樂的日子。",
+  "院子":"房子外面圍起來的空地，可以種花草或玩耍。",
+  "得意":"覺得自己做得很棒，心裡很驕傲、很高興。",
+  "悄悄":"輕輕的、不出聲音的，怕被別人發現。",
+  "假如":"如果、假設的意思。",
+  "心跳":"心臟一下一下跳動；緊張或害怕時會跳得很快。",
+  "吸了一口氣":"深深吸進一口空氣，讓自己鼓起勇氣或冷靜下來。",
+  "消失":"不見了、散掉了。",
+  "合力":"大家一起出力量、合作完成一件事。",
+  "整理":"把凌亂或破掉的東西收拾乾淨、排整齊。",
+  "勇敢":"不怕困難或責備，敢承認錯誤並做對的事。"
+};
+function showVocab(w){
+  const p=$('#pop');
+  p.innerHTML='<h3>'+w+'</h3><div>'+(VOC[w]||'')+'</div><div class="row"><button id="pSay">🔊 念</button><button id="pClose">關閉</button></div>';
+  p.classList.add('on');P('pop');
+  $('#pSay').onclick=()=>speak(w+'。'+VOC[w]);
+  $('#pClose').onclick=()=>p.classList.remove('on');
+}
+
+/* ---------- 課文（一字不改） ---------- */
+const ST=[
+  {lines:['[[假日]]，奇奇和弟弟在[[院子]]玩球。','奇奇接了好幾球，正當他[[得意]]時，','球從他的頭上飛過，','打中花盆，花盆破了。'],
+   fx:[()=>{say1('假日在院子裡開心地玩球 ⚽','green');P('bounce')},
+       ()=>{say1('奇奇接了好幾球，好得意！✨','gold');P('proud')},
+       ()=>{say1('哎呀！球從頭上飛過去了！','gold');P('whoosh')},
+       ()=>{say1('砰！打中花盆，花盆破了！💥','red');P('crash')}]},
+  {lines:['奇奇和弟弟看到花盆破了，就[[悄悄]]跑回房間。','回到房間後，他和弟弟都不說話，他想：「是弟弟把球傳太高了，所以我才沒接到。」','但他又想：「[[假如]]我的手伸長一點，花盆就不會破了。」','奇奇覺得心裡有一塊重重的石頭。'],
+   fx:[()=>{say1('躡手躡腳，悄悄跑回房間…','blue');P('tiptoe')},
+       ()=>{say1('都不說話，先想到弟弟傳太高','blue');P('pop');later(()=>P('sigh'),280)},
+       ()=>{say1('又想想自己：假如手伸長一點…','gold');P('pop');later(()=>P('chime',{v:.55}),260)},
+       ()=>{say1('心裡壓著一塊重重的石頭 🪨','red');P('heavy')}]},
+  {lines:['媽媽回來，看到花盆破了，卻什麼也沒問。','奇奇的[[心跳]]得好快，他帶著弟弟，走到媽媽面前，','[[吸了一口氣]]說：「媽媽，我們玩球時，不小心把花盆打破了，對不起！」','一說完，他覺得心裡的石頭[[消失]]了。'],
+   fx:[()=>{say1('媽媽回來了，安靜看著破花盆','blue');P('door')},
+       ()=>{say1('撲通撲通！心跳好快，拉著弟弟走向媽媽 💓','red');P('heartbeat')},
+       ()=>{say1('深吸一口氣，誠實說對不起！','gold');P('breath');later(()=>P('chime',{v:.65}),550)},
+       ()=>{say1('心裡重重的石頭消失了！✨','green');P('dissolve')}]},
+  {lines:['奇奇和弟弟回到院子，[[合力]]把破掉的花盆[[整理]]乾淨。','弟弟對他說：「哥哥，你是[[勇敢]]超人！」'],
+   fx:[()=>{say1('兄弟倆合力把院子整理乾淨 🧹','green');P('sweep');later(()=>P('chime',{v:.65}),700)},
+       ()=>{say1('哥哥，你是勇敢超人！🦸','gold');P('fanfare')}]}
+];
+
+let lineIdx=-1;
+function stateTo(sn,k){$('#W').setAttribute('class',['p'+(sn+1),...Array.from({length:k+1},(_,i)=>'a'+i)].join(' '));}
+function playLine(k,{onend}={}){
+  const st=S[cur];if(st.st===undefined)return;const S_=ST[st.st];
+  timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}
+  SFX.stopAll();
+  lineIdx=k;$('#ov').innerHTML='';stateTo(st.st,k);S_.fx[k]();
+  $$('#txt .ln').forEach((l,i)=>{l.classList.toggle('on',i===k);l.classList.toggle('done',i<k)});
+  const el=$('#txt .ln[data-k="'+k+'"]');if(el)el.scrollIntoView({block:'nearest',inline:'nearest'});
+  const ln=$('#lineNo');if(ln)ln.textContent='第 '+(k+1)+' / '+S_.lines.length+' 句';
+  speak(S_.lines[k],onend);
+}
+function nextLine(){
+  const st=S[cur];if(st.st===undefined)return;
+  autoOn=false;
+  const max=ST[st.st].lines.length;
+  if(lineIdx<max-1)playLine(lineIdx+1);
+  else{say1('這一段看完了！可以點下一頁 ▶','green');P('ok')}
+}
+function autoPlay(){
+  const st=S[cur];if(st.st===undefined)return;
+  autoOn=true;
+  const step=k=>{if(!autoOn||S[cur]!==st)return;if(k>=ST[st.st].lines.length){autoOn=false;say1('這一段播放完畢！👏','green');P('ok');return;}
+    playLine(k,{onend:()=>later(()=>step(k+1),900)});};
+  step(0);
+}
+function restart(){
+  const st=S[cur];if(st.st===undefined)return;
+  stopAll();SFX.stopAll();lineIdx=-1;stateTo(st.st,-1);
+  $$('#txt .ln').forEach(l=>l.classList.remove('on','done'));
+  const ln=$('#lineNo');if(ln)ln.textContent='點右邊的句子，也可以一句一句看';
+}
+
+/* ---------- 互動一：心情變變變（情緒軌跡配對） ---------- */
+const EMOS=[
+  {k:'得意',c:'#E8A33A',ev:'接了好幾球',sub:'假日在院子裡和弟弟玩球',face:'proud',pic:'ball'},
+  {k:'愧疚害怕',c:'#5E758E',ev:'心裡壓著重石頭',sub:'打破花盆後悄悄跑回房間',face:'guilt',pic:'rock'},
+  {k:'緊張勇敢',c:'#E86A4A',ev:'心跳好快去道歉',sub:'深吸一口氣，向媽媽誠實承認',face:'brave',pic:'heart'},
+  {k:'輕鬆開心',c:'#3E9B57',ev:'成為勇敢超人',sub:'心裡石頭消失，一起整理院子',face:'super',pic:'cape'}
+];
+function emoFace(f){
+  const bg=f==='proud'?'#FFF1C1':f==='guilt'?'#DCE4EC':f==='brave'?'#FFE4D9':'#DFF5E5';
+  const mouth=f==='proud'?'<path d="M16,33 Q24,42 32,33" stroke="#8A4B38" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    :f==='guilt'?'<path d="M17,37 Q24,31 31,37" stroke="#5E6B78" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    :f==='brave'?'<ellipse cx="24" cy="35" rx="5" ry="4" fill="#D86C58"/>'
+    :'<path d="M15,32 Q24,43 33,32" stroke="#2E8B57" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
+  return '<svg class="face" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="'+bg+'" stroke="#D9C7A3" stroke-width="2"/><circle cx="17" cy="21" r="2.8" fill="#2B2A24"/><circle cx="31" cy="21" r="2.8" fill="#2B2A24"/>'+mouth+'</svg>';
+}
+function emoPic(p){
+  let s='';
+  if(p==='ball')s='<rect width="160" height="100" fill="#D5F1FC"/><rect y="68" width="160" height="32" fill="#86CC65"/><circle cx="80" cy="46" r="24" fill="#FF6B6B" stroke="#C93B3B" stroke-width="3"/><path d="M62,38 Q80,50 98,38" stroke="#FFE66D" stroke-width="4" fill="none"/>';
+  if(p==='rock')s='<rect width="160" height="100" fill="#EFE2CA"/><path d="M46,74 Q36,52 52,32 Q78,16 108,28 Q128,44 120,72 Q108,86 78,86 Q54,86 46,74Z" fill="#6D7278" stroke="#454A50" stroke-width="3"/>';
+  if(p==='heart')s='<rect width="160" height="100" fill="#FDE5C6"/><path d="M80,82 C46,60 44,30 62,22 C72,18 80,28 80,32 C80,28 88,18 98,22 C116,30 114,60 80,82Z" fill="#E63946"/>';
+  if(p==='cape')s='<rect width="160" height="100" fill="#DFF6E4"/><path d="M52,18 L108,18 L126,86 Q80,76 34,86Z" fill="#E63946"/><polygon points="80,32 85,46 100,46 88,54 92,68 80,60 68,68 72,54 60,46 75,46" fill="#FFD166"/>';
+  return '<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice">'+s+'</svg>';
+}
+let palSel=null,palDone=new Set(),palOrder=[];
+function buildPal(reset){
+  if(reset||!palOrder.length){palSel=null;palDone=new Set();palOrder=[...EMOS].sort(()=>Math.random()-.5);}
+  const box=$('#pal');
+  box.innerHTML='<h4>💫 心情變變變：奇奇的情緒軌跡配對</h4>'
+    +'<div class="q">先點左邊奇奇的<b>心情</b>，再點右邊對應的<b>故事經過</b>。</div>'
+    +'<div class="palgrid"><div class="pcol" id="palE"></div><div class="pcol" id="palC"></div></div>'
+    +'<div class="palfb" id="palFb">準備好了嗎？幫奇奇找找他的心情變化吧！</div>';
+  const E=$('#palE'),C=$('#palC');
+  EMOS.forEach(m=>{
+    const b=document.createElement('button');
+    b.className='emo'+(palDone.has(m.k)?' ok':'')+(palSel===m.k?' sel':'');
+    b.dataset.k=m.k;b.disabled=palDone.has(m.k);
+    b.innerHTML=emoFace(m.face)+'<span>'+m.k+'</span>';
+    b.onclick=()=>{palSel=m.k;P('pick');$$('#palE .emo').forEach(x=>x.classList.toggle('sel',x.dataset.k===m.k));$('#palFb').textContent='已選「'+m.k+'」，再點右邊對應的故事卡片！'};
+    E.appendChild(b);
+  });
+  palOrder.forEach(m=>{
+    const b=document.createElement('button');
+    b.className='card'+(palDone.has(m.k)?' ok':'');
+    b.style.setProperty('--c',m.c);b.dataset.k=m.k;b.disabled=palDone.has(m.k);
+    b.innerHTML='<div class="pic">'+emoPic(m.pic)+'</div><div><b>'+m.ev+'</b><small>'+m.sub+'</small></div>';
+    b.onclick=()=>{
+      if(!palSel){$('#palFb').textContent='先點左邊的心情，再來配對喔！';P('no');return;}
+      if(palSel===m.k){
+        palDone.add(m.k);palSel=null;P('ok');
+        b.classList.add('ok');b.disabled=true;
+        const eb=$('#palE .emo[data-k="'+m.k+'"]');eb.classList.remove('sel');eb.classList.add('ok');eb.disabled=true;
+        if(palDone.size===EMOS.length){$('#palFb').textContent='太棒了！全部配對成功，你也懂奇奇勇敢的心！🦸';P('fanfare');}
+        else $('#palFb').textContent='答對了！「'+m.k+'」就是「'+m.ev+'」的時候！';
+      }else{
+        P('no');b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');
+        $('#palFb').textContent='再想一想喔！「'+palSel+'」是在哪一段發生的呢？';
+      }
+    };
+    C.appendChild(b);
+  });
+}
+function palAgain(){buildPal(true);P('pop')}
+
+/* ---------- 互動二：「假如……就……」造句練習 ---------- */
+const SB={
+  c:[{v:'我的手伸長一點',ic:'✋'},{v:'我早一點起床',ic:'⏰'},{v:'我每天多練習',ic:'✏️'},{v:'我們一起幫忙整理',ic:'🧹'}],
+  r:[{v:'不會打破花盆',ic:'🪴'},{v:'可以準時到學校',ic:'🏫'},{v:'可以把字寫得更漂亮',ic:'🌟'},{v:'可以讓大家更開心',ic:'😊'}],
+  f:[{v:'心裡好輕鬆',ic:'✨'},{v:'變得像勇敢超人',ic:'🦸'},{v:'得到大家的稱讚',ic:'👏'},{v:'覺得好有成就感',ic:'🎉'}]
+};
+let sb={c:'',r:'',f:''};
+const sbReady=()=>sb.c&&sb.r&&sb.f;
+const sbSentence=()=>'假如'+sb.c+'，就'+sb.r+'，'+sb.f+'。';
+function sbIllustration(){
+  if(!sbReady()){
+    return '<div class="pic"><svg class="full" viewBox="0 0 420 280"><rect width="420" height="280" fill="#FFF9EE"/><circle cx="210" cy="122" r="56" fill="#FFE6B3"/><text x="210" y="136" text-anchor="middle" font-size="52">🦸</text><text x="210" y="218" text-anchor="middle" font-size="22" font-weight="700" fill="#C8622A">選好三個格子，圖畫就會出現喔！</text></svg></div>';
+  }
+  const cObj=SB.c.find(x=>x.v===sb.c),rObj=SB.r.find(x=>x.v===sb.r),fObj=SB.f.find(x=>x.v===sb.f);
+  const bg=sb.r.includes('花盆')?'#DFF5E1':sb.r.includes('學校')?'#DDF0FC':sb.r.includes('漂亮')?'#FFF4D9':'#FDE8EE';
+  return '<div class="pic pop"><svg class="full" viewBox="0 0 420 280">'
+    +'<rect width="420" height="280" fill="'+bg+'"/>'
+    +'<ellipse cx="210" cy="236" rx="185" ry="30" fill="#9ED684" opacity=".45"/>'
+    +'<g transform="translate(32,36)"><rect width="150" height="122" rx="22" fill="#fff" stroke="#E8762A" stroke-width="4"/><text x="75" y="64" text-anchor="middle" font-size="48">'+cObj.ic+'</text><text x="75" y="102" text-anchor="middle" font-size="16" font-weight="700" fill="#C8622A">假如…</text></g>'
+    +'<path d="M190,96 L228,96" stroke="#E8A33A" stroke-width="6" stroke-linecap="round"/><polygon points="224,86 240,96 224,106" fill="#E8A33A"/>'
+    +'<g transform="translate(242,36)"><rect width="146" height="122" rx="22" fill="#fff" stroke="#2E8B57" stroke-width="4"/><text x="73" y="64" text-anchor="middle" font-size="48">'+rObj.ic+'</text><text x="73" y="102" text-anchor="middle" font-size="16" font-weight="700" fill="#2E8B57">就會…</text></g>'
+    +'<rect x="96" y="176" width="228" height="48" rx="24" fill="#FFF7D6" stroke="#E8A33A" stroke-width="3.5"/><text x="210" y="208" text-anchor="middle" font-size="22" font-weight="700" fill="#C8622A">'+fObj.ic+' '+sb.f+'</text>'
+    +'</svg><div class="cap">'+sbSentence()+'</div></div>';
+}
+function renderSB(){
+  $$('#sbl .chips button').forEach(b=>b.classList.toggle('on',sb[b.dataset.g]===b.dataset.v));
+  $('#sbOut').innerHTML='假如<span class="blk" style="--c:#E8762A">'+(sb.c||'＿＿＿')+'</span>，就<span class="blk" style="--c:#2E8B57">'+(sb.r||'＿＿＿')+'</span>，<span class="blk" style="--c:#2E6FB3">'+(sb.f||'＿＿＿')+'</span>。';
+  $('#sbArt').innerHTML=sbIllustration();
+}
+function buildSB(){
+  const L=$('#sbl'),R=$('#sbr');
+  L.innerHTML='<div class="slot"><h5>① 假如……（先想想條件）</h5><div class="chips" style="--c:#E8762A">'+SB.c.map(x=>'<button data-g="c" data-v="'+x.v+'">'+x.ic+' '+x.v+'</button>').join('')+'</div></div>'
+    +'<div class="slot"><h5>② 就……（會發生什麼結果）</h5><div class="chips" style="--c:#2E8B57">'+SB.r.map(x=>'<button data-g="r" data-v="'+x.v+'">'+x.ic+' '+x.v+'</button>').join('')+'</div></div>'
+    +'<div class="slot"><h5>③ 最後的心情或收穫</h5><div class="chips" style="--c:#2E6FB3">'+SB.f.map(x=>'<button data-g="f" data-v="'+x.v+'">'+x.ic+' '+x.v+'</button>').join('')+'</div></div>'
+    +'<div class="sentout" id="sbOut"></div>';
+  R.innerHTML='<div class="sbart" id="sbArt"></div><div class="note">💡 課文例句：「<b>假如</b>我的手伸長一點，花盆<b>就</b>不會破了。」試著造出你自己的句子吧！</div>';
+  L.querySelectorAll('.chips button').forEach(b=>{b.onclick=()=>{sb[b.dataset.g]=b.dataset.v;P('pick');renderSB();if(sbReady()){P('ok');speak(sbSentence())}}});
+  renderSB();
+}
+function resetSB(){sb={c:'',r:'',f:''};P('pop');renderSB()}
+function saySB(){if(sbReady())speak(sbSentence());else speak('先選好三個格子，再念句子喔');}
+
+/* ---------- 頁面與分頁 ---------- */
+const S=[
+  {st:0,sc:'story',tag:'第一段',no:'院子玩球'},
+  {st:1,sc:'story',tag:'第二段',no:'心裡的石頭'},
+  {st:2,sc:'story',tag:'第三段',no:'鼓起勇氣道歉'},
+  {st:3,sc:'story',tag:'第四段',no:'勇敢超人'},
+  {sc:'emo',tag:'心情變變變',no:'情緒軌跡配對',guide:['奇奇的心情，','從得意變成愧疚，','再鼓起勇氣道歉，','最後變輕鬆了！','把心情和故事','配在一起吧！'],enter(){buildPal(false)},acts:[['🔄 重新開始',palAgain]]},
+  {sc:'sb',tag:'句子練習',no:'假如……就……',guide:['假如我的手伸長一點，','花盆就不會破了。','換一個想法，','如果這樣做，','結果會怎麼樣呢？'],enter(){buildSB()},acts:[['🔊 念我的句子',saySB],['🧹 清空重寫',resetSB]]}
+];
+const TABS=[['玩球破花盆',0,1],['心裡有石頭',1,2],['勇敢去道歉',2,3],['勇敢超人',3,4],['心情變變變',4],['假如……就……',5]];
+TABS.forEach(([n,i,num],k)=>{
+  if(k===4)$('#tabs').insertAdjacentHTML('beforeend','<span class="sep">｜</span>');
+  else if(k>0&&k<4)$('#tabs').insertAdjacentHTML('beforeend','<span class="sep">›</span>');
+  const b=document.createElement('button');b.innerHTML=(num?'<i>'+num+'</i>':'')+n;b.onclick=()=>go(i);b.dataset.i=i;$('#tabs').appendChild(b);
+});
+let cur=0,firstGo=true;
+function lineHTML(t){return t.replace(/\[\[(.+?)\]\]/g,(m,w)=>{const [show,key]=w.includes('|')?w.split('|'):[w,w];return '<span class="v" role="button" tabindex="0" data-w="'+key+'">'+show+'</span>'})}
+const sfxBtn=document.createElement('button');sfxBtn.id='sfxBtn';sfxBtn.type='button';sfxBtn.title='音效開關（預設開）';
+sfxBtn.onclick=()=>{SFX.set(!SFX.on);if(SFX.on)SFX.play('pop')};
+
+function go(i){
+  i=Math.max(0,Math.min(S.length-1,i));stopAll();SFX.stopAll();if(!firstGo)P('page',{v:.55});firstGo=false;cur=i;const st=S[i];
+  $$('.scene').forEach(x=>x.classList.toggle('on',x.id==='sc-'+st.sc));
+  $('#ptag').textContent=st.tag;$('#pno').textContent=st.no;
+  const isT=st.st!==undefined;const lines=isT?ST[st.st].lines:st.guide;
+  const t=$('#txt');t.classList.toggle('guide',!isT);
+  t.innerHTML=lines.map((l,k)=>'<span class="ln" data-k="'+k+'" '+(isT?'tabindex="0"':'')+'>'+lineHTML(l)+'</span>').join('');
+  t.querySelectorAll('.v').forEach(v=>{v.onclick=e=>{e.stopPropagation();showVocab(v.dataset.w)};v.onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();showVocab(v.dataset.w)}}});
+  if(isT){t.querySelectorAll('.ln').forEach(l=>{l.onclick=()=>{autoOn=false;playLine(+l.dataset.k)};l.onkeydown=e=>{if(e.key==='Enter')l.onclick()}});lineIdx=-1;stateTo(st.st,-1);}
+  t.scrollTop=0;t.scrollLeft=0;
+  const A=$('#acts');A.innerHTML='';
+  const acts=isT?[['▶ 下一句',nextLine,1],['🎬 整段自動播',autoPlay],['🔁 從頭來',restart]]:(st.acts||[]);
+  acts.forEach(([l,f,m])=>{const b=document.createElement('button');b.textContent=l;if(m)b.className='main';b.onclick=f;A.appendChild(b)});
+  if(isT)A.insertAdjacentHTML('beforeend','<span class="hint" id="lineNo">點右邊的句子，也可以一句一句看</span>');
+  A.appendChild(sfxBtn);SFX.set(SFX.on);
+  let active=0;TABS.forEach(([n,ti])=>{if(cur>=ti)active=ti});
+  $$('#tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.i===active));
+  $('#prev').disabled=cur===0;$('#next').disabled=cur===S.length-1;
+  st.enter&&st.enter();
+}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#say').onclick=()=>{const st=S[cur];const lines=st.st!==undefined?ST[st.st].lines:st.guide;speak(lines.map(clean).join(''))};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,.v,.ln'))return;if(e.key===' '&&S[cur].st!==undefined){e.preventDefault();nextLine()}if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);});
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+go(0);
+</script>
+</body>
+</html>
